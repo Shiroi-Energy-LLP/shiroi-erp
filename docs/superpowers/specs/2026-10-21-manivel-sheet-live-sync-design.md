@@ -165,7 +165,7 @@ error · **Unlinked sheet projects** with a project combobox → manual link · 
   A row removed from the sheet soft-deletes the task/activity or closes the ticket; it is restored if the row returns.
 * People: first name in "A & B" → `gsheet_people` alias table (editable). Not ERP employees: Mohan,
   Sathyaraj, Suresh, Paulpandi, Ramachandran → tasks fall back to Manivel; original text kept in description.
-  Assumption to confirm: plain "Manikandan" / "Manikandan Sirkali" = S Manikandan; "Manikandan A" = A Manikandan.
+  Confirmed by Vivek 2026-11-09: plain "Manikandan" / "Manikandan Sirkali" = S Manikandan; "Manikandan A" = A Manikandan.
 * ≤ 60 creations per tab per run (PostgREST statement timeout). First pass was run directly: 269 tasks,
   46 tickets, 18 activities created, 7 adopted. Re-run = 0 changes; a tampered task was restored + logged.
 * Formula-error cells (#REF!, #N/A, …) keep the last good mirrored value — no more noise changes.
