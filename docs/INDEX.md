@@ -118,8 +118,9 @@ _45 files in `docs/superpowers/plans/`_
 
 ## Reviews — audits & multi-area sweeps
 
-_21 files in `docs/reviews/`_
+_22 files in `docs/reviews/`_
 
+- `2026-11-09` **Shiroi ERP — Full Feature Inventory + Staged Rebuild Plan** — `2026-11-09-erp-feature-inventory-and-rebuild-plan.md`
 - `2026-10-21` **Zoho Books Audit — Shiroi Energy LLP (2026-10-21)** — `2026-10-21-zoho-books-audit.md`
 - `2026-09-26 · **Module:** infra (surfaced via O&M plant monitoring) · **Env:** dev (`actqtzoxjilqnldnacqz`, which the live ERP uses)` **Dev DB froze for ~5 h — inverter-poll 522s were a symptom; keep-warm cron remov…** — _infra (surfaced via O&M pla…_ · `2026-09-26-dev-db-freeze-keep-warm.md`
 - `2026-09-25 · **Module:** O&M (plant monitoring) · **Env:** dev only (`actqtzoxjilqnldnacqz`)` **Inverter-poll WhatsApp alert flood — Cloudflare 522 from an undeployed timeout…** — _O&M (plant monitoring) · En…_ · `2026-09-25-inverter-poll-522-alert-flood.md`
