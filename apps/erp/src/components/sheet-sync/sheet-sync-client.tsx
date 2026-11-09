@@ -214,8 +214,8 @@ export function SheetSyncClient({ data, projects }: { data: SheetSyncData; proje
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold">ERP overwrites from the sheet ({data.overwritesTotal})</h2>
-        <p className="text-sm text-slate-500">What the sync changed in ERP projects — the old value is kept here so any change can be traced or reverted.</p>
+        <h2 className="text-lg font-semibold">ERP writes from the sheet ({data.overwritesTotal})</h2>
+        <p className="text-sm text-slate-500">What the sync changed in ERP projects, tasks, service tickets and activities — the old value is kept so any change can be traced or reverted.</p>
         {data.overwrites.length === 0 ? (
           <p className="text-sm text-slate-500">No ERP projects have been changed by the sync yet.</p>
         ) : (
@@ -232,10 +232,16 @@ export function SheetSyncClient({ data, projects }: { data: SheetSyncData; proje
                   <TableRow key={o.id}>
                     <TableCell className="whitespace-nowrap text-xs">{istDateTime(o.applied_at)}</TableCell>
                     <TableCell className="text-xs">
-                      <Link className="underline" href={`/projects/${o.project_id}`}>{o.projectLabel ?? o.project_id.slice(0, 8)}</Link>
+                      {o.project_id
+                        ? <Link className="underline" href={`/projects/${o.project_id}`}>{o.projectLabel ?? o.project_id.slice(0, 8)}</Link>
+                        : <span className="text-slate-500">no project</span>}
                     </TableCell>
-                    <TableCell><Badge className={o.action === 'create' ? changeBadge('insert') : changeBadge('update')}>{o.action}</Badge></TableCell>
-                    <TableCell className="text-xs">{o.field ?? '—'}</TableCell>
+                    <TableCell>
+                      <Badge className={o.action === 'create' || o.action === 'adopt' ? changeBadge('insert') : o.action === 'remove' ? changeBadge('remove') : changeBadge('update')}>
+                        {o.action}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="text-xs">{[o.tab, o.field].filter(Boolean).join(' · ') || '—'}</TableCell>
                     <TableCell className="max-w-[420px] break-words text-xs">
                       {o.action === 'create'
                         ? <span>{o.new_value}</span>

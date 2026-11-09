@@ -8,6 +8,10 @@ Format: `[YYYY-MM-DD] <headline> → <migration(s) if any> · <spec if any> · <
 
 ---
 
+## November 2026
+
+- **[2026-11-09]** feat(projects): sheet-sync phase 3 — Manivel's Tasks/Services/Activities tabs now drive ERP `tasks` / `om_service_tickets` / `project_activities` (sheet wins, blanks never erase, removals soft-delete/close); first pass 269+46+18 created, 7 adopted; `#REF!` flicker no longer logged → **mig 226**
+
 ## October 2026
 
 - **[2026-10-21]** feat(projects): sheet-sync phase 2 — Manivel's dashboard sheet now WINS: overwrites linked ERP projects (name/size/status/locality/contract value; blanks never erase), created 64 missing projects, writes ERP ID col back to the sheet; every overwrite in `gsheet_apply_log` → **mig 225** · spec `2026-10-21-manivel-sheet-live-sync-design.md`

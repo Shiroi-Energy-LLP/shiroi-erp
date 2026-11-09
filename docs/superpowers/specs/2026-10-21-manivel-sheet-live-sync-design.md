@@ -153,3 +153,19 @@ error · **Unlinked sheet projects** with a project combobox → manual link · 
 * First run: 64 projects created, 231 updated (604 fields), payment follow-up tasks suppressed;
   second run: 0 changes (idempotent). 310 `ERP ID` cells written to column I of the Projects tab.
 * Still mirror-only: Tasks, Services, Activities, Plant Monitoring, Project details.
+
+## 11. Phase 3 — Tasks / Services / Activities (mig 226, 2026-11-09)
+
+* `gsheet_apply_records()` runs after `gsheet_apply_projects()`: Tasks → `tasks` (category general;
+  Status Open/Closed → `is_completed`; Due date M/D/YYYY), Services → `om_service_tickets` (issue_type
+  other; Credit Amount → `service_amount`; Assigned date → back-dated `created_at` 06:30Z), Activities →
+  `project_activities` (Stage → milestone if it matches, else `stage_custom`). Unlinked project names go to
+  `project_name_custom` (tickets/activities) or the task description.
+* One record per sheet row (`gsheet_record_links`); first sight adopts an identical existing ERP record.
+  A row removed from the sheet soft-deletes the task/activity or closes the ticket; it is restored if the row returns.
+* People: first name in "A & B" → `gsheet_people` alias table (editable). Not ERP employees: Mohan,
+  Sathyaraj, Suresh, Paulpandi, Ramachandran → tasks fall back to Manivel; original text kept in description.
+  Assumption to confirm: plain "Manikandan" / "Manikandan Sirkali" = S Manikandan; "Manikandan A" = A Manikandan.
+* ≤ 60 creations per tab per run (PostgREST statement timeout). First pass was run directly: 269 tasks,
+  46 tickets, 18 activities created, 7 adopted. Re-run = 0 changes; a tampered task was restored + logged.
+* Formula-error cells (#REF!, #N/A, …) keep the last good mirrored value — no more noise changes.

@@ -4455,9 +4455,12 @@ export type Database = {
           id: string
           new_value: string | null
           old_value: string | null
-          project_id: string
+          project_id: string | null
           run_id: string | null
           source_id: string
+          tab: string | null
+          target_id: string | null
+          target_table: string | null
         }
         Insert: {
           action: string
@@ -4466,9 +4469,12 @@ export type Database = {
           id?: string
           new_value?: string | null
           old_value?: string | null
-          project_id: string
+          project_id?: string | null
           run_id?: string | null
           source_id: string
+          tab?: string | null
+          target_id?: string | null
+          target_table?: string | null
         }
         Update: {
           action?: string
@@ -4477,9 +4483,12 @@ export type Database = {
           id?: string
           new_value?: string | null
           old_value?: string | null
-          project_id?: string
+          project_id?: string | null
           run_id?: string | null
           source_id?: string
+          tab?: string | null
+          target_id?: string | null
+          target_table?: string | null
         }
         Relationships: [
           {
@@ -4595,6 +4604,36 @@ export type Database = {
           }
         ]
       }
+      gsheet_people: {
+        Row: {
+          alias: string
+          employee_id: string
+        }
+        Insert: {
+          alias: string
+          employee_id: string
+        }
+        Update: {
+          alias?: string
+          employee_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gsheet_people_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_directory"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gsheet_people_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          }
+          ]
+      }
       gsheet_project_links: {
         Row: {
           link_method: string
@@ -4644,6 +4683,47 @@ export type Database = {
           },
           {
             foreignKeyName: "gsheet_project_links_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "gsheet_sources"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      gsheet_record_links: {
+        Row: {
+          created_at: string
+          link_method: string
+          removed_at: string | null
+          row_key: string
+          source_id: string
+          tab: string
+          target_id: string
+          target_table: string
+        }
+        Insert: {
+          created_at?: string
+          link_method: string
+          removed_at?: string | null
+          row_key: string
+          source_id: string
+          tab: string
+          target_id: string
+          target_table: string
+        }
+        Update: {
+          created_at?: string
+          link_method?: string
+          removed_at?: string | null
+          row_key?: string
+          source_id?: string
+          tab?: string
+          target_id?: string
+          target_table?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gsheet_record_links_source_id_fkey"
             columns: ["source_id"]
             isOneToOne: false
             referencedRelation: "gsheet_sources"
@@ -5095,54 +5175,6 @@ export type Database = {
           }
         ]
       }
-      inverter_readings_2026_07: {
-        Row: {
-          ac_current_a: number | null
-          ac_frequency_hz: number | null
-          ac_power_kw: number | null
-          ac_voltage_v: number | null
-          dc_power_kw: number | null
-          energy_today_kwh: number | null
-          energy_total_kwh: number | null
-          error_code: string | null
-          inverter_id: string
-          raw_payload: Json | null
-          recorded_at: string
-          status: string | null
-          temperature_c: number | null
-        }
-        Insert: {
-          ac_current_a?: number | null
-          ac_frequency_hz?: number | null
-          ac_power_kw?: number | null
-          ac_voltage_v?: number | null
-          dc_power_kw?: number | null
-          energy_today_kwh?: number | null
-          energy_total_kwh?: number | null
-          error_code?: string | null
-          inverter_id: string
-          raw_payload?: Json | null
-          recorded_at: string
-          status?: string | null
-          temperature_c?: number | null
-        }
-        Update: {
-          ac_current_a?: number | null
-          ac_frequency_hz?: number | null
-          ac_power_kw?: number | null
-          ac_voltage_v?: number | null
-          dc_power_kw?: number | null
-          energy_today_kwh?: number | null
-          energy_total_kwh?: number | null
-          error_code?: string | null
-          inverter_id?: string
-          raw_payload?: Json | null
-          recorded_at?: string
-          status?: string | null
-          temperature_c?: number | null
-        }
-        Relationships: []
-      }
       inverter_readings_2026_08: {
         Row: {
           ac_current_a: number | null
@@ -5240,6 +5272,54 @@ export type Database = {
         Relationships: []
       }
       inverter_readings_2026_10: {
+        Row: {
+          ac_current_a: number | null
+          ac_frequency_hz: number | null
+          ac_power_kw: number | null
+          ac_voltage_v: number | null
+          dc_power_kw: number | null
+          energy_today_kwh: number | null
+          energy_total_kwh: number | null
+          error_code: string | null
+          inverter_id: string
+          raw_payload: Json | null
+          recorded_at: string
+          status: string | null
+          temperature_c: number | null
+        }
+        Insert: {
+          ac_current_a?: number | null
+          ac_frequency_hz?: number | null
+          ac_power_kw?: number | null
+          ac_voltage_v?: number | null
+          dc_power_kw?: number | null
+          energy_today_kwh?: number | null
+          energy_total_kwh?: number | null
+          error_code?: string | null
+          inverter_id: string
+          raw_payload?: Json | null
+          recorded_at: string
+          status?: string | null
+          temperature_c?: number | null
+        }
+        Update: {
+          ac_current_a?: number | null
+          ac_frequency_hz?: number | null
+          ac_power_kw?: number | null
+          ac_voltage_v?: number | null
+          dc_power_kw?: number | null
+          energy_today_kwh?: number | null
+          energy_total_kwh?: number | null
+          error_code?: string | null
+          inverter_id?: string
+          raw_payload?: Json | null
+          recorded_at?: string
+          status?: string | null
+          temperature_c?: number | null
+        }
+        Relationships: []
+      }
+      inverter_readings_2026_11: {
         Row: {
           ac_current_a: number | null
           ac_frequency_hz: number | null
@@ -5396,33 +5476,6 @@ export type Database = {
         }
         Relationships: []
       }
-      inverter_string_readings_2026_07: {
-        Row: {
-          current_a: number | null
-          inverter_id: string
-          power_kw: number | null
-          recorded_at: string
-          string_number: number
-          voltage_v: number | null
-        }
-        Insert: {
-          current_a?: number | null
-          inverter_id: string
-          power_kw?: number | null
-          recorded_at: string
-          string_number: number
-          voltage_v?: number | null
-        }
-        Update: {
-          current_a?: number | null
-          inverter_id?: string
-          power_kw?: number | null
-          recorded_at?: string
-          string_number?: number
-          voltage_v?: number | null
-        }
-        Relationships: []
-      }
       inverter_string_readings_2026_08: {
         Row: {
           current_a: number | null
@@ -5478,6 +5531,33 @@ export type Database = {
         Relationships: []
       }
       inverter_string_readings_2026_10: {
+        Row: {
+          current_a: number | null
+          inverter_id: string
+          power_kw: number | null
+          recorded_at: string
+          string_number: number
+          voltage_v: number | null
+        }
+        Insert: {
+          current_a?: number | null
+          inverter_id: string
+          power_kw?: number | null
+          recorded_at: string
+          string_number: number
+          voltage_v?: number | null
+        }
+        Update: {
+          current_a?: number | null
+          inverter_id?: string
+          power_kw?: number | null
+          recorded_at?: string
+          string_number?: number
+          voltage_v?: number | null
+        }
+        Relationships: []
+      }
+      inverter_string_readings_2026_11: {
         Row: {
           current_a: number | null
           inverter_id: string
@@ -6307,6 +6387,51 @@ export type Database = {
         Relationships: []
       }
       lead_activities_2026_10: {
+        Row: {
+          activity_date: string
+          activity_type: string
+          created_at: string
+          duration_minutes: number | null
+          id: string
+          lead_id: string
+          next_action: string | null
+          next_action_date: string | null
+          outcome: string | null
+          performed_by: string
+          summary: string
+          updated_at: string
+        }
+        Insert: {
+          activity_date?: string
+          activity_type: string
+          created_at?: string
+          duration_minutes?: number | null
+          id?: string
+          lead_id: string
+          next_action?: string | null
+          next_action_date?: string | null
+          outcome?: string | null
+          performed_by: string
+          summary: string
+          updated_at?: string
+        }
+        Update: {
+          activity_date?: string
+          activity_type?: string
+          created_at?: string
+          duration_minutes?: number | null
+          id?: string
+          lead_id?: string
+          next_action?: string | null
+          next_action_date?: string | null
+          outcome?: string | null
+          performed_by?: string
+          summary?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      lead_activities_2026_11: {
         Row: {
           activity_date: string
           activity_type: string
@@ -22008,6 +22133,10 @@ export type Database = {
         Args: { p_dry_run?: boolean; p_run_id: string; p_source: string }
         Returns: Json
       }
+      gsheet_apply_records: {
+        Args: { p_dry_run?: boolean; p_run_id: string; p_source: string }
+        Returns: Json
+      }
       gsheet_apply_snapshot: {
         Args: {
           p_rows: Json
@@ -22018,12 +22147,14 @@ export type Database = {
         Returns: Json
       }
       gsheet_blank: { Args: { p: string }; Returns: boolean }
+      gsheet_date: { Args: { p: string }; Returns: string }
       gsheet_map_status: {
         Args: { p: string }
         Returns: Database["public"]["Enums"]["project_status"]
       }
       gsheet_norm: { Args: { p: string }; Returns: string }
       gsheet_num: { Args: { p: string }; Returns: number }
+      gsheet_person: { Args: { p: string }; Returns: string }
       gsheet_sync_tick: { Args: never; Returns: undefined }
       haversine_distance_m: {
         Args: { lat1: number; lat2: number; lon1: number; lon2: number }

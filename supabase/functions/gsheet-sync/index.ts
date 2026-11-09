@@ -307,6 +307,14 @@ async function syncSource(supabase: any, token: string, source: SourceRow): Prom
           if (!data) throw new Error('gsheet_apply_projects returned no data');
           results.push({ tab: '→ ERP projects', ok: true, result: data as Json });
 
+          // Tasks / Services / Activities tabs → tasks / om_service_tickets / project_activities (mig 226).
+          const recs = await supabase.rpc('gsheet_apply_records', {
+            p_source: source.id, p_run_id: run.id, p_dry_run: false,
+          });
+          if (recs.error) throw new Error(`gsheet_apply_records: ${recs.error.message}`);
+          if (!recs.data) throw new Error('gsheet_apply_records returned no data');
+          results.push({ tab: '→ ERP tasks/services/activities', ok: true, result: recs.data as Json });
+
           const written = await writeErpIds(supabase, token, source);
           results.push({ tab: '→ sheet ERP ID', ok: true, result: { cells_written: written } });
         } catch (e) {

@@ -86,7 +86,7 @@ export async function getSheetSyncData(page: number, logPage: number): Promise<S
     changes: changes.map((c) => ({ ...c, projectLabel: c.project_id ? labels.get(c.project_id) ?? null : null })),
     changesTotal: changesRes.count ?? 0,
     page,
-    overwrites: overwrites.map((o) => ({ ...o, projectLabel: labels.get(o.project_id) ?? null })),
+    overwrites: overwrites.map((o) => ({ ...o, projectLabel: o.project_id ? labels.get(o.project_id) ?? null : null })),
     overwritesTotal: logRes.count ?? 0,
     logPage,
   };

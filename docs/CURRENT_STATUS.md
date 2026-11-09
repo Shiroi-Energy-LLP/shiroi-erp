@@ -34,7 +34,7 @@
 | **Docs lean-reset** (`spec 2026-06-19-docs-lean-reset-design.md`) | ~Done. CHANGELOG 320→40 KB, this file reset, advisory CI length-check added. |
 | **Theming → Solar Gold** | Token swap + 384-hex colour-shift + whole-rupee money shipped (June 18). Pending Vivek call: status-colour + label-map centralization (blocked on the label-wording decision). |
 | **Manivel reconciliation + Command Center** (migs 180–185) | Shipped to dev. Write-back of reconciled values into `projects` still pending. |
-| **Manivel Google Sheet live sync** (mig 224, `gsheet-sync`) | Phases 1+2 on dev (migs 224–225): dashboard sheet is master and overwrites ERP projects every 10 min; ERP ID written back. BOI sheet still 403 — share from vivek@shiroienergy.com. Not yet applied: Tasks / Services / Activities / Plant Monitoring / Project details tabs (mirrored only). |
+| **Manivel Google Sheet live sync** (mig 224, `gsheet-sync`) | Phases 1+2 on dev (migs 224–225): dashboard sheet is master and overwrites ERP projects every 10 min; ERP ID written back. BOI sheet still 403 — share from vivek@shiroienergy.com. Phase 3 (mig 226, 2026-11-09): Tasks/Services/Activities tabs also applied. Still mirror-only: Plant Monitoring, Project details. |
 | **Inverter monitoring** | FIMER/ABB + Sungrow + Deye live on dev; 4 residential FIMER EID lookups (Harsha / Baskar / Siddarth / Sriram) pending a portal lookup. |
 
 ---

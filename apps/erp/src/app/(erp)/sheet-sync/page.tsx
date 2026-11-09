@@ -33,7 +33,8 @@ export default async function SheetSyncPage({ searchParams }: Props) {
           Live sync with Manivel&apos;s Google Sheets, every 10 minutes. His dashboard sheet is the master: its
           Projects + Budgets tabs overwrite the linked ERP projects (name, size, status, locality, contract value),
           missing projects are created, and each project&apos;s ERP number is written into the sheet&apos;s
-          &quot;ERP ID&quot; column. Blank or ₹0 cells never erase ERP values. Every overwrite is logged below.
+          &quot;ERP ID&quot; column. The Tasks, Services and Activities tabs become ERP tasks, service tickets and
+          activities the same way. Blank or ₹0 cells never erase ERP values. Every write is logged below.
         </p>
       </div>
 
