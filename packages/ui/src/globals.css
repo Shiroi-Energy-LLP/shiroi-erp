@@ -16,7 +16,7 @@
     --secondary: 40 87% 55%;
     --secondary-foreground: 228 16% 8%;
     --muted: 216 19% 96%;
-    --muted-foreground: 223 8% 52%;
+    --muted-foreground: 222 6% 41%; /* #62666F, 5.4:1 on the page background */
     --accent: 37 100% 44%;
     --accent-foreground: 38 55% 8%;
     --destructive: 0 72% 51%;

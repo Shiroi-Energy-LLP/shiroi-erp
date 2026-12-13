@@ -32,7 +32,7 @@ interface StepBoqProps {
 }
 
 const STATUS_COLORS: Record<string, { bg: string; text: string; border: string }> = {
-  yet_to_finalize: { bg: '#F5F6F8', text: '#7C818E', border: '#DFE2E8' },
+  yet_to_finalize: { bg: '#F5F6F8', text: '#62666F', border: '#DFE2E8' },
   yet_to_place: { bg: '#FFFBEB', text: '#B45309', border: '#FDE68A' },
   order_placed: { bg: '#EFF6FF', text: '#2563EB', border: '#BFDBFE' },
   received: { bg: '#F0FDF4', text: '#059669', border: '#A7F3D0' },
@@ -198,7 +198,7 @@ export async function StepBoq({ projectId }: StepBoqProps) {
       {/* Status summary cards */}
       <div className="flex gap-3 flex-wrap">
         {Object.entries(statusCounts).map(([status, count]) => {
-          const colors = STATUS_COLORS[status] ?? { bg: '#F5F6F8', text: '#7C818E', border: '#DFE2E8' };
+          const colors = STATUS_COLORS[status] ?? { bg: '#F5F6F8', text: '#62666F', border: '#DFE2E8' };
           return (
             <div
               key={status}

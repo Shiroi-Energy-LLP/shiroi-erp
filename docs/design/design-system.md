@@ -83,8 +83,8 @@ V1 applied the dark green gradient to heroes, section backgrounds, sidebar, foot
   --n800: #2D3039;   /* Heavy text (rarely used) */
   --n700: #3F424D;   /* Primary body text on white — high contrast */
   --n600: #5A5E6B;   /* Secondary text, descriptions */
-  --n500: #7C818E;   /* Muted text, labels, captions, placeholders */
-  --n400: #9CA0AB;   /* Disabled text, timestamps */
+  --n500: #62666F;   /* Muted text, labels, captions, placeholders (Dec 2026: was #7C818E, failed 4.5:1) */
+  --n400: #686C78;   /* Disabled text, timestamps (Dec 2026: was #9CA0AB, failed 4.5:1) */
   --n300: #C2BBAE;   /* Border emphasis (hover), warm */
   --n200: #E5DFD3;   /* Default borders, dividers, input borders — warm */
   --n150: #EDE8DD;   /* Subtle borders, zebra stripe borders — warm */

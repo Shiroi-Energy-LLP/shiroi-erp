@@ -52,7 +52,7 @@ const STATUS_COLORS: Record<string, { bg: string; text: string; border: string }
   on_hold: { bg: '#FFFBEB', text: '#B45309', border: '#FDE68A' },
   disqualified: { bg: '#FEF2F2', text: '#991B1B', border: '#FECACA' },
   // Proposal statuses
-  draft: { bg: '#F5F6F8', text: '#7C818E', border: '#DFE2E8' },
+  draft: { bg: '#F5F6F8', text: '#62666F', border: '#DFE2E8' },
   sent: { bg: '#EFF6FF', text: '#2563EB', border: '#BFDBFE' },
   accepted: { bg: '#F0FDF4', text: '#16A34A', border: '#BBF7D0' },
   rejected: { bg: '#FEF2F2', text: '#991B1B', border: '#FECACA' },
@@ -539,7 +539,7 @@ export function DataTable({
           </span>
         );
       }
-      const colors = STATUS_COLORS[strVal] ?? { bg: '#F5F6F8', text: '#7C818E', border: '#DFE2E8' };
+      const colors = STATUS_COLORS[strVal] ?? { bg: '#F5F6F8', text: '#62666F', border: '#DFE2E8' };
       const label = col.options?.find((o) => o.value === strVal)?.label ?? strVal.replace(/_/g, ' ');
       return (
         <span {...editableProps}>
