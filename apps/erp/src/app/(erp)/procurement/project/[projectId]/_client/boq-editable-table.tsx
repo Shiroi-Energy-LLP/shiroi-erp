@@ -48,7 +48,7 @@ function StatusPill({ status }: { status: string }) {
   };
   const c = config[status] ?? { label: status, className: 'bg-n-100 text-n-600' };
   return (
-    <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-medium uppercase ${c.className}`}>
+    <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium uppercase ${c.className}`}>
       {c.label}
     </span>
   );
@@ -218,7 +218,7 @@ export function BoqEditableTable({
     <div>
       {/* Action bar */}
       <div className="flex items-center gap-2 flex-wrap px-3 py-2 border-b border-n-200 bg-n-50">
-        <span className="text-[11px] text-n-700 font-medium">
+        <span className="text-xs text-n-700 font-medium">
           {selected.size > 0
             ? `${selected.size} selected · ${formatINR(selectedTotal)}`
             : `${assignable.length} items ready for purchase`}
@@ -229,7 +229,7 @@ export function BoqEditableTable({
         {/* Competitive flow — Send RFQ */}
         <Button
           size="sm"
-          className="h-7 text-[10px] px-2 gap-1"
+          className="h-7 text-xs px-2 gap-1"
           disabled={selected.size === 0 || saving}
           onClick={handleSendRfq}
         >
@@ -240,11 +240,11 @@ export function BoqEditableTable({
         <div className="w-px h-5 bg-n-200 mx-1" />
 
         {/* Quick PO path — skip RFQ */}
-        <label className="text-[10px] text-n-500 font-medium">Or Quick PO to:</label>
+        <label className="text-xs text-n-500 font-medium">Or Quick PO to:</label>
         <select
           value={quickPoVendor}
           onChange={(e) => setQuickPoVendor(e.target.value)}
-          className="h-7 text-[11px] border border-n-200 rounded px-1.5 max-w-[180px]"
+          className="h-7 text-xs border border-n-200 rounded px-1.5 max-w-[180px]"
           disabled={saving}
         >
           <option value="">Select vendor...</option>
@@ -255,7 +255,7 @@ export function BoqEditableTable({
         <Button
           size="sm"
           variant="outline"
-          className="h-7 text-[10px] px-2 gap-1"
+          className="h-7 text-xs px-2 gap-1"
           disabled={!quickPoVendor || selected.size === 0 || saving}
           onClick={handleQuickPo}
         >
@@ -273,7 +273,7 @@ export function BoqEditableTable({
         />
 
         {message && (
-          <span className="text-[10px] text-p-600 font-medium ml-auto">{message}</span>
+          <span className="text-xs text-p-600 font-medium ml-auto">{message}</span>
         )}
       </div>
 
@@ -292,15 +292,15 @@ export function BoqEditableTable({
                   />
                 )}
               </th>
-              <th className="px-2 py-1.5 text-[10px] font-semibold text-n-500 uppercase w-8">#</th>
-              <th className="px-2 py-1.5 text-[10px] font-semibold text-n-500 uppercase">Category</th>
-              <th className="px-2 py-1.5 text-[10px] font-semibold text-n-500 uppercase">Description</th>
-              <th className="px-2 py-1.5 text-[10px] font-semibold text-n-500 uppercase">HSN</th>
-              <th className="px-2 py-1.5 text-[10px] font-semibold text-n-500 uppercase text-right">Qty</th>
-              <th className="px-2 py-1.5 text-[10px] font-semibold text-n-500 uppercase text-right">Rate</th>
-              <th className="px-2 py-1.5 text-[10px] font-semibold text-n-500 uppercase text-right">Total</th>
-              <th className="px-2 py-1.5 text-[10px] font-semibold text-n-500 uppercase">Status</th>
-              <th className="px-2 py-1.5 text-[10px] font-semibold text-n-500 uppercase">Vendor</th>
+              <th className="px-2 py-1.5 text-xs font-semibold text-n-500 uppercase w-8">#</th>
+              <th className="px-2 py-1.5 text-xs font-semibold text-n-500 uppercase">Category</th>
+              <th className="px-2 py-1.5 text-xs font-semibold text-n-500 uppercase">Description</th>
+              <th className="px-2 py-1.5 text-xs font-semibold text-n-500 uppercase">HSN</th>
+              <th className="px-2 py-1.5 text-xs font-semibold text-n-500 uppercase text-right">Qty</th>
+              <th className="px-2 py-1.5 text-xs font-semibold text-n-500 uppercase text-right">Rate</th>
+              <th className="px-2 py-1.5 text-xs font-semibold text-n-500 uppercase text-right">Total</th>
+              <th className="px-2 py-1.5 text-xs font-semibold text-n-500 uppercase">Status</th>
+              <th className="px-2 py-1.5 text-xs font-semibold text-n-500 uppercase">Vendor</th>
               {canEdit && (
                 <th className="px-2 py-1.5 w-8" aria-label="Edit" />
               )}
@@ -331,23 +331,23 @@ export function BoqEditableTable({
                           />
                         )}
                       </td>
-                      <td className="px-2 py-1 text-[10px] font-mono text-n-400">{item.line_number}</td>
-                      <td className="px-2 py-1 text-[11px] font-medium text-n-800">
+                      <td className="px-2 py-1 text-xs font-mono text-n-400">{item.line_number}</td>
+                      <td className="px-2 py-1 text-xs font-medium text-n-800">
                         {(item.item_category || '').replace(/_/g, ' ')}
                       </td>
-                      <td className="px-2 py-1 text-[11px] text-n-700 max-w-[240px] truncate" title={item.item_description}>
+                      <td className="px-2 py-1 text-xs text-n-700 max-w-[240px] truncate" title={item.item_description}>
                         {item.item_description}
                       </td>
-                      <td className="px-2 py-1 text-[10px] text-n-400 font-mono">{item.hsn_code ?? '—'}</td>
+                      <td className="px-2 py-1 text-xs text-n-400 font-mono">{item.hsn_code ?? '—'}</td>
 
                       {/* Qty — editable */}
-                      <td className="px-2 py-1 text-[11px] text-right font-mono">
+                      <td className="px-2 py-1 text-xs text-right font-mono">
                         {isEditing ? (
                           <input
                             type="number"
                             value={draft.quantity}
                             onChange={(e) => setDraft((d) => ({ ...d, quantity: e.target.value }))}
-                            className="w-16 h-6 text-[11px] border border-p-300 rounded px-1 text-right"
+                            className="w-16 h-6 text-xs border border-p-300 rounded px-1 text-right"
                             min="0.001"
                             step="any"
                             autoFocus
@@ -358,13 +358,13 @@ export function BoqEditableTable({
                       </td>
 
                       {/* Rate — editable */}
-                      <td className="px-2 py-1 text-[11px] text-right font-mono">
+                      <td className="px-2 py-1 text-xs text-right font-mono">
                         {isEditing ? (
                           <input
                             type="number"
                             value={draft.rate}
                             onChange={(e) => setDraft((d) => ({ ...d, rate: e.target.value }))}
-                            className="w-20 h-6 text-[11px] border border-p-300 rounded px-1 text-right"
+                            className="w-20 h-6 text-xs border border-p-300 rounded px-1 text-right"
                             min="0"
                             step="any"
                           />
@@ -373,11 +373,11 @@ export function BoqEditableTable({
                         )}
                       </td>
 
-                      <td className="px-2 py-1 text-[11px] text-right font-mono font-medium">
+                      <td className="px-2 py-1 text-xs text-right font-mono font-medium">
                         {formatINR(Number(item.total_price))}
                       </td>
                       <td className="px-2 py-1"><StatusPill status={item.procurement_status} /></td>
-                      <td className="px-2 py-1 text-[10px] text-n-600">{item.vendor_name ?? '—'}</td>
+                      <td className="px-2 py-1 text-xs text-n-600">{item.vendor_name ?? '—'}</td>
 
                       {/* Edit column */}
                       {canEdit && (
@@ -424,7 +424,7 @@ export function BoqEditableTable({
                     {/* Inline edit error row */}
                     {isEditing && editError && (
                       <tr>
-                        <td colSpan={canEdit ? 11 : 10} className="px-3 py-1 text-[10px] text-red-600 bg-red-50">
+                        <td colSpan={canEdit ? 11 : 10} className="px-3 py-1 text-xs text-red-600 bg-red-50">
                           {editError}
                         </td>
                       </tr>

@@ -49,7 +49,7 @@ function StageIndicator({ stages, currentIndex, onStageClick, className }: Stage
           <>
             <span
               className={cn(
-                'flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold',
+                'flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold',
                 dotCls
               )}
             >

@@ -62,7 +62,7 @@ export function DocumentList({ documents, canDelete = false }: DocumentListProps
             <div className="min-w-0 flex-1">
               <div className="text-sm font-medium text-n-900 truncate">{doc.name}</div>
               <div className="text-xs text-n-500 flex items-center gap-2 mt-0.5">
-                <Badge variant="outline" className="text-[10px] px-1.5 py-0">
+                <Badge variant="outline" className="text-xs px-1.5 py-0">
                   {DOCUMENT_CATEGORY_LABELS[doc.category] ?? doc.category}
                 </Badge>
                 <span>{formatFileSize(doc.size_bytes)}</span>

@@ -75,7 +75,7 @@ export function ProjectStepper({ projectId, completedStages }: ProjectStepperPro
                   className={`flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium whitespace-nowrap transition-colors ${stateCls}`}
                 >
                   <span
-                    className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${dotCls}`}
+                    className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${dotCls}`}
                   >
                     {isDone && !isActive ? <Check className="h-3 w-3" /> : idx + 1}
                   </span>

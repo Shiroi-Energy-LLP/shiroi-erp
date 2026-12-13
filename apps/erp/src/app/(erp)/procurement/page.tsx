@@ -29,21 +29,21 @@ const PRIORITY_OPTIONS = [
 function getStatusBadge(status: string | null) {
   switch (status) {
     case 'yet_to_place':
-      return <Badge variant="warning" className="text-[10px] px-1.5 py-0">Yet to Place</Badge>;
+      return <Badge variant="warning" className="text-xs px-1.5 py-0">Yet to Place</Badge>;
     case 'order_placed':
-      return <Badge variant="info" className="text-[10px] px-1.5 py-0">Order Placed</Badge>;
+      return <Badge variant="info" className="text-xs px-1.5 py-0">Order Placed</Badge>;
     case 'partially_received':
-      return <Badge variant="outline" className="text-[10px] px-1.5 py-0">Partial</Badge>;
+      return <Badge variant="outline" className="text-xs px-1.5 py-0">Partial</Badge>;
     case 'received':
-      return <Badge variant="success" className="text-[10px] px-1.5 py-0">Received</Badge>;
+      return <Badge variant="success" className="text-xs px-1.5 py-0">Received</Badge>;
     default:
-      return <Badge variant="outline" className="text-[10px] px-1.5 py-0">{status ?? '—'}</Badge>;
+      return <Badge variant="outline" className="text-xs px-1.5 py-0">{status ?? '—'}</Badge>;
   }
 }
 
 function getPriorityBadge(priority: string | null) {
-  if (priority === 'high') return <Badge variant="error" className="text-[10px] px-1.5 py-0">High</Badge>;
-  return <Badge variant="outline" className="text-[10px] px-1.5 py-0">Medium</Badge>;
+  if (priority === 'high') return <Badge variant="error" className="text-xs px-1.5 py-0">High</Badge>;
+  return <Badge variant="outline" className="text-xs px-1.5 py-0">Medium</Badge>;
 }
 
 interface ProcurementPageProps {
@@ -131,19 +131,19 @@ export default async function ProcurementPage({ searchParams }: ProcurementPageP
         <Card className="border-amber-200 bg-amber-50">
           <CardContent className="py-3 px-4 text-center">
             <div className="text-xl font-bold text-amber-700">{yetToPlaceCount}</div>
-            <div className="text-[10px] font-medium text-amber-600 uppercase">Yet to Place</div>
+            <div className="text-xs font-medium text-amber-600 uppercase">Yet to Place</div>
           </CardContent>
         </Card>
         <Card className="border-blue-200 bg-blue-50">
           <CardContent className="py-3 px-4 text-center">
             <div className="text-xl font-bold text-blue-700">{orderPlacedCount}</div>
-            <div className="text-[10px] font-medium text-blue-600 uppercase">Order Placed</div>
+            <div className="text-xs font-medium text-blue-600 uppercase">Order Placed</div>
           </CardContent>
         </Card>
         <Card className="border-green-200 bg-green-50">
           <CardContent className="py-3 px-4 text-center">
             <div className="text-xl font-bold text-green-700">{receivedCount}</div>
-            <div className="text-[10px] font-medium text-green-600 uppercase">Received</div>
+            <div className="text-xs font-medium text-green-600 uppercase">Received</div>
           </CardContent>
         </Card>
       </div>
@@ -165,16 +165,16 @@ export default async function ProcurementPage({ searchParams }: ProcurementPageP
             <table className="w-full text-sm [&_td]:align-top">
               <thead className="sticky top-0 z-10 bg-white shadow-[0_1px_0_0_rgb(229_231_235)]">
                   <tr className="border-b border-n-200 bg-n-50 text-left">
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider w-10">S.No</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Project Name</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Items</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">POs</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Received Date</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider text-right">Total Amount</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Status</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Priority</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Delivered Date</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider w-10"></th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider w-10">S.No</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Project Name</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Items</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">POs</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Received Date</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider text-right">Total Amount</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Status</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Priority</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Delivered Date</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider w-10"></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -189,7 +189,7 @@ export default async function ProcurementPage({ searchParams }: ProcurementPageP
                           className="text-p-600 hover:underline"
                         >
                           <div className="font-medium leading-tight">{item.project_number}</div>
-                          <div className="text-n-500 text-[10px] leading-tight max-w-[160px]">{item.customer_name}</div>
+                          <div className="text-n-500 text-xs leading-tight max-w-[160px]">{item.customer_name}</div>
                         </Link>
                       </td>
                       <td className="px-2 py-1.5 text-n-600 font-mono whitespace-nowrap">{item.item_count}</td>
@@ -223,20 +223,20 @@ export default async function ProcurementPage({ searchParams }: ProcurementPageP
           {/* Pagination */}
           {totalPages > 1 && (
             <div className="flex items-center justify-between px-4 py-2.5 border-t border-n-200 bg-n-50">
-              <span className="text-[11px] text-n-500">
+              <span className="text-xs text-n-500">
                 Page {currentPage} of {totalPages} &middot; {total} projects
               </span>
               <div className="flex gap-2">
                 {currentPage > 1 && (
                   <Link href={pageUrl(currentPage - 1)}>
-                    <Button size="sm" variant="outline" className="h-7 text-[11px] px-2.5">
+                    <Button size="sm" variant="outline" className="h-7 text-xs px-2.5">
                       &larr; Previous
                     </Button>
                   </Link>
                 )}
                 {currentPage < totalPages && (
                   <Link href={pageUrl(currentPage + 1)}>
-                    <Button size="sm" variant="outline" className="h-7 text-[11px] px-2.5">
+                    <Button size="sm" variant="outline" className="h-7 text-xs px-2.5">
                       Next &rarr;
                     </Button>
                   </Link>

@@ -60,7 +60,7 @@ export function CancelRfqButton({ rfqId, rfqNumber, status }: CancelRfqButtonPro
           e.stopPropagation();
           setOpen(true);
         }}
-        className="inline-flex items-center gap-0.5 h-5 px-1.5 text-[10px] rounded border border-n-200 text-red-700 hover:bg-red-50"
+        className="inline-flex items-center gap-0.5 h-5 px-1.5 text-xs rounded border border-n-200 text-red-700 hover:bg-red-50"
       >
         <Ban className="h-2.5 w-2.5" /> Cancel
       </button>

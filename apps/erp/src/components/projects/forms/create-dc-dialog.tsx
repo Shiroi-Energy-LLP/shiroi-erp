@@ -166,7 +166,7 @@ export function CreateDcDialog({ projectId, readyItems, siteAddress }: CreateDcD
                       />
                     </td>
                     <td className="px-3 py-2 font-medium">{item.item_description}</td>
-                    <td className="px-3 py-2 font-mono text-n-500 text-[11px]">{item.hsn_code || '\u2014'}</td>
+                    <td className="px-3 py-2 font-mono text-n-500 text-xs">{item.hsn_code || '\u2014'}</td>
                     <td className="px-3 py-2 text-right font-mono">{remaining} {item.unit}</td>
                     <td className="px-3 py-2 text-right">
                       {isSelected ? (

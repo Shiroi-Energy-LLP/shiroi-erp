@@ -150,7 +150,7 @@ export function DateRangeFilter({ label, fromParam, toParam, className }: DateRa
           </div>
           <div className="grid grid-cols-7 gap-0.5 mb-1">
             {WEEKDAYS.map((d) => (
-              <div key={d} className="text-[10px] font-medium text-n-400 text-center py-1">{d}</div>
+              <div key={d} className="text-xs font-medium text-n-400 text-center py-1">{d}</div>
             ))}
           </div>
           <div className="grid grid-cols-7 gap-0.5">
@@ -181,7 +181,7 @@ export function DateRangeFilter({ label, fromParam, toParam, className }: DateRa
             <button type="button" onClick={() => clear()} className="text-xs text-n-500 hover:text-n-900">
               Clear
             </button>
-            <span className="text-[11px] text-n-500">
+            <span className="text-xs text-n-500">
               {draftFrom ? isoToDisplay(draftFrom) : 'dd/mm/yyyy'} – {draftTo ? isoToDisplay(draftTo) : 'dd/mm/yyyy'}
             </span>
             <button

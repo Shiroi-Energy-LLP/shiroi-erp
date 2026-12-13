@@ -303,16 +303,16 @@ export default async function ProposalTab({ params }: ProposalTabProps) {
                       </Link>
                       <ProposalStatusBadge status={proposal.status} />
                       {proposal.is_budgetary ? (
-                        <Badge variant="warning" className="text-[10px]">
+                        <Badge variant="warning" className="text-xs">
                           Quick Quote
                         </Badge>
                       ) : (
-                        <Badge variant="info" className="text-[10px]">
+                        <Badge variant="info" className="text-xs">
                           Detailed
                         </Badge>
                       )}
                       {proposal.id === draftProposalId && (
-                        <Badge variant="neutral" className="text-[10px]">
+                        <Badge variant="neutral" className="text-xs">
                           Active Draft
                         </Badge>
                       )}

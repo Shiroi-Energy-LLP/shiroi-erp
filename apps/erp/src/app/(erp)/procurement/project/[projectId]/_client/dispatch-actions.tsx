@@ -77,7 +77,7 @@ export function DispatchActions({ po, viewerRole }: DispatchActionsProps) {
   const [dispatchBusy, setDispatchBusy] = React.useState(false);
 
   if (!canAct) {
-    return <span className="text-[10px] text-n-400">—</span>;
+    return <span className="text-xs text-n-400">—</span>;
   }
 
   async function handleMarkDispatched() {
@@ -135,7 +135,7 @@ export function DispatchActions({ po, viewerRole }: DispatchActionsProps) {
         <Button
           size="sm"
           variant="outline"
-          className="h-6 text-[10px] px-1.5 gap-1"
+          className="h-6 text-xs px-1.5 gap-1"
           disabled={busy !== null}
           onClick={handleMarkDispatched}
           title="Log that you've sent this PO to the vendor"
@@ -143,7 +143,7 @@ export function DispatchActions({ po, viewerRole }: DispatchActionsProps) {
           <Send className="h-3 w-3" />
           {busy === 'send' ? 'Marking…' : 'Mark dispatched'}
         </Button>
-        {error && <span className="text-[10px] text-red-600">{error}</span>}
+        {error && <span className="text-xs text-red-600">{error}</span>}
       </div>
     );
   }
@@ -156,7 +156,7 @@ export function DispatchActions({ po, viewerRole }: DispatchActionsProps) {
           <Button
             size="sm"
             variant="outline"
-            className="h-6 text-[10px] px-1.5 gap-1"
+            className="h-6 text-xs px-1.5 gap-1"
             onClick={() => {
               setError(null);
               setVendorDate(todayYMD());
@@ -169,7 +169,7 @@ export function DispatchActions({ po, viewerRole }: DispatchActionsProps) {
             <Truck className="h-3 w-3" />
             Record vendor dispatch
           </Button>
-          {error && <span className="text-[10px] text-red-600">{error}</span>}
+          {error && <span className="text-xs text-red-600">{error}</span>}
         </div>
         {renderDispatchDialog()}
       </>
@@ -184,7 +184,7 @@ export function DispatchActions({ po, viewerRole }: DispatchActionsProps) {
           <Button
             size="sm"
             variant="outline"
-            className="h-6 text-[10px] px-1.5 gap-1 border-green-300 text-green-700 hover:bg-green-50"
+            className="h-6 text-xs px-1.5 gap-1 border-green-300 text-green-700 hover:bg-green-50"
             disabled={busy !== null}
             onClick={handleAcknowledge}
             title="Mark this PO received — closes the loop"
@@ -195,7 +195,7 @@ export function DispatchActions({ po, viewerRole }: DispatchActionsProps) {
           <Button
             size="sm"
             variant="ghost"
-            className="h-6 text-[10px] px-1.5 gap-1"
+            className="h-6 text-xs px-1.5 gap-1"
             onClick={() => {
               setError(null);
               setVendorDate(po.vendor_dispatch_date ?? todayYMD());
@@ -207,7 +207,7 @@ export function DispatchActions({ po, viewerRole }: DispatchActionsProps) {
           >
             Edit
           </Button>
-          {error && <span className="text-[10px] text-red-600">{error}</span>}
+          {error && <span className="text-xs text-red-600">{error}</span>}
         </div>
         {renderDispatchDialog()}
       </>
@@ -233,9 +233,9 @@ export function DispatchActions({ po, viewerRole }: DispatchActionsProps) {
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-2 text-[11px]">
+          <div className="space-y-2 text-xs">
             <div>
-              <label className="block text-[10px] uppercase tracking-wide text-n-500 font-medium mb-1">
+              <label className="block text-xs uppercase tracking-wide text-n-500 font-medium mb-1">
                 Vendor dispatch date *
               </label>
               <input
@@ -246,7 +246,7 @@ export function DispatchActions({ po, viewerRole }: DispatchActionsProps) {
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase tracking-wide text-n-500 font-medium mb-1">
+              <label className="block text-xs uppercase tracking-wide text-n-500 font-medium mb-1">
                 Tracking number (optional)
               </label>
               <input
@@ -258,7 +258,7 @@ export function DispatchActions({ po, viewerRole }: DispatchActionsProps) {
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase tracking-wide text-n-500 font-medium mb-1">
+              <label className="block text-xs uppercase tracking-wide text-n-500 font-medium mb-1">
                 Expected delivery date (optional)
               </label>
               <input
@@ -270,13 +270,13 @@ export function DispatchActions({ po, viewerRole }: DispatchActionsProps) {
             </div>
           </div>
 
-          {error && <p className="text-[11px] text-red-600">{error}</p>}
+          {error && <p className="text-xs text-red-600">{error}</p>}
 
           <DialogFooter>
             <Button
               size="sm"
               variant="outline"
-              className="h-8 text-[11px]"
+              className="h-8 text-xs"
               disabled={dispatchBusy}
               onClick={() => setDispatchOpen(false)}
             >
@@ -284,7 +284,7 @@ export function DispatchActions({ po, viewerRole }: DispatchActionsProps) {
             </Button>
             <Button
               size="sm"
-              className="h-8 text-[11px]"
+              className="h-8 text-xs"
               disabled={dispatchBusy || !vendorDate}
               onClick={handleRecordDispatch}
             >

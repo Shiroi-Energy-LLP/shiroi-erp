@@ -163,31 +163,31 @@ export default async function ProcurementProjectPage({ params, searchParams }: P
         <Card>
           <CardContent className="py-3 px-4 text-center">
             <div className="text-lg font-bold text-n-900">{items.length}</div>
-            <div className="text-[10px] text-n-500 uppercase font-medium">Total Items</div>
+            <div className="text-xs text-n-500 uppercase font-medium">Total Items</div>
           </CardContent>
         </Card>
         <Card className="border-amber-200 bg-amber-50">
           <CardContent className="py-3 px-4 text-center">
             <div className="text-lg font-bold text-amber-700">{yetToPlace}</div>
-            <div className="text-[10px] text-amber-600 uppercase font-medium">Yet to Place</div>
+            <div className="text-xs text-amber-600 uppercase font-medium">Yet to Place</div>
           </CardContent>
         </Card>
         <Card className="border-blue-200 bg-blue-50">
           <CardContent className="py-3 px-4 text-center">
             <div className="text-lg font-bold text-blue-700">{ordered}</div>
-            <div className="text-[10px] text-blue-600 uppercase font-medium">Ordered</div>
+            <div className="text-xs text-blue-600 uppercase font-medium">Ordered</div>
           </CardContent>
         </Card>
         <Card className="border-green-200 bg-green-50">
           <CardContent className="py-3 px-4 text-center">
             <div className="text-lg font-bold text-green-700">{received}</div>
-            <div className="text-[10px] text-green-600 uppercase font-medium">Received</div>
+            <div className="text-xs text-green-600 uppercase font-medium">Received</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="py-3 px-4 text-center">
             <div className="text-lg font-bold font-mono text-n-900">{formatINR(totalWithTax)}</div>
-            <div className="text-[10px] text-n-500 uppercase font-medium">Total (incl. GST)</div>
+            <div className="text-xs text-n-500 uppercase font-medium">Total (incl. GST)</div>
           </CardContent>
         </Card>
       </div>
@@ -207,7 +207,7 @@ export default async function ProcurementProjectPage({ params, searchParams }: P
             <>
               <span>{t.label}</span>
               {t.count > 0 && (
-                <Badge variant="secondary" className="h-4 px-1.5 text-[10px]">
+                <Badge variant="secondary" className="h-4 px-1.5 text-xs">
                   {t.count}
                 </Badge>
               )}

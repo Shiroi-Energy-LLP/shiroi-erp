@@ -177,7 +177,7 @@ export function CategoryBox({
           <Icon className="h-3.5 w-3.5 text-n-500" />
           {category.label}
           {totalCount > 0 && (
-            <span className="text-[11px] text-n-400 font-normal">({totalCount})</span>
+            <span className="text-xs text-n-400 font-normal">({totalCount})</span>
           )}
         </CardTitle>
       </CardHeader>
@@ -189,7 +189,7 @@ export function CategoryBox({
           </div>
         )}
         {totalCount === 0 && !generatedDocs ? (
-          <p className="text-[11px] text-n-300 text-center py-3">
+          <p className="text-xs text-n-300 text-center py-3">
             {isDropTarget ? 'Drop here' : 'Drag files here'}
           </p>
         ) : (

@@ -11,7 +11,7 @@ const CardLabel = React.forwardRef<HTMLDivElement, CardLabelProps>(
     <div
       ref={ref}
       className={cn(
-        'text-[10px] font-semibold uppercase tracking-wider text-n-500',
+        'text-xs font-semibold uppercase tracking-wider text-n-500',
         underline && 'border-b border-n-150 pb-1.5',
         className
       )}

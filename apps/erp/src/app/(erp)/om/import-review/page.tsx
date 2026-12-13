@@ -142,21 +142,21 @@ export default async function ImportReviewPage({ searchParams }: PageProps) {
           <CardContent className="py-3">
             <div className="text-xs text-n-500 uppercase tracking-wider">Pending review</div>
             <div className="text-2xl font-heading font-bold text-n-900 mt-1">{summary.pending}</div>
-            <div className="text-[10px] text-n-500 mt-0.5">{summary.completed_pending} Status=Completed</div>
+            <div className="text-xs text-n-500 mt-0.5">{summary.completed_pending} Status=Completed</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="py-3">
             <div className="text-xs text-n-500 uppercase tracking-wider">Already in DB (exact)</div>
             <div className="text-2xl font-heading font-bold text-n-900 mt-1">{summary.exact_pending}</div>
-            <div className="text-[10px] text-n-500 mt-0.5">Confirm matches</div>
+            <div className="text-xs text-n-500 mt-0.5">Confirm matches</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="py-3">
             <div className="text-xs text-n-500 uppercase tracking-wider">Likely matches (fuzzy)</div>
             <div className="text-2xl font-heading font-bold text-amber-600 mt-1">{summary.fuzzy_pending}</div>
-            <div className="text-[10px] text-n-500 mt-0.5">Needs your eyeball</div>
+            <div className="text-xs text-n-500 mt-0.5">Needs your eyeball</div>
           </CardContent>
         </Card>
         <Card>
@@ -164,7 +164,7 @@ export default async function ImportReviewPage({ searchParams }: PageProps) {
             <div className="text-xs text-n-500 uppercase tracking-wider">Imported</div>
             <div className="text-2xl font-heading font-bold text-[#16A34A] mt-1">{summary.imported}</div>
             {summary.errors > 0 && (
-              <div className="text-[10px] text-red-600 mt-0.5">{summary.errors} errors</div>
+              <div className="text-xs text-red-600 mt-0.5">{summary.errors} errors</div>
             )}
           </CardContent>
         </Card>

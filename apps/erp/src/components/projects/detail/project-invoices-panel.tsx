@@ -59,15 +59,15 @@ export async function ProjectInvoicesPanel({ projectId }: ProjectInvoicesPanelPr
         {invoices.length > 0 && (
           <div className="flex gap-6 mt-3 pt-3 border-t border-n-100">
             <div>
-              <div className="text-[10px] uppercase tracking-wider text-n-500">Invoiced</div>
+              <div className="text-xs uppercase tracking-wider text-n-500">Invoiced</div>
               <div className="text-sm font-mono font-semibold text-n-900">{formatINR(totalInvoiced)}</div>
             </div>
             <div>
-              <div className="text-[10px] uppercase tracking-wider text-n-500">Received</div>
+              <div className="text-xs uppercase tracking-wider text-n-500">Received</div>
               <div className="text-sm font-mono font-semibold text-shiroi-green">{formatINR(totalPaid)}</div>
             </div>
             <div>
-              <div className="text-[10px] uppercase tracking-wider text-n-500">Outstanding</div>
+              <div className="text-xs uppercase tracking-wider text-n-500">Outstanding</div>
               <div className={`text-sm font-mono font-semibold ${totalOutstanding > 0 ? 'text-red-600' : 'text-n-500'}`}>
                 {formatINR(totalOutstanding)}
               </div>

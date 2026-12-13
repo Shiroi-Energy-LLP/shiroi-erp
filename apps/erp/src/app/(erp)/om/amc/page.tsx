@@ -88,22 +88,22 @@ export default async function AmcPage({ searchParams }: AmcPageProps) {
       {/* Summary Cards — scroll away */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="rounded-lg border border-n-200 bg-white px-3 py-2.5">
-          <div className="text-[11px] uppercase tracking-wider text-n-500">Total AMC</div>
+          <div className="text-xs uppercase tracking-wider text-n-500">Total AMC</div>
           <div className="mt-0.5 text-xl font-bold text-n-900">{contracts.length}</div>
-          <div className="mt-0.5 text-[11px] text-n-400">
+          <div className="mt-0.5 text-xs text-n-400">
             {freeCount} free · {paidCount} paid
           </div>
         </div>
         <div className="rounded-lg border border-red-200 bg-white px-3 py-2.5">
-          <div className="text-[11px] uppercase tracking-wider text-red-600">Open</div>
+          <div className="text-xs uppercase tracking-wider text-red-600">Open</div>
           <div className="mt-0.5 text-xl font-bold text-red-700">{openContracts}</div>
         </div>
         <div className="rounded-lg border border-green-200 bg-white px-3 py-2.5">
-          <div className="text-[11px] uppercase tracking-wider text-green-600">Closed</div>
+          <div className="text-xs uppercase tracking-wider text-green-600">Closed</div>
           <div className="mt-0.5 text-xl font-bold text-green-700">{closedContracts}</div>
         </div>
         <div className="rounded-lg border border-blue-200 bg-white px-3 py-2.5">
-          <div className="text-[11px] uppercase tracking-wider text-blue-600">Free vs Paid</div>
+          <div className="text-xs uppercase tracking-wider text-blue-600">Free vs Paid</div>
           <div className="mt-0.5 text-lg font-bold text-blue-700">{freeCount} / {paidCount}</div>
         </div>
       </div>
@@ -125,15 +125,15 @@ export default async function AmcPage({ searchParams }: AmcPageProps) {
             <table className="w-full text-sm [&_td]:align-top">
               <thead className="sticky top-0 z-10 bg-white shadow-[0_1px_0_0_rgb(229_231_235)]">
                   <tr className="border-b border-n-200 bg-n-50 text-left">
-                    <th className="px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-n-500">Project Name</th>
-                    <th className="px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-n-500">Category</th>
-                    <th className="px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-n-500">Scheduled Visits</th>
-                    <th className="px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-n-500">Status</th>
-                    <th className="px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-n-500">Next AMC Date</th>
-                    <th className="px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-n-500">Completed Date</th>
-                    <th className="px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-n-500">Amount</th>
-                    <th className="px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-n-500">Notes</th>
-                    <th className="px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-n-500 w-20">Actions</th>
+                    <th className="px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-n-500">Project Name</th>
+                    <th className="px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-n-500">Category</th>
+                    <th className="px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-n-500">Scheduled Visits</th>
+                    <th className="px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-n-500">Status</th>
+                    <th className="px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-n-500">Next AMC Date</th>
+                    <th className="px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-n-500">Completed Date</th>
+                    <th className="px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-n-500">Amount</th>
+                    <th className="px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-n-500">Notes</th>
+                    <th className="px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-n-500 w-20">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -164,7 +164,7 @@ export default async function AmcPage({ searchParams }: AmcPageProps) {
                         <td className="px-3 py-2.5">
                           <Badge
                             variant={isFree ? 'outline' : 'info'}
-                            className="px-1.5 py-0 text-[11px]"
+                            className="px-1.5 py-0 text-xs"
                           >
                             {isFree ? 'Free AMC' : 'Paid AMC'}
                           </Badge>
@@ -237,7 +237,7 @@ export default async function AmcPage({ searchParams }: AmcPageProps) {
                         {/* Actions — contract number + per-row delete */}
                         <td className="whitespace-nowrap px-3 py-2.5">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-mono text-[10px] text-n-300">{contract.contract_number}</span>
+                            <span className="font-mono text-xs text-n-300">{contract.contract_number}</span>
                             {canDeleteAmc && (
                               <DeleteAmcButton
                                 contractId={contract.id}

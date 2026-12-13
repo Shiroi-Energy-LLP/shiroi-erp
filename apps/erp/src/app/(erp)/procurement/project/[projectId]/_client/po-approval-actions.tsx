@@ -114,7 +114,7 @@ export function POApprovalActions({
         <Button
           size="sm"
           variant="outline"
-          className="h-6 text-[10px] px-1.5 gap-1"
+          className="h-6 text-xs px-1.5 gap-1"
           disabled={busy !== null}
           onClick={handleSend}
           title={po.approval_status === 'rejected' ? 'Re-submit for approval' : 'Send for approval'}
@@ -126,7 +126,7 @@ export function POApprovalActions({
           )}
           {!compact && (busy === 'send' ? 'Sending…' : po.approval_status === 'rejected' ? 'Re-submit' : 'Send for approval')}
         </Button>
-        {error && <span className="text-[10px] text-red-600">{error}</span>}
+        {error && <span className="text-xs text-red-600">{error}</span>}
       </div>
     );
   }
@@ -135,7 +135,7 @@ export function POApprovalActions({
   if (po.approval_status === 'pending_approval') {
     if (!isFounder) {
       return (
-        <span className="text-[10px] text-amber-700 italic">Awaiting founder approval</span>
+        <span className="text-xs text-amber-700 italic">Awaiting founder approval</span>
       );
     }
     return (
@@ -144,7 +144,7 @@ export function POApprovalActions({
           <Button
             size="sm"
             variant="outline"
-            className="h-6 text-[10px] px-1.5 gap-1 border-green-300 text-green-700 hover:bg-green-50"
+            className="h-6 text-xs px-1.5 gap-1 border-green-300 text-green-700 hover:bg-green-50"
             disabled={busy !== null}
             onClick={handleApprove}
             title="Approve this PO"
@@ -155,7 +155,7 @@ export function POApprovalActions({
           <Button
             size="sm"
             variant="outline"
-            className="h-6 text-[10px] px-1.5 gap-1 border-red-300 text-red-700 hover:bg-red-50"
+            className="h-6 text-xs px-1.5 gap-1 border-red-300 text-red-700 hover:bg-red-50"
             disabled={busy !== null}
             onClick={() => {
               setError(null);
@@ -167,7 +167,7 @@ export function POApprovalActions({
             <X className="h-3 w-3" />
             {!compact && 'Reject'}
           </Button>
-          {error && <span className="text-[10px] text-red-600">{error}</span>}
+          {error && <span className="text-xs text-red-600">{error}</span>}
         </div>
 
         <Dialog open={rejectOpen} onOpenChange={setRejectOpen}>
@@ -182,7 +182,7 @@ export function POApprovalActions({
               </DialogDescription>
             </DialogHeader>
             <div>
-              <label className="block text-[10px] uppercase tracking-wide text-n-500 font-medium mb-1">
+              <label className="block text-xs uppercase tracking-wide text-n-500 font-medium mb-1">
                 Reason for rejection
               </label>
               <textarea
@@ -190,16 +190,16 @@ export function POApprovalActions({
                 onChange={(e) => setRejectReason(e.target.value)}
                 rows={4}
                 placeholder="e.g. rate too high — re-quote with vendor, missing delivery timeline, etc."
-                className="w-full text-[11px] border border-n-200 rounded px-2 py-1.5"
+                className="w-full text-xs border border-n-200 rounded px-2 py-1.5"
                 autoFocus
               />
             </div>
-            {error && <p className="text-[11px] text-red-600">{error}</p>}
+            {error && <p className="text-xs text-red-600">{error}</p>}
             <DialogFooter>
               <Button
                 size="sm"
                 variant="outline"
-                className="h-8 text-[11px]"
+                className="h-8 text-xs"
                 disabled={busy === 'reject'}
                 onClick={() => setRejectOpen(false)}
               >
@@ -208,7 +208,7 @@ export function POApprovalActions({
               <Button
                 size="sm"
                 variant="destructive"
-                className="h-8 text-[11px]"
+                className="h-8 text-xs"
                 disabled={busy === 'reject' || !rejectReason.trim()}
                 onClick={handleReject}
               >

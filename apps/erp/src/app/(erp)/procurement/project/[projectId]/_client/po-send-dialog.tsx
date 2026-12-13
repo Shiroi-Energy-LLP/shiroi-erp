@@ -125,7 +125,7 @@ export function POSendDialog({ po, vendor, open, onOpenChange }: POSendDialogPro
             type="button"
             disabled={!vendor.email || busy !== null}
             onClick={handleEmail}
-            className="w-full inline-flex items-center justify-between gap-2 px-3 py-2 text-[11px] rounded border border-n-200 hover:bg-n-50 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="w-full inline-flex items-center justify-between gap-2 px-3 py-2 text-xs rounded border border-n-200 hover:bg-n-50 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <span className="inline-flex items-center gap-1.5">
               <Mail className="h-3.5 w-3.5 text-n-600" />
@@ -140,7 +140,7 @@ export function POSendDialog({ po, vendor, open, onOpenChange }: POSendDialogPro
             type="button"
             disabled={!vendor.phone || busy !== null}
             onClick={handleWhatsApp}
-            className="w-full inline-flex items-center justify-between gap-2 px-3 py-2 text-[11px] rounded border border-n-200 hover:bg-green-50 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="w-full inline-flex items-center justify-between gap-2 px-3 py-2 text-xs rounded border border-n-200 hover:bg-green-50 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <span className="inline-flex items-center gap-1.5">
               <MessageCircle className="h-3.5 w-3.5 text-green-700" />
@@ -151,18 +151,18 @@ export function POSendDialog({ po, vendor, open, onOpenChange }: POSendDialogPro
             </span>
           </button>
 
-          <p className="text-[10px] text-n-500 pt-1">
+          <p className="text-xs text-n-500 pt-1">
             Attach the Download PDF (from the PO detail page) to the email or WhatsApp message — vendors don&apos;t have a portal login yet.
           </p>
         </div>
 
-        {error && <p className="text-[11px] text-red-600">{error}</p>}
+        {error && <p className="text-xs text-red-600">{error}</p>}
 
         <DialogFooter>
           <Button
             size="sm"
             variant="outline"
-            className="h-8 text-[11px]"
+            className="h-8 text-xs"
             onClick={() => onOpenChange(false)}
           >
             Close

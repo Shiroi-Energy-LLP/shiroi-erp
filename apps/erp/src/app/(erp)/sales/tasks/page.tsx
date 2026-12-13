@@ -55,7 +55,7 @@ function SortLink({
   return (
     <Link
       href={href}
-      className={`flex items-center gap-0.5 uppercase tracking-wider text-[10px] font-semibold ${
+      className={`flex items-center gap-0.5 uppercase tracking-wider text-xs font-semibold ${
         isActive ? 'text-p-700' : 'text-n-500 hover:text-n-700'
       }`}
     >
@@ -135,17 +135,17 @@ export default async function SalesTeamTasksPage({ searchParams }: SalesTasksPag
               <table className="w-full text-sm [&_td]:align-top">
                 <thead>
                   <tr className="border-b border-n-200 bg-n-50 text-left">
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Client</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Task</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Type</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Client</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Task</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Type</th>
                     <th className="px-2 py-2">
                       <SortLink col="assignee_name" label="Assignee" currentSort={sortBy} currentDir={sortDir} />
                     </th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Priority</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Priority</th>
                     <th className="px-2 py-2">
                       <SortLink col="due_date" label="Due Date" currentSort={sortBy} currentDir={sortDir} />
                     </th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Status</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Status</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -184,7 +184,7 @@ export default async function SalesTeamTasksPage({ searchParams }: SalesTasksPag
 
                         {/* Priority */}
                         <td className="px-2 py-1.5 whitespace-nowrap">
-                          <Badge variant={getPriorityVariant(task.priority)} className="text-[10px] px-1.5 py-0">
+                          <Badge variant={getPriorityVariant(task.priority)} className="text-xs px-1.5 py-0">
                             {task.priority?.charAt(0).toUpperCase() + task.priority?.slice(1)}
                           </Badge>
                         </td>
@@ -194,7 +194,7 @@ export default async function SalesTeamTasksPage({ searchParams }: SalesTasksPag
                           {task.due_date ? (
                             <span className={overdue ? 'text-red-600 font-medium' : 'text-n-600'}>
                               {formatDate(task.due_date)}
-                              {overdue && <span className="ml-1 text-[10px]">(overdue)</span>}
+                              {overdue && <span className="ml-1 text-xs">(overdue)</span>}
                             </span>
                           ) : (
                             <span className="text-n-300">—</span>
@@ -204,11 +204,11 @@ export default async function SalesTeamTasksPage({ searchParams }: SalesTasksPag
                         {/* Status */}
                         <td className="px-2 py-1.5 whitespace-nowrap">
                           {task.is_completed ? (
-                            <Badge variant="success" className="text-[10px] px-1.5 py-0">Done</Badge>
+                            <Badge variant="success" className="text-xs px-1.5 py-0">Done</Badge>
                           ) : overdue ? (
-                            <Badge variant="error" className="text-[10px] px-1.5 py-0">Overdue</Badge>
+                            <Badge variant="error" className="text-xs px-1.5 py-0">Overdue</Badge>
                           ) : (
-                            <Badge variant="outline" className="text-[10px] px-1.5 py-0">Open</Badge>
+                            <Badge variant="outline" className="text-xs px-1.5 py-0">Open</Badge>
                           )}
                         </td>
                       </tr>

@@ -22,7 +22,7 @@ const CEIG_STAGE_STYLES: Record<string, { bg: string; text: string; label: strin
   reapplied:            { bg: '#FFF7ED', text: '#9A3412', label: 'Reapplied' },
 };
 
-const PILL_CLS = 'inline-flex items-center rounded-full px-2 text-[10px] font-semibold uppercase tracking-wider h-5 whitespace-nowrap';
+const PILL_CLS = 'inline-flex items-center rounded-full px-2 text-xs font-semibold uppercase tracking-wider h-5 whitespace-nowrap';
 
 function BadgePill({ bg, text, label, className = '' }: { bg: string; text: string; label: string; className?: string }) {
   return (

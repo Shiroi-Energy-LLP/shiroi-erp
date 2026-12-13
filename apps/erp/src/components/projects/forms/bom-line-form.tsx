@@ -649,43 +649,43 @@ export function BoiEditButton({ projectId, item, units: unitsProp }: { projectId
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30" onClick={() => setOpen(false)}>
       <div className="bg-white rounded-lg shadow-lg p-4 w-[440px] space-y-3" onClick={(e) => e.stopPropagation()}>
         <h4 className="text-sm font-semibold text-n-900">Edit BOI item</h4>
-        <p className="text-[11px] text-n-500">
+        <p className="text-xs text-n-500">
           Edits are allowed in any BOI state and recorded in the item&apos;s change history.
         </p>
         <div>
-          <label className="block text-[10px] text-n-500 mb-0.5">Description *</label>
+          <label className="block text-xs text-n-500 mb-0.5">Description *</label>
           <Input value={form.item_description}
             onChange={(e) => setForm({ ...form, item_description: e.target.value })} className="text-xs h-8" />
         </div>
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label className="block text-[10px] text-n-500 mb-0.5">Brand</label>
+            <label className="block text-xs text-n-500 mb-0.5">Brand</label>
             <Input value={form.brand} onChange={(e) => setForm({ ...form, brand: e.target.value })} className="text-xs h-8" />
           </div>
           <div>
-            <label className="block text-[10px] text-n-500 mb-0.5">Model</label>
+            <label className="block text-xs text-n-500 mb-0.5">Model</label>
             <Input value={form.model} onChange={(e) => setForm({ ...form, model: e.target.value })} className="text-xs h-8" />
           </div>
         </div>
         <div className="grid grid-cols-4 gap-2">
           <div>
-            <label className="block text-[10px] text-n-500 mb-0.5">Qty *</label>
+            <label className="block text-xs text-n-500 mb-0.5">Qty *</label>
             <Input type="number" step="0.01" value={form.quantity}
               onChange={(e) => setForm({ ...form, quantity: e.target.value })} className="text-xs h-8" />
           </div>
           <div>
-            <label className="block text-[10px] text-n-500 mb-0.5">Unit</label>
+            <label className="block text-xs text-n-500 mb-0.5">Unit</label>
             <Select value={form.unit} onChange={(e) => setForm({ ...form, unit: e.target.value })} className="text-xs h-8">
               {unitList.map((u) => <option key={u} value={u}>{u}</option>)}
             </Select>
           </div>
           <div>
-            <label className="block text-[10px] text-n-500 mb-0.5">Rate</label>
+            <label className="block text-xs text-n-500 mb-0.5">Rate</label>
             <Input type="number" step="0.01" value={form.unit_price}
               onChange={(e) => setForm({ ...form, unit_price: e.target.value })} className="text-xs h-8" />
           </div>
           <div>
-            <label className="block text-[10px] text-n-500 mb-0.5">GST %</label>
+            <label className="block text-xs text-n-500 mb-0.5">GST %</label>
             <Select value={form.gst_rate} onChange={(e) => setForm({ ...form, gst_rate: e.target.value })} className="text-xs h-8">
               {GST_RATES.map((r) => <option key={r} value={r}>{r}%</option>)}
             </Select>
@@ -730,20 +730,20 @@ export function BoiItemHistoryButton({ itemId }: { itemId: string }) {
       </Button>
       {open && (
         <div className="absolute right-0 z-50 mt-1 w-[340px] rounded-md border border-n-200 bg-white shadow-md p-2 max-h-60 overflow-y-auto text-left">
-          {loading && <p className="text-[11px] text-n-400 px-1 py-2">Loading…</p>}
+          {loading && <p className="text-xs text-n-400 px-1 py-2">Loading…</p>}
           {!loading && entries !== null && entries.length === 0 && (
-            <p className="text-[11px] text-n-400 px-1 py-2">No edits recorded for this item.</p>
+            <p className="text-xs text-n-400 px-1 py-2">No edits recorded for this item.</p>
           )}
           {!loading && (entries ?? []).map((e) => (
             <div key={e.id} className="border-b border-n-100 last:border-0 px-1 py-1.5">
-              <div className="text-[10px] text-n-500">
+              <div className="text-xs text-n-500">
                 {new Date(e.changed_at).toLocaleString('en-IN', {
                   timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit',
                 })}
                 {e.changed_by_name ? ` · ${e.changed_by_name}` : ''}
               </div>
               {Object.entries(e.changes).map(([field, c]) => (
-                <div key={field} className="text-[11px] text-n-700">
+                <div key={field} className="text-xs text-n-700">
                   <span className="font-medium">{field.replace(/_/g, ' ')}</span>:{' '}
                   <span className="line-through text-n-400">{c.old ?? '—'}</span>{' → '}
                   <span>{c.new ?? '—'}</span>

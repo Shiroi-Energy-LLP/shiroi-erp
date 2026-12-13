@@ -67,13 +67,13 @@ export function ProjectsTable({ rows, showActions = true }: Props) {
             {/* Flags */}
             <span className="flex flex-wrap gap-1 items-center">
               {row.is_likely_duplicate && (
-                <Badge variant="destructive" className="text-[10px] px-1 py-0">LikelyDup</Badge>
+                <Badge variant="destructive" className="text-xs px-1 py-0">LikelyDup</Badge>
               )}
               {row.hubspot_deal_id && (
-                <Badge variant="secondary" className="text-[10px] px-1 py-0">HubSpot</Badge>
+                <Badge variant="secondary" className="text-xs px-1 py-0">HubSpot</Badge>
               )}
               {row.pv_ref_in_notes && (
-                <span className="text-[10px] text-n-500 font-mono">{row.pv_ref_in_notes}</span>
+                <span className="text-xs text-n-500 font-mono">{row.pv_ref_in_notes}</span>
               )}
               {(row.financials_invalidated || row.system_size_uncertain) && (
                 <AlertTriangle className="h-3 w-3 text-amber-500" />

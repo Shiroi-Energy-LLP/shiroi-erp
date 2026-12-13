@@ -166,15 +166,15 @@ export default async function ServiceTicketsPage({ searchParams }: TicketsPagePr
             <table className="w-full text-sm [&_td]:align-top">
               <thead className="sticky top-0 z-10 bg-white shadow-[0_1px_0_0_rgb(229_231_235)]">
                   <tr className="border-b border-n-200 bg-n-50 text-left">
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Project</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Title</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Issue Type</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Assigned To</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Status</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Created</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Done By</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Amount (₹)</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider w-16">Actions</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Project</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Title</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Issue Type</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Assigned To</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Status</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Created</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Done By</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Amount (₹)</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider w-16">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -273,20 +273,20 @@ export default async function ServiceTicketsPage({ searchParams }: TicketsPagePr
           {/* Pagination */}
           {totalPages > 1 && (
             <div className="flex items-center justify-between px-4 py-2.5 border-t border-n-200 bg-n-50">
-              <span className="text-[11px] text-n-500">
+              <span className="text-xs text-n-500">
                 Page {currentPage} of {totalPages} &middot; {total} tickets
               </span>
               <div className="flex gap-2">
                 {currentPage > 1 && (
                   <Link href={pageUrl(currentPage - 1)}>
-                    <Button size="sm" variant="outline" className="h-7 text-[11px] px-2.5">
+                    <Button size="sm" variant="outline" className="h-7 text-xs px-2.5">
                       ← Previous
                     </Button>
                   </Link>
                 )}
                 {currentPage < totalPages && (
                   <Link href={pageUrl(currentPage + 1)}>
-                    <Button size="sm" variant="outline" className="h-7 text-[11px] px-2.5">
+                    <Button size="sm" variant="outline" className="h-7 text-xs px-2.5">
                       Next →
                     </Button>
                   </Link>

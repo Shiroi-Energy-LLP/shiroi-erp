@@ -75,12 +75,12 @@ export function ActualsLockButton({
         )}
       </Button>
       {isLocked && lockedByName && (
-        <span className="text-[10px] text-n-500">
+        <span className="text-xs text-n-500">
           Locked by {lockedByName}
           {lockedAt ? ` on ${new Date(lockedAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}` : ''}
         </span>
       )}
-      {error && <span className="text-[10px] text-red-600">{error}</span>}
+      {error && <span className="text-xs text-red-600">{error}</span>}
     </div>
   );
 }
@@ -153,11 +153,11 @@ export function EditableQtyCell({
           if (e.key === 'Escape') setEditing(false);
         }}
       />
-      <span className="text-[10px] text-n-500">{unit}</span>
+      <span className="text-xs text-n-500">{unit}</span>
       <button onClick={handleSave} disabled={saving} className="text-green-600 hover:text-green-700">
         <Check className="h-3 w-3" />
       </button>
-      <button onClick={() => setEditing(false)} className="text-[10px] text-n-400">✕</button>
+      <button onClick={() => setEditing(false)} className="text-xs text-n-400">✕</button>
     </div>
   );
 }

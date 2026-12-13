@@ -97,7 +97,7 @@ export function SearchableProjectSelect({
       {open && (
         <div className="absolute z-50 top-full left-0 right-0 mt-1 bg-white border border-n-200 rounded-md shadow-lg max-h-48 overflow-y-auto">
           {loading ? (
-            <div className="px-2 py-2 text-[10px] text-n-400 text-center">Loading projects…</div>
+            <div className="px-2 py-2 text-xs text-n-400 text-center">Loading projects…</div>
           ) : (
             <>
               <button
@@ -118,10 +118,10 @@ export function SearchableProjectSelect({
                 </button>
               ))}
               {filtered.length > 50 && (
-                <div className="px-2 py-1 text-[10px] text-n-400">+{filtered.length - 50} more — refine search</div>
+                <div className="px-2 py-1 text-xs text-n-400">+{filtered.length - 50} more — refine search</div>
               )}
               {filtered.length === 0 && (
-                <div className="px-2 py-2 text-[10px] text-n-400 text-center">No projects found</div>
+                <div className="px-2 py-2 text-xs text-n-400 text-center">No projects found</div>
               )}
             </>
           )}

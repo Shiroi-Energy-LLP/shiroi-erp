@@ -284,7 +284,7 @@ export default async function InventoryPage({ searchParams }: InventoryPageProps
                             </div>
                           )}
                           {piece.is_scrap && (
-                            <Badge variant="destructive" className="text-[10px] mt-1">Scrap</Badge>
+                            <Badge variant="destructive" className="text-xs mt-1">Scrap</Badge>
                           )}
                         </div>
                       ) : (

@@ -98,7 +98,7 @@ export function InvitationActionButtons({
         title={vendor.email ? `Email ${vendor.company_name}` : 'No email on file'}
         disabled={!vendor.email}
         onClick={handleGmail}
-        className="inline-flex items-center gap-0.5 h-5 px-1.5 text-[10px] rounded border border-n-200 text-n-700 hover:bg-n-50 disabled:opacity-40 disabled:cursor-not-allowed"
+        className="inline-flex items-center gap-0.5 h-5 px-1.5 text-xs rounded border border-n-200 text-n-700 hover:bg-n-50 disabled:opacity-40 disabled:cursor-not-allowed"
       >
         <Mail className="h-2.5 w-2.5" /> Gmail
       </button>
@@ -106,14 +106,14 @@ export function InvitationActionButtons({
         title={vendor.phone ? `WhatsApp ${vendor.company_name}` : 'No phone on file'}
         disabled={!vendor.phone}
         onClick={handleWhatsApp}
-        className="inline-flex items-center gap-0.5 h-5 px-1.5 text-[10px] rounded border border-n-200 text-green-700 hover:bg-green-50 disabled:opacity-40 disabled:cursor-not-allowed"
+        className="inline-flex items-center gap-0.5 h-5 px-1.5 text-xs rounded border border-n-200 text-green-700 hover:bg-green-50 disabled:opacity-40 disabled:cursor-not-allowed"
       >
         <MessageCircle className="h-2.5 w-2.5" /> WA
       </button>
       <button
         title="Copy portal link"
         onClick={handleCopy}
-        className="inline-flex items-center gap-0.5 h-5 px-1.5 text-[10px] rounded border border-n-200 text-n-600 hover:bg-n-50"
+        className="inline-flex items-center gap-0.5 h-5 px-1.5 text-xs rounded border border-n-200 text-n-600 hover:bg-n-50"
       >
         {copied ? <Check className="h-2.5 w-2.5 text-green-600" /> : <Copy className="h-2.5 w-2.5" />}
         {copied ? 'Copied' : 'Link'}

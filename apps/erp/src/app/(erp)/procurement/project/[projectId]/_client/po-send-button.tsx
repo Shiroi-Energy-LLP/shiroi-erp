@@ -39,7 +39,7 @@ export function POSendButton({ po, vendor }: POSendButtonProps) {
       <Button
         size="sm"
         variant={alreadySent ? 'outline' : 'default'}
-        className="h-6 text-[10px] px-2 gap-1"
+        className="h-6 text-xs px-2 gap-1"
         onClick={() => setOpen(true)}
         title={alreadySent ? 'Re-send PO to vendor' : 'Send PO to vendor'}
       >

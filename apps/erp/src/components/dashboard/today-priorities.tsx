@@ -52,10 +52,10 @@ export function TodayPriorities({ projects }: TodayPrioritiesProps) {
                     <p className="text-xs text-n-400">{project.customer_name}</p>
                     <div className="flex items-center gap-1 mt-1">
                       <MapPin className="h-3 w-3 text-n-500" />
-                      <span className="text-[11px] text-n-500">{project.city}</span>
+                      <span className="text-xs text-n-500">{project.city}</span>
                     </div>
                   </div>
-                  <Badge className="bg-[#FEF3C7] text-status-warning-text text-[9px] border-0">
+                  <Badge className="bg-[#FEF3C7] text-status-warning-text text-xs border-0">
                     {project.reason}
                   </Badge>
                 </div>

@@ -191,7 +191,7 @@ export function QcInspectionForm({ projectId, systemType, projectInfo, existingD
             <div className="bg-n-50 px-3 py-2 border-b border-n-200">
               <h4 className="text-xs font-semibold text-n-700">Project Details</h4>
             </div>
-            <div className="p-3 grid grid-cols-3 gap-x-4 gap-y-3 text-[11px]">
+            <div className="p-3 grid grid-cols-3 gap-x-4 gap-y-3 text-xs">
               {/* Auto-populated (read-only) */}
               <div>
                 <span className="text-n-500 block mb-0.5">Project Name</span>
@@ -217,31 +217,31 @@ export function QcInspectionForm({ projectId, systemType, projectInfo, existingD
               </div>
               {/* Editable fields */}
               <div>
-                <Label className="text-[10px] text-n-500 mb-0.5">Installation Date</Label>
+                <Label className="text-xs text-n-500 mb-0.5">Installation Date</Label>
                 <input
                   type="date"
                   value={installationDate}
                   onChange={(e) => setInstallationDate(e.target.value)}
-                  className="w-full text-[11px] border border-n-200 rounded px-2 py-1 bg-white focus:outline-none focus:ring-1 focus:ring-p-400"
+                  className="w-full text-xs border border-n-200 rounded px-2 py-1 bg-white focus:outline-none focus:ring-1 focus:ring-p-400"
                 />
               </div>
               <div>
-                <Label className="text-[10px] text-n-500 mb-0.5">Checked By</Label>
+                <Label className="text-xs text-n-500 mb-0.5">Checked By</Label>
                 <input
                   type="text"
                   value={checkedBy}
                   onChange={(e) => setCheckedBy(e.target.value)}
                   placeholder="Inspector name"
-                  className="w-full text-[11px] border border-n-200 rounded px-2 py-1 bg-white focus:outline-none focus:ring-1 focus:ring-p-400"
+                  className="w-full text-xs border border-n-200 rounded px-2 py-1 bg-white focus:outline-none focus:ring-1 focus:ring-p-400"
                 />
               </div>
               <div>
-                <Label className="text-[10px] text-n-500 mb-0.5">Date of Inspection</Label>
+                <Label className="text-xs text-n-500 mb-0.5">Date of Inspection</Label>
                 <input
                   type="date"
                   value={inspectionDate}
                   onChange={(e) => setInspectionDate(e.target.value)}
-                  className="w-full text-[11px] border border-n-200 rounded px-2 py-1 bg-white focus:outline-none focus:ring-1 focus:ring-p-400"
+                  className="w-full text-xs border border-n-200 rounded px-2 py-1 bg-white focus:outline-none focus:ring-1 focus:ring-p-400"
                 />
               </div>
             </div>
@@ -255,21 +255,21 @@ export function QcInspectionForm({ projectId, systemType, projectInfo, existingD
                   {sIdx + 1}. {section.name}
                 </h4>
                 {section.photos && section.photos.length > 0 && (
-                  <span className="text-[10px] text-n-500 flex items-center gap-1">
+                  <span className="text-xs text-n-500 flex items-center gap-1">
                     <Camera className="h-3 w-3" /> {section.photos.length}
                   </span>
                 )}
               </div>
-              <table className="w-full text-[11px]">
+              <table className="w-full text-xs">
                 <thead>
                   <tr className="border-b border-n-100">
-                    <th className="px-3 py-1.5 text-left text-[10px] font-medium text-n-500 w-[50%]">
+                    <th className="px-3 py-1.5 text-left text-xs font-medium text-n-500 w-[50%]">
                       Check Item
                     </th>
-                    <th className="px-3 py-1.5 text-center text-[10px] font-medium text-n-500 w-[15%]">
+                    <th className="px-3 py-1.5 text-center text-xs font-medium text-n-500 w-[15%]">
                       Yes / No
                     </th>
-                    <th className="px-3 py-1.5 text-left text-[10px] font-medium text-n-500 w-[35%]">
+                    <th className="px-3 py-1.5 text-left text-xs font-medium text-n-500 w-[35%]">
                       Remarks
                     </th>
                   </tr>
@@ -282,7 +282,7 @@ export function QcInspectionForm({ projectId, systemType, projectInfo, existingD
                         <div className="inline-flex gap-1">
                           <button
                             type="button"
-                            className={`px-2 py-0.5 rounded text-[10px] font-medium border transition-colors ${
+                            className={`px-2 py-0.5 rounded text-xs font-medium border transition-colors ${
                               item.passed === true
                                 ? 'bg-green-100 border-green-300 text-green-700'
                                 : 'bg-white border-n-200 text-n-400 hover:border-green-300'
@@ -293,7 +293,7 @@ export function QcInspectionForm({ projectId, systemType, projectInfo, existingD
                           </button>
                           <button
                             type="button"
-                            className={`px-2 py-0.5 rounded text-[10px] font-medium border transition-colors ${
+                            className={`px-2 py-0.5 rounded text-xs font-medium border transition-colors ${
                               item.passed === false
                                 ? 'bg-red-100 border-red-300 text-red-700'
                                 : 'bg-white border-n-200 text-n-400 hover:border-red-300'
@@ -310,7 +310,7 @@ export function QcInspectionForm({ projectId, systemType, projectInfo, existingD
                           value={item.remarks}
                           onChange={(e) => updateItem(sIdx, iIdx, 'remarks', e.target.value)}
                           placeholder="—"
-                          className="w-full bg-transparent border-0 border-b border-transparent hover:border-n-200 focus:border-p-400 text-[11px] px-0 py-0.5 outline-none"
+                          className="w-full bg-transparent border-0 border-b border-transparent hover:border-n-200 focus:border-p-400 text-xs px-0 py-0.5 outline-none"
                         />
                       </td>
                     </tr>
@@ -452,7 +452,7 @@ function SectionPhotoUpload({
           </button>
         </div>
       ))}
-      <label className="inline-flex items-center gap-1 px-2 py-1 rounded border border-dashed border-n-300 text-[10px] text-n-500 hover:border-p-400 hover:text-p-600 cursor-pointer transition-colors">
+      <label className="inline-flex items-center gap-1 px-2 py-1 rounded border border-dashed border-n-300 text-xs text-n-500 hover:border-p-400 hover:text-p-600 cursor-pointer transition-colors">
         <input
           ref={inputRef}
           type="file"

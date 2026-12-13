@@ -166,7 +166,7 @@ export function AmcVisitTimeline({ visitId, events }: AmcVisitTimelineProps) {
                       <AttachmentLink path={event.attachment_path} name={event.attachment_name ?? 'attachment'} />
                     </div>
                   )}
-                  <p className="mt-0.5 text-[11px] text-n-400">
+                  <p className="mt-0.5 text-xs text-n-400">
                     {formatStamp(event.created_at)}
                     {author ? ` · ${author}` : ''}
                   </p>

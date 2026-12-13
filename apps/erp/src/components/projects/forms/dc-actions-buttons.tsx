@@ -45,7 +45,7 @@ export function DcDownloadButton({ projectId, dcId, dcLabel }: { projectId: stri
     <Button
       size="sm"
       variant="ghost"
-      className="h-7 px-2 text-[11px] text-p-600 hover:text-p-700"
+      className="h-7 px-2 text-xs text-p-600 hover:text-p-700"
       onClick={handleDownload}
       disabled={loading}
       title={`Download ${dcLabel} PDF`}
@@ -81,7 +81,7 @@ export function DcSubmitButton({ projectId, challanId }: { projectId: string; ch
       <Button
         size="sm"
         variant="ghost"
-        className="h-7 px-2 text-[11px] text-green-600 hover:text-green-700"
+        className="h-7 px-2 text-xs text-green-600 hover:text-green-700"
         onClick={handleSubmit}
         disabled={loading}
         title="Submit DC"
@@ -89,7 +89,7 @@ export function DcSubmitButton({ projectId, challanId }: { projectId: string; ch
         <Send className="h-3 w-3 mr-1" />
         {loading ? '...' : 'Submit'}
       </Button>
-      {error && <span className="text-[10px] text-red-600">{error}</span>}
+      {error && <span className="text-xs text-red-600">{error}</span>}
     </div>
   );
 }
@@ -150,7 +150,7 @@ export function DcExpandableRow({ dc, projectId, dcLabel }: DcDetailProps) {
         <td className="px-2 py-2 whitespace-nowrap">
           <Badge
             variant={dc.status === 'delivered' ? 'success' : dc.status === 'dispatched' ? 'warning' : 'neutral'}
-            className="capitalize text-[10px]"
+            className="capitalize text-xs"
           >
             {dc.status.replace(/_/g, ' ')}
           </Badge>
@@ -172,7 +172,7 @@ export function DcExpandableRow({ dc, projectId, dcLabel }: DcDetailProps) {
             <div className="space-y-3">
               {/* Items table with HSN Code */}
               <div>
-                <p className="text-[10px] font-bold text-n-500 uppercase tracking-wide mb-2">Item Details</p>
+                <p className="text-xs font-bold text-n-500 uppercase tracking-wide mb-2">Item Details</p>
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-n-200">
@@ -202,7 +202,7 @@ export function DcExpandableRow({ dc, projectId, dcLabel }: DcDetailProps) {
               </div>
 
               {/* Transport + notes */}
-              <div className="flex gap-6 text-[11px]">
+              <div className="flex gap-6 text-xs">
                 {dc.driver_name && (
                   <span><strong>Driver:</strong> {dc.driver_name} {dc.driver_phone ? `(${dc.driver_phone})` : ''}</span>
                 )}

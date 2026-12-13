@@ -44,7 +44,7 @@ export function PriceBookRateInlineEdit({ id, currentRate }: PriceBookRateInline
           onDoubleClick={() => { setEditing(true); setValue('0'); }}
           title="Double-click to set rate"
         >
-          <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-medium text-amber-800">
+          <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">
             Rate pending
           </span>
         </span>
@@ -96,7 +96,7 @@ export function PriceBookRateInlineEdit({ id, currentRate }: PriceBookRateInline
       >
         ✕
       </button>
-      {error && <span className="text-[10px] text-red-600">{error}</span>}
+      {error && <span className="text-xs text-red-600">{error}</span>}
     </div>
   );
 }

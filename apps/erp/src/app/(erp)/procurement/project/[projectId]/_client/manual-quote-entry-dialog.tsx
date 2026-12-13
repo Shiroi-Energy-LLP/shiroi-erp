@@ -146,14 +146,14 @@ export function ManualQuoteEntryDialog({
         </DialogHeader>
 
         <div className="border border-n-200 rounded max-h-[50vh] overflow-y-auto">
-          <table className="w-full text-[11px]">
+          <table className="w-full text-xs">
             <thead className="bg-n-50 sticky top-0">
               <tr>
-                <th className="px-2 py-2 text-left text-[10px] font-semibold text-n-500 uppercase">Item</th>
-                <th className="px-2 py-2 text-right text-[10px] font-semibold text-n-500 uppercase">Qty</th>
-                <th className="px-2 py-2 text-right text-[10px] font-semibold text-n-500 uppercase">Unit Price</th>
-                <th className="px-2 py-2 text-right text-[10px] font-semibold text-n-500 uppercase">GST %</th>
-                <th className="px-2 py-2 text-right text-[10px] font-semibold text-n-500 uppercase">Amount</th>
+                <th className="px-2 py-2 text-left text-xs font-semibold text-n-500 uppercase">Item</th>
+                <th className="px-2 py-2 text-right text-xs font-semibold text-n-500 uppercase">Qty</th>
+                <th className="px-2 py-2 text-right text-xs font-semibold text-n-500 uppercase">Unit Price</th>
+                <th className="px-2 py-2 text-right text-xs font-semibold text-n-500 uppercase">GST %</th>
+                <th className="px-2 py-2 text-right text-xs font-semibold text-n-500 uppercase">Amount</th>
               </tr>
             </thead>
             <tbody>
@@ -174,7 +174,7 @@ export function ManualQuoteEntryDialog({
                         min="0"
                         value={line.unitPrice}
                         onChange={(e) => updateLine(it.rfqItemId, 'unitPrice', e.target.value)}
-                        className="w-24 h-6 text-[11px] border border-n-200 rounded px-1.5 text-right"
+                        className="w-24 h-6 text-xs border border-n-200 rounded px-1.5 text-right"
                       />
                     </td>
                     <td className="px-2 py-1.5 text-right">
@@ -184,7 +184,7 @@ export function ManualQuoteEntryDialog({
                         min="0"
                         value={line.gstRate}
                         onChange={(e) => updateLine(it.rfqItemId, 'gstRate', e.target.value)}
-                        className="w-16 h-6 text-[11px] border border-n-200 rounded px-1.5 text-right"
+                        className="w-16 h-6 text-xs border border-n-200 rounded px-1.5 text-right"
                       />
                     </td>
                     <td className="px-2 py-1.5 text-right tabular-nums">
@@ -207,7 +207,7 @@ export function ManualQuoteEntryDialog({
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-[10px] uppercase tracking-wide text-n-500 font-medium mb-1">
+            <label className="block text-xs uppercase tracking-wide text-n-500 font-medium mb-1">
               Payment terms
             </label>
             <input
@@ -215,11 +215,11 @@ export function ManualQuoteEntryDialog({
               value={paymentTerms}
               onChange={(e) => setPaymentTerms(e.target.value)}
               placeholder="100% advance / 50-50 / Net 30"
-              className="w-full h-8 text-[11px] border border-n-200 rounded px-2"
+              className="w-full h-8 text-xs border border-n-200 rounded px-2"
             />
           </div>
           <div>
-            <label className="block text-[10px] uppercase tracking-wide text-n-500 font-medium mb-1">
+            <label className="block text-xs uppercase tracking-wide text-n-500 font-medium mb-1">
               Delivery period (days)
             </label>
             <input
@@ -227,25 +227,25 @@ export function ManualQuoteEntryDialog({
               min="1"
               value={deliveryPeriodDays}
               onChange={(e) => setDeliveryPeriodDays(e.target.value)}
-              className="w-full h-8 text-[11px] border border-n-200 rounded px-2"
+              className="w-full h-8 text-xs border border-n-200 rounded px-2"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-[10px] uppercase tracking-wide text-n-500 font-medium mb-1">
+          <label className="block text-xs uppercase tracking-wide text-n-500 font-medium mb-1">
             Notes (optional)
           </label>
           <input
             type="text"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            className="w-full h-8 text-[11px] border border-n-200 rounded px-2"
+            className="w-full h-8 text-xs border border-n-200 rounded px-2"
             placeholder="Validity, transport terms, etc."
           />
         </div>
 
-        {error && <p className="text-[11px] text-red-600">{error}</p>}
+        {error && <p className="text-xs text-red-600">{error}</p>}
 
         <DialogFooter>
           <Button
@@ -253,7 +253,7 @@ export function ManualQuoteEntryDialog({
             size="sm"
             onClick={onClose}
             disabled={submitting}
-            className="h-8 text-[11px]"
+            className="h-8 text-xs"
           >
             Cancel
           </Button>
@@ -261,7 +261,7 @@ export function ManualQuoteEntryDialog({
             size="sm"
             onClick={handleSubmit}
             disabled={submitting}
-            className="h-8 text-[11px]"
+            className="h-8 text-xs"
           >
             {submitting ? 'Saving…' : 'Save quote'}
           </Button>

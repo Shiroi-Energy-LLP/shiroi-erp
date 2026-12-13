@@ -291,10 +291,10 @@ export function ProjectFiles({
             </span>
           </Button>
         </label>
-        <span className="text-[11px] text-n-400 hidden md:inline">
+        <span className="text-xs text-n-400 hidden md:inline">
           {moving ? 'Moving file...' : 'Drag files between boxes to recategorize'}
         </span>
-        {totalFiles > 0 && <span className="text-[11px] text-n-400 ml-auto">{totalFiles} files</span>}
+        {totalFiles > 0 && <span className="text-xs text-n-400 ml-auto">{totalFiles} files</span>}
       </div>
 
       {/* Row 1: Handover + Customer Documents */}
@@ -345,7 +345,7 @@ export function ProjectFiles({
               onDragLeave={() => setDragOverCategory(null)}
               onDrop={(e) => handleDrop(e, 'photos')}
             >
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-n-400 mb-1">
+              <p className="text-xs font-semibold uppercase tracking-wider text-n-400 mb-1">
                 Files ({(files['photos']?.length ?? 0) + (files['whatsapp']?.length ?? 0)})
                 <span className="font-normal ml-1">— drag to recategorize</span>
               </p>
@@ -372,7 +372,7 @@ export function ProjectFiles({
                 />
               ))}
               {(files['photos']?.length ?? 0) + (files['whatsapp']?.length ?? 0) === 0 && (
-                <p className="text-[11px] text-n-300 text-center py-2">Drag photos here</p>
+                <p className="text-xs text-n-300 text-center py-2">Drag photos here</p>
               )}
             </div>
           </CardContent>

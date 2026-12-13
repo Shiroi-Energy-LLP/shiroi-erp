@@ -78,7 +78,7 @@ export function BomReviewTable({ data, startIndex = 0 }: BomReviewTableProps) {
 
   const formatINR = (amount: number) => (amount > 0 ? formatINRBase(amount) : '—');
 
-  const th = 'px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-n-500';
+  const th = 'px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-n-500';
 
   return (
     <table className="w-full table-fixed text-sm [&_td]:align-top">
@@ -108,7 +108,7 @@ export function BomReviewTable({ data, startIndex = 0 }: BomReviewTableProps) {
               {renderCell(row, 'item_description', row.item_description)}
             </td>
             <td className="px-3 py-2.5">
-              <Badge variant="outline" className="whitespace-normal text-left text-[11px]">
+              <Badge variant="outline" className="whitespace-normal text-left text-xs">
                 {bomCategoryLabel(row.item_category)}
               </Badge>
             </td>

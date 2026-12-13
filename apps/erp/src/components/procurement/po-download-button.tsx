@@ -43,7 +43,7 @@ export function PoDownloadButton({ poId, poNumber }: { poId: string; poNumber: s
         {loading ? 'Generating...' : 'Download PDF'}
       </Button>
       {error && (
-        <div className="inline-flex items-start gap-1 text-[10px] text-red-700 max-w-[360px]">
+        <div className="inline-flex items-start gap-1 text-xs text-red-700 max-w-[360px]">
           <AlertTriangle className="h-3 w-3 mt-0.5 flex-shrink-0" />
           <span className="break-all">{error}</span>
         </div>

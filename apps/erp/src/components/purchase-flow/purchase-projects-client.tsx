@@ -31,7 +31,7 @@ import {
 } from '@/lib/purchase-flow-constants';
 import type { PurchaseRollupRow } from '@/lib/purchase-flow-queries';
 
-const TH = 'px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider';
+const TH = 'px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider';
 
 interface PurchaseProjectsKpis {
   projectCount: number;
@@ -80,7 +80,7 @@ function BadgeSelect({
         void onCommit(next).finally(() => setPending(null));
       }}
       className={cn(
-        'cursor-pointer appearance-none rounded-full border px-2 py-0.5 text-[11px] font-semibold focus:outline-none disabled:cursor-not-allowed',
+        'cursor-pointer appearance-none rounded-full border px-2 py-0.5 text-xs font-semibold focus:outline-none disabled:cursor-not-allowed',
         pending !== null && 'opacity-60',
         classNameFor(shown),
       )}

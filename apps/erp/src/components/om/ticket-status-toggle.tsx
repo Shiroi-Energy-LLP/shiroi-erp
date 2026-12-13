@@ -78,12 +78,12 @@ export function TicketStatusToggle({ ticketId, currentStatus, slaBreached }: Tic
       >
         <Badge
           variant={statusVariant(currentStatus)}
-          className="text-[10px] px-1.5 py-0 hover:opacity-80 transition-opacity capitalize"
+          className="text-xs px-1.5 py-0 hover:opacity-80 transition-opacity capitalize"
         >
           {label}
         </Badge>
         {slaBreached && (
-          <Badge variant="error" className="text-[9px] px-1 py-0 ml-0.5">
+          <Badge variant="error" className="text-xs px-1 py-0 ml-0.5">
             SLA
           </Badge>
         )}

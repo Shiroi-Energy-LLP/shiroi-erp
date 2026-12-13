@@ -34,10 +34,10 @@ export function BoiCategoryFilter({ categories, boiId }: BoiCategoryFilterProps)
 
   return (
     <div className="flex items-center gap-2 flex-wrap">
-      <span className="text-[10px] font-medium text-n-500 uppercase tracking-wide">Filter:</span>
+      <span className="text-xs font-medium text-n-500 uppercase tracking-wide">Filter:</span>
       <button
         onClick={() => handleChange('')}
-        className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors ${
+        className={`px-2 py-0.5 rounded text-xs font-medium transition-colors ${
           current === ''
             ? 'bg-n-950 text-white'
             : 'bg-n-100 text-n-500 hover:bg-n-150'
@@ -49,7 +49,7 @@ export function BoiCategoryFilter({ categories, boiId }: BoiCategoryFilterProps)
         <button
           key={cat}
           onClick={() => handleChange(cat)}
-          className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors ${
+          className={`px-2 py-0.5 rounded text-xs font-medium transition-colors ${
             current === cat
               ? 'bg-n-950 text-white'
               : 'bg-n-100 text-n-500 hover:bg-n-150'

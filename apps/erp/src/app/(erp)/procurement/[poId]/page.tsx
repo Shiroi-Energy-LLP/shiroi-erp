@@ -300,9 +300,9 @@ export default async function PODetailPage({ params }: PageProps) {
                       <TableCell className="text-sm font-mono text-right text-amber-700">{formatINR(bill.balance_due)}</TableCell>
                       <TableCell className="text-xs text-gray-400">
                         {bill.zoho_bill_id ? (
-                          <Badge variant="outline" className="text-[10px]">Zoho</Badge>
+                          <Badge variant="outline" className="text-xs">Zoho</Badge>
                         ) : (
-                          <Badge variant="outline" className="text-[10px]">ERP</Badge>
+                          <Badge variant="outline" className="text-xs">ERP</Badge>
                         )}
                       </TableCell>
                     </TableRow>

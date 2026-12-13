@@ -262,7 +262,7 @@ export function BoiBulkAddModal({
                 </ul>
               )}
               {moreCount > 0 && (
-                <p className="border-t border-n-100 bg-n-50 px-3 py-1.5 text-[11px] text-n-500">
+                <p className="border-t border-n-100 bg-n-50 px-3 py-1.5 text-xs text-n-500">
                   +{moreCount} more — refine your search
                 </p>
               )}
@@ -287,11 +287,11 @@ export function BoiBulkAddModal({
                   >
                     <span className="min-w-[180px] flex-1 text-xs">
                       <span className="font-medium text-n-900">{entry.item.item_description}</span>
-                      <span className="block text-[10px] text-n-500">
+                      <span className="block text-xs text-n-500">
                         {entry.item.brand ?? '—'} · {entry.item.item_category} · {entry.item.unit}
                       </span>
                     </span>
-                    <label className="flex items-center gap-1 text-[10px] text-n-500">
+                    <label className="flex items-center gap-1 text-xs text-n-500">
                       Qty
                       <Input
                         type="number"
@@ -302,7 +302,7 @@ export function BoiBulkAddModal({
                         className="h-7 w-16 text-right font-mono text-xs"
                       />
                     </label>
-                    <label className="flex items-center gap-1 text-[10px] text-n-500">
+                    <label className="flex items-center gap-1 text-xs text-n-500">
                       Rate ₹
                       <Input
                         type="number"
@@ -313,7 +313,7 @@ export function BoiBulkAddModal({
                         className="h-7 w-24 text-right font-mono text-xs"
                       />
                     </label>
-                    <label className="flex items-center gap-1 text-[10px] text-n-500">
+                    <label className="flex items-center gap-1 text-xs text-n-500">
                       GST
                       <Select
                         value={entry.gst}

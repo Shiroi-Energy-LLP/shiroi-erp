@@ -56,7 +56,7 @@ export function AmcStatusToggle({ contractId, currentStatus }: AmcStatusTogglePr
       >
         <Badge
           variant={isOpen ? 'error' : 'success'}
-          className="text-[10px] px-1.5 py-0 hover:opacity-80 transition-opacity"
+          className="text-xs px-1.5 py-0 hover:opacity-80 transition-opacity"
         >
           {saving ? '...' : isOpen ? 'Open' : 'Closed'}
         </Badge>

@@ -40,7 +40,7 @@ function RfqStatusBadge({ status }: { status: string }) {
   };
   const c = config[status] ?? { label: status, className: 'bg-n-100 text-n-700' };
   return (
-    <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium ${c.className}`}>
+    <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${c.className}`}>
       {c.label}
     </span>
   );
@@ -57,7 +57,7 @@ function InvStatusBadge({ status }: { status: string }) {
   };
   const c = config[status] ?? { label: status, className: 'bg-n-100 text-n-600' };
   return (
-    <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-medium uppercase ${c.className}`}>
+    <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium uppercase ${c.className}`}>
       {c.label}
     </span>
   );
@@ -104,7 +104,7 @@ function RfqRow({ rfq, vendors }: { rfq: RfqSummary; vendors: TabRfqProps['vendo
         className="border-b border-n-100 hover:bg-n-50 cursor-pointer"
         onClick={() => setExpanded((e) => !e)}
       >
-        <td className="px-3 py-2 text-[11px] font-medium w-6">
+        <td className="px-3 py-2 text-xs font-medium w-6">
           {rfq.invitations.length > 0 ? (
             expanded
               ? <ChevronDown className="h-3.5 w-3.5 text-n-500" />
@@ -113,7 +113,7 @@ function RfqRow({ rfq, vendors }: { rfq: RfqSummary; vendors: TabRfqProps['vendo
             <span className="w-3.5 inline-block" />
           )}
         </td>
-        <td className="px-3 py-2 text-[11px] font-medium">
+        <td className="px-3 py-2 text-xs font-medium">
           <Link
             href={`/procurement/rfq/${rfq.id}`}
             className="text-p-600 hover:underline"
@@ -123,15 +123,15 @@ function RfqRow({ rfq, vendors }: { rfq: RfqSummary; vendors: TabRfqProps['vendo
           </Link>
         </td>
         <td className="px-3 py-2"><RfqStatusBadge status={rfq.status} /></td>
-        <td className="px-3 py-2 text-[11px] text-right tabular-nums">{rfq.invitationCount}</td>
-        <td className="px-3 py-2 text-[11px] text-right tabular-nums">
-          <Badge variant={rfq.submittedCount > 0 ? 'default' : 'secondary'} className="h-4 px-1.5 text-[10px]">
+        <td className="px-3 py-2 text-xs text-right tabular-nums">{rfq.invitationCount}</td>
+        <td className="px-3 py-2 text-xs text-right tabular-nums">
+          <Badge variant={rfq.submittedCount > 0 ? 'default' : 'secondary'} className="h-4 px-1.5 text-xs">
             {rfq.submittedCount}
           </Badge>
         </td>
-        <td className="px-3 py-2 text-[10px] text-n-600">{formatDate(rfq.deadline)}</td>
-        <td className="px-3 py-2 text-[10px] text-n-500">{formatDateTime(rfq.created_at)}</td>
-        <td className="px-3 py-2 text-[10px]" onClick={(e) => e.stopPropagation()}>
+        <td className="px-3 py-2 text-xs text-n-600">{formatDate(rfq.deadline)}</td>
+        <td className="px-3 py-2 text-xs text-n-500">{formatDateTime(rfq.created_at)}</td>
+        <td className="px-3 py-2 text-xs" onClick={(e) => e.stopPropagation()}>
           <CancelRfqButton rfqId={rfq.id} rfqNumber={rfq.rfq_number} status={rfq.status} />
         </td>
       </tr>
@@ -142,19 +142,19 @@ function RfqRow({ rfq, vendors }: { rfq: RfqSummary; vendors: TabRfqProps['vendo
         return (
           <tr key={inv.id} className="border-b border-n-50 bg-n-25 hover:bg-n-50">
             <td className="px-3 py-1.5 pl-8" />
-            <td className="px-3 py-1.5 text-[11px] font-medium text-n-800" colSpan={1}>
+            <td className="px-3 py-1.5 text-xs font-medium text-n-800" colSpan={1}>
               {inv.vendor?.company_name ?? '—'}
             </td>
-            <td className="px-3 py-1.5 text-[10px]" colSpan={1}>
+            <td className="px-3 py-1.5 text-xs" colSpan={1}>
               <CategoryCell categories={inv.categories} />
             </td>
-            <td className="px-3 py-1.5 text-[11px] text-right tabular-nums text-n-600">
+            <td className="px-3 py-1.5 text-xs text-right tabular-nums text-n-600">
               {inv.itemCount}
             </td>
-            <td className="px-3 py-1.5 text-[10px] text-n-500">
+            <td className="px-3 py-1.5 text-xs text-n-500">
               {formatDateTime(inv.created_at)}
             </td>
-            <td className="px-3 py-1.5 text-[10px] text-n-600">
+            <td className="px-3 py-1.5 text-xs text-n-600">
               {inv.expires_at ? formatDate(inv.expires_at) : '—'}
             </td>
             <td className="px-3 py-1.5">
@@ -227,13 +227,13 @@ export function TabRfq({ projectId, items, rfqs, vendors, viewerRole }: TabRfqPr
                 <thead>
                   <tr className="border-b border-n-200 bg-n-50">
                     <th className="px-3 py-2 w-6" />
-                    <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-left">RFQ #</th>
-                    <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-left">Status</th>
-                    <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-right">Vendors</th>
-                    <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-right">Submitted</th>
-                    <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-left">Deadline</th>
-                    <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-left">Created</th>
-                    <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-left w-20">Actions</th>
+                    <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-left">RFQ #</th>
+                    <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-left">Status</th>
+                    <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-right">Vendors</th>
+                    <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-right">Submitted</th>
+                    <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-left">Deadline</th>
+                    <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-left">Created</th>
+                    <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-left w-20">Actions</th>
                   </tr>
                 </thead>
                 <tbody>

@@ -89,7 +89,7 @@ export function CreatePlantMonitoringDialog({ projects }: CreatePlantMonitoringD
               className="w-full"
             />
             {!projectId && (
-              <p className="text-[10px] text-n-400 mt-0.5">
+              <p className="text-xs text-n-400 mt-0.5">
                 Can&apos;t find the project?{' '}
                 <a
                   href="/projects/new"

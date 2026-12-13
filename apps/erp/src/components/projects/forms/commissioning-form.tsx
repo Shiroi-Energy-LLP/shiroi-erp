@@ -242,14 +242,14 @@ export function CommissioningForm({ projectId, defaults, existingReport, startOp
               </Button>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full text-[11px]">
+              <table className="w-full text-xs">
                 <thead>
                   <tr className="border-b border-n-200 bg-n-50">
-                    <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500 w-[15%]">Inverter No.</th>
-                    <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500 w-[15%]">String No.</th>
-                    <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500 w-[20%]">Vmp (V)</th>
-                    <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500 w-[20%]">Isc (A)</th>
-                    <th className="px-2 py-1.5 text-center text-[10px] font-medium text-n-500 w-[20%]">Polarity Check</th>
+                    <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500 w-[15%]">Inverter No.</th>
+                    <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500 w-[15%]">String No.</th>
+                    <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500 w-[20%]">Vmp (V)</th>
+                    <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500 w-[20%]">Isc (A)</th>
+                    <th className="px-2 py-1.5 text-center text-xs font-medium text-n-500 w-[20%]">Polarity Check</th>
                     <th className="px-2 py-1.5 w-[10%]"></th>
                   </tr>
                 </thead>
@@ -279,7 +279,7 @@ export function CommissioningForm({ projectId, defaults, existingReport, startOp
                       <td className="px-2 py-1 text-center">
                         <div className="inline-flex gap-1">
                           <button type="button"
-                            className={`px-2 py-0.5 rounded text-[10px] font-medium border ${
+                            className={`px-2 py-0.5 rounded text-xs font-medium border ${
                               row.polarity_ok
                                 ? 'bg-green-100 border-green-300 text-green-700'
                                 : 'bg-white border-n-200 text-n-400 hover:border-green-300'
@@ -288,7 +288,7 @@ export function CommissioningForm({ projectId, defaults, existingReport, startOp
                             OK
                           </button>
                           <button type="button"
-                            className={`px-2 py-0.5 rounded text-[10px] font-medium border ${
+                            className={`px-2 py-0.5 rounded text-xs font-medium border ${
                               !row.polarity_ok
                                 ? 'bg-red-100 border-red-300 text-red-700'
                                 : 'bg-white border-n-200 text-n-400 hover:border-red-300'
@@ -350,7 +350,7 @@ export function CommissioningForm({ projectId, defaults, existingReport, startOp
                 </Label>
                 <Input id="insulation_resistance_mohm" name="insulation_resistance_mohm" type="number" step="0.01"
                   defaultValue={r?.insulation_resistance_mohm ?? ''} className="text-xs" />
-                <p className="text-[10px] text-n-400 mt-0.5">Below 0.5 MOhm triggers critical service ticket</p>
+                <p className="text-xs text-n-400 mt-0.5">Below 0.5 MOhm triggers critical service ticket</p>
               </div>
             </div>
           </div>
@@ -393,7 +393,7 @@ export function CommissioningForm({ projectId, defaults, existingReport, startOp
                 <Input id="performance_ratio_pct" name="performance_ratio_pct" type="number" step="0.1"
                   defaultValue={r?.performance_ratio_pct ?? ''}
                   placeholder="e.g. 78.5" className="text-xs" />
-                <p className="text-[10px] text-n-400 mt-0.5">
+                <p className="text-xs text-n-400 mt-0.5">
                   PR = (Actual Energy / Theoretical Energy) × 100. Typical range: 75–85%.
                 </p>
               </div>

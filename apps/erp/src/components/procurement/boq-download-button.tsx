@@ -56,7 +56,7 @@ export function BoqDownloadButton({ project, items, generatedBy }: BoqDownloadBu
     <Button
       size="sm"
       variant="outline"
-      className="h-7 text-[10px] px-2 gap-1"
+      className="h-7 text-xs px-2 gap-1"
       disabled={generating || items.length === 0}
       onClick={handleDownload}
       title="Download BOQ as PDF"

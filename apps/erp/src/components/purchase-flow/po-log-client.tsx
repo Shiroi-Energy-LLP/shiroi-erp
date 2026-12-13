@@ -38,7 +38,7 @@ import { deleteBoiPoAction, updateBoiPoMeta } from '@/lib/purchase-flow-actions'
 import type { BoiPoRow, ProjectOption } from '@/lib/purchase-flow-constants';
 import { ProjectCombobox } from './project-combobox';
 
-const TH = 'px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider';
+const TH = 'px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider';
 
 interface PoLogClientProps {
   rows: BoiPoRow[];
@@ -199,7 +199,7 @@ export function PoLogClient({
                   </td>
                   <td className="max-w-[140px] truncate px-2 py-2 text-n-600" title={po.created_by_name ?? undefined}>
                     <span className="block truncate">{po.created_by_name ?? '—'}</span>
-                    <span className="block text-[10px] text-n-400">
+                    <span className="block text-xs text-n-400">
                       {formatDateFromTimestamp(po.created_at)}
                     </span>
                   </td>

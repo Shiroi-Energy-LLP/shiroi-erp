@@ -10,7 +10,7 @@ import { ActivitiesClient } from './activities-client';
 function SummaryChip({ label, value, color }: { label: string; value: number; color: string }) {
   return (
     <div className="px-4 py-3 bg-white border border-n-200 rounded-lg min-w-[110px]">
-      <div className="text-[10px] text-n-500 mb-0.5">{label}</div>
+      <div className="text-xs text-n-500 mb-0.5">{label}</div>
       <div className="text-xl font-bold" style={{ color }}>{value}</div>
     </div>
   );

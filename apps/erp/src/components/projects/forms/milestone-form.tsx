@@ -133,7 +133,7 @@ export function MilestoneStatusControl({
           <option key={opt.value} value={opt.value}>{opt.label}</option>
         ))}
       </select>
-      {saving && <span className="text-[10px] text-n-400">…</span>}
+      {saving && <span className="text-xs text-n-400">…</span>}
     </div>
   );
 }
@@ -225,7 +225,7 @@ export function QuickTaskForm({ projectId, milestones, employees }: QuickTaskFor
       <Button type="button" size="sm" variant="ghost" onClick={() => setOpen(false)} className="text-xs">
         ✕
       </Button>
-      {error && <span className="text-[10px] text-red-600">{error}</span>}
+      {error && <span className="text-xs text-red-600">{error}</span>}
     </form>
   );
 }

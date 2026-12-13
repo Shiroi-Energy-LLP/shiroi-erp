@@ -65,7 +65,7 @@ export function AllocateToProjectButton({
     <>
       <button
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1 h-6 px-2 text-[10px] rounded border border-n-200 text-n-700 hover:bg-n-50"
+        className="inline-flex items-center gap-1 h-6 px-2 text-xs rounded border border-n-200 text-n-700 hover:bg-n-50"
         title="Allocate to project"
       >
         <Truck className="h-3 w-3" />

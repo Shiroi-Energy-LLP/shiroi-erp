@@ -185,7 +185,7 @@ function QcProjectDetailsCard({
         <CardTitle className="text-xs font-semibold text-n-700">Project Details</CardTitle>
       </CardHeader>
       <CardContent className="pt-0">
-        <div className="grid grid-cols-3 gap-x-6 gap-y-2 text-[11px]">
+        <div className="grid grid-cols-3 gap-x-6 gap-y-2 text-xs">
           <div>
             <span className="text-n-500 block">Project Name</span>
             <span className="text-n-900 font-medium">
@@ -241,15 +241,15 @@ function ReadOnlyChecklist({ data }: { data: QcChecklistData }) {
       <div className="flex gap-3">
         <div className="px-3 py-2 rounded-lg border border-green-200 bg-green-50 text-center min-w-[80px]">
           <div className="text-lg font-bold text-green-700">{passedItems}</div>
-          <div className="text-[10px] font-medium text-green-600">Passed</div>
+          <div className="text-xs font-medium text-green-600">Passed</div>
         </div>
         <div className="px-3 py-2 rounded-lg border border-red-200 bg-red-50 text-center min-w-[80px]">
           <div className="text-lg font-bold text-red-700">{failedItems}</div>
-          <div className="text-[10px] font-medium text-red-600">Failed</div>
+          <div className="text-xs font-medium text-red-600">Failed</div>
         </div>
         <div className="px-3 py-2 rounded-lg border border-n-200 bg-n-50 text-center min-w-[80px]">
           <div className="text-lg font-bold text-n-700">{totalItems}</div>
-          <div className="text-[10px] font-medium text-n-500">Total Items</div>
+          <div className="text-xs font-medium text-n-500">Total Items</div>
         </div>
       </div>
 
@@ -262,7 +262,7 @@ function ReadOnlyChecklist({ data }: { data: QcChecklistData }) {
                 {sIdx + 1}. {section.name}
               </CardTitle>
               {section.photos && section.photos.length > 0 && (
-                <span className="inline-flex items-center gap-1 text-[10px] text-n-500">
+                <span className="inline-flex items-center gap-1 text-xs text-n-500">
                   <Camera className="h-3 w-3" /> {section.photos.length} photo{section.photos.length > 1 ? 's' : ''}
                 </span>
               )}
@@ -272,13 +272,13 @@ function ReadOnlyChecklist({ data }: { data: QcChecklistData }) {
             <table className="w-full text-sm [&_td]:align-top">
               <thead>
                 <tr className="border-b border-n-200 bg-n-50">
-                  <th className="px-3 py-1 text-left text-[10px] font-medium text-n-500 w-[50%]">
+                  <th className="px-3 py-1 text-left text-xs font-medium text-n-500 w-[50%]">
                     Check Item
                   </th>
-                  <th className="px-3 py-1 text-center text-[10px] font-medium text-n-500 w-[15%]">
+                  <th className="px-3 py-1 text-center text-xs font-medium text-n-500 w-[15%]">
                     Result
                   </th>
-                  <th className="px-3 py-1 text-left text-[10px] font-medium text-n-500 w-[35%]">
+                  <th className="px-3 py-1 text-left text-xs font-medium text-n-500 w-[35%]">
                     Remarks
                   </th>
                 </tr>

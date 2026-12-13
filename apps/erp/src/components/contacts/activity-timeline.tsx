@@ -155,7 +155,7 @@ export function ActivityTimeline({ activities, entityType, entityId }: ActivityT
                       <div className="flex items-center gap-2 flex-wrap">
                         <Badge
                           variant="neutral"
-                          className="text-[10px] font-medium"
+                          className="text-xs font-medium"
                           style={{ color: config.color, borderColor: `${config.color}30`, backgroundColor: `${config.color}10` }}
                         >
                           {config.label}

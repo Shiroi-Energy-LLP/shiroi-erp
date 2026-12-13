@@ -58,7 +58,7 @@ export function HandoverPack({ projectId, existingPack }: HandoverPackProps) {
             <Package className="h-4 w-4 text-n-500" />
             Handover Pack
             {pack && (
-              <Badge variant="success" className="text-[10px]">v{pack.version}</Badge>
+              <Badge variant="success" className="text-xs">v{pack.version}</Badge>
             )}
           </CardTitle>
           <Button
@@ -90,7 +90,7 @@ export function HandoverPack({ projectId, existingPack }: HandoverPackProps) {
         ) : pack && metadata ? (
           <div className="space-y-4">
             {/* Generation info */}
-            <div className="flex items-center gap-2 text-[11px] text-n-400">
+            <div className="flex items-center gap-2 text-xs text-n-400">
               <Clock className="h-3 w-3" />
               Generated {formatDateTime(pack.generated_at)}
             </div>

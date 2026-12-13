@@ -47,9 +47,9 @@ export function BulkApproveBar({ selectedIds, onClear }: Props) {
               {result.failed > 0 && <span className="text-red-600">, {result.failed} failed</span>}
             </div>
             {errors.length > 0 && (
-              <div className="mt-1 max-h-32 overflow-y-auto text-[11px] text-red-700 space-y-0.5">
+              <div className="mt-1 max-h-32 overflow-y-auto text-xs text-red-700 space-y-0.5">
                 {errors.slice(0, 5).map((e, i) => (
-                  <div key={i}>· <span className="font-mono text-[10px]">{e.id.slice(0, 8)}</span>: {e.error}</div>
+                  <div key={i}>· <span className="font-mono text-xs">{e.id.slice(0, 8)}</span>: {e.error}</div>
                 ))}
                 {errors.length > 5 && <div className="text-n-500">...and {errors.length - 5} more (check Errors tab)</div>}
               </div>

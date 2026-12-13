@@ -10,7 +10,7 @@ function FieldHint({ error, className, children, ...props }: FieldHintProps) {
   return (
     <p
       className={cn(
-        'text-[11px]',
+        'text-xs',
         error ? 'text-[#DC2626]' : 'text-n-500',
         className
       )}

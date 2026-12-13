@@ -111,7 +111,7 @@ export function ProjectsSearchBox() {
                   {h.customer_name ?? '—'}{h.project_name ? ` – ${h.project_name}` : ''}
                 </span>
                 {h.project_number && (
-                  <span className="ml-2 text-[10px] text-n-400 flex-shrink-0 font-mono">{h.project_number}</span>
+                  <span className="ml-2 text-xs text-n-400 flex-shrink-0 font-mono">{h.project_number}</span>
                 )}
               </li>
             ))}

@@ -354,7 +354,7 @@ export function CutLengthTab({ projectId, records, summary, canDelete }: CutLeng
                   <td className="px-3 py-2.5 text-right font-mono font-medium text-n-800 whitespace-nowrap">{Number(r.length_meters).toFixed(2)}</td>
                   <td className="px-3 py-2.5 whitespace-nowrap">
                     {r.project_stage ? (
-                      <Badge variant="outline" className="text-[10px]">
+                      <Badge variant="outline" className="text-xs">
                         {STAGE_OPTIONS.find((s) => s.value === r.project_stage)?.label ?? r.project_stage}
                       </Badge>
                     ) : (

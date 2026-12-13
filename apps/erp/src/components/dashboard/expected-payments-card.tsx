@@ -55,7 +55,7 @@ function Section({
 }) {
   return (
     <div>
-      <div className="text-[10px] font-semibold text-n-500 uppercase tracking-wider mb-1.5">
+      <div className="text-xs font-semibold text-n-500 uppercase tracking-wider mb-1.5">
         {title} <span className="text-n-400">({rows.length})</span>
       </div>
       {rows.length === 0 ? (
@@ -74,7 +74,7 @@ function Section({
                 >
                   {row.customer_name}
                 </Link>
-                <div className="text-[10px] text-n-500 flex items-center gap-1.5 flex-wrap">
+                <div className="text-xs text-n-500 flex items-center gap-1.5 flex-wrap">
                   <span className="font-mono">{row.project_number}</span>
                   <span>·</span>
                   <span>{row.milestone_name}</span>
@@ -83,8 +83,8 @@ function Section({
               <div className="text-right whitespace-nowrap">
                 <div className="font-mono font-medium text-n-900">{shortINR(row.amount)}</div>
                 <div className="flex items-center justify-end gap-1.5 mt-0.5">
-                  <span className="text-[10px] text-n-500">{formatDate(row.expected_payment_date)}</span>
-                  <span className={`text-[9px] px-1.5 py-0.5 rounded font-medium ${daysChipClass(row.days_until)}`}>
+                  <span className="text-xs text-n-500">{formatDate(row.expected_payment_date)}</span>
+                  <span className={`text-xs px-1.5 py-0.5 rounded font-medium ${daysChipClass(row.days_until)}`}>
                     {row.days_until === 0 ? 'today' : `${row.days_until}d`}
                   </span>
                 </div>

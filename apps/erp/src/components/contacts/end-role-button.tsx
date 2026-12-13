@@ -42,7 +42,7 @@ export function EndRoleButton({ roleId, roleTitle, companyName }: EndRoleButtonP
       disabled={busy}
       variant="outline"
       size="sm"
-      className="h-6 px-2 text-[10px] gap-1"
+      className="h-6 px-2 text-xs gap-1"
     >
       <LogOut className="h-3 w-3" />
       {busy ? 'Ending…' : 'End role'}

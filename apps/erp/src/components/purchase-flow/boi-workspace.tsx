@@ -484,23 +484,23 @@ export function BoiWorkspace({
       {showPrices && (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
           <div className="rounded-lg border border-shiroi-gold/40 bg-amber-50/50 px-3 py-2.5">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-n-500">
+            <p className="text-xs font-semibold uppercase tracking-wider text-n-500">
               Total Amount (filtered)
             </p>
             <p className="mt-0.5 font-heading text-lg font-bold text-n-950">
               {formatINR(filteredKpi.totalAmount)}
             </p>
-            <p className="text-[10px] text-n-400">{filteredKpi.lineCount} lines</p>
+            <p className="text-xs text-n-400">{filteredKpi.lineCount} lines</p>
           </div>
           {BOI_STATUSES.map((s) => (
             <div key={s} className={cn('rounded-lg border px-3 py-2.5', BOI_STATUS_COLORS[s])}>
-              <p className="text-[10px] font-semibold uppercase tracking-wider opacity-80">
+              <p className="text-xs font-semibold uppercase tracking-wider opacity-80">
                 {BOI_STATUS_LABELS[s]}
               </p>
               <p className="mt-0.5 font-heading text-lg font-bold">
                 {formatINR(totals.byStatus[s].totalAmount)}
               </p>
-              <p className="text-[10px] opacity-70">{totals.byStatus[s].lineCount} lines</p>
+              <p className="text-xs opacity-70">{totals.byStatus[s].lineCount} lines</p>
             </div>
           ))}
         </div>

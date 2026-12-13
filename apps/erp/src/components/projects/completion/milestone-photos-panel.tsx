@@ -195,7 +195,7 @@ export function MilestonePhotosPanel({ projectId }: MilestonePhotosPanelProps) {
                   <span className="text-xs font-semibold text-n-700">
                     {MILESTONE_LABELS[milestone]}
                   </span>
-                  <Badge variant="outline" className="text-[10px]">
+                  <Badge variant="outline" className="text-xs">
                     {rows.length}
                   </Badge>
                 </div>
@@ -208,7 +208,7 @@ export function MilestonePhotosPanel({ projectId }: MilestonePhotosPanelProps) {
                         alt={p.id}
                         onClick={() => openImageById(p.id)}
                       />
-                      <div className="flex items-center gap-1 text-[10px] text-n-500 w-24 truncate">
+                      <div className="flex items-center gap-1 text-xs text-n-500 w-24 truncate">
                         {p.location_verified === false ? (
                           <span
                             className="inline-flex items-center gap-0.5 text-amber-600"

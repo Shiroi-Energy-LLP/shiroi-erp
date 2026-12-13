@@ -166,12 +166,12 @@ export function SendRfqModal({
         </DialogHeader>
 
         <div className="border border-n-200 rounded max-h-[60vh] overflow-y-auto">
-          <table className="w-full text-[11px]">
+          <table className="w-full text-xs">
             <thead className="bg-n-50 sticky top-0">
               <tr>
-                <th className="px-2 py-2 text-left text-[10px] font-semibold text-n-500 uppercase">Vendor</th>
-                <th className="px-2 py-2 text-left text-[10px] font-semibold text-n-500 uppercase">Channels</th>
-                <th className="px-2 py-2 text-right text-[10px] font-semibold text-n-500 uppercase">Send</th>
+                <th className="px-2 py-2 text-left text-xs font-semibold text-n-500 uppercase">Vendor</th>
+                <th className="px-2 py-2 text-left text-xs font-semibold text-n-500 uppercase">Channels</th>
+                <th className="px-2 py-2 text-right text-xs font-semibold text-n-500 uppercase">Send</th>
               </tr>
             </thead>
             <tbody>
@@ -194,7 +194,7 @@ export function SendRfqModal({
                     <td className="px-2 py-2">
                       <div className="font-medium text-n-800">{vendor.company_name}</div>
                       {vendor.contact_person && (
-                        <div className="text-[10px] text-n-500">{vendor.contact_person}</div>
+                        <div className="text-xs text-n-500">{vendor.contact_person}</div>
                       )}
                     </td>
                     <td className="px-2 py-2">
@@ -220,7 +220,7 @@ export function SendRfqModal({
                         <Button
                           size="sm"
                           variant="outline"
-                          className="h-6 text-[10px] px-1.5 gap-1"
+                          className="h-6 text-xs px-1.5 gap-1"
                           disabled={!vendor.email}
                           title={vendor.email ? 'Opens Gmail compose in new tab' : 'No email on file'}
                           onClick={() => vendor.email && handleOpenGmail(inv, vendor.email, vendor.company_name)}
@@ -232,7 +232,7 @@ export function SendRfqModal({
                         <Button
                           size="sm"
                           variant="outline"
-                          className="h-6 text-[10px] px-1.5 gap-1"
+                          className="h-6 text-xs px-1.5 gap-1"
                           disabled={!vendor.phone}
                           title={vendor.phone ? 'Opens WhatsApp in new tab' : 'No phone on file'}
                           onClick={() => vendor.phone && handleOpenWhatsApp(inv, vendor.phone, vendor.company_name)}
@@ -244,7 +244,7 @@ export function SendRfqModal({
                         <Button
                           size="sm"
                           variant="ghost"
-                          className="h-6 text-[10px] px-1.5 gap-1"
+                          className="h-6 text-xs px-1.5 gap-1"
                           onClick={() => handleCopyLink(inv)}
                         >
                           {copiedInvitationId === inv.id ? (
@@ -261,7 +261,7 @@ export function SendRfqModal({
                         </Button>
                       </div>
                       {hasAny && (
-                        <Badge variant="secondary" className="mt-1 h-4 px-1 text-[9px] bg-green-100 text-green-700">
+                        <Badge variant="secondary" className="mt-1 h-4 px-1 text-xs bg-green-100 text-green-700">
                           Sent
                         </Badge>
                       )}
@@ -273,7 +273,7 @@ export function SendRfqModal({
           </table>
         </div>
 
-        <p className="text-[10px] text-n-500">
+        <p className="text-xs text-n-500">
           Each invitation has its own unique portal link (access token). Vendors submit quotes
           without logging in. You can re-open this dialog later from the RFQ detail page.
         </p>
@@ -283,7 +283,7 @@ export function SendRfqModal({
             size="sm"
             variant={anySent ? 'default' : 'outline'}
             onClick={onClose}
-            className="h-8 text-[11px]"
+            className="h-8 text-xs"
           >
             {anySent ? 'Done' : 'Close'}
           </Button>

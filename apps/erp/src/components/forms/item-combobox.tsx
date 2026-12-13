@@ -222,7 +222,7 @@ export function ItemCombobox({
                     <Package className="h-3.5 w-3.5 text-n-400 mt-0.5 flex-shrink-0" />
                     <div className="flex-1 min-w-0">
                       <div className="font-medium text-n-800 truncate">{s.description}</div>
-                      <div className="text-[11px] text-n-500 flex items-center gap-1.5 mt-0.5">
+                      <div className="text-xs text-n-500 flex items-center gap-1.5 mt-0.5">
                         <span>{getCategoryLabel(s.category)}</span>
                         <span className="text-n-300">·</span>
                         <span>{s.unit}</span>
@@ -235,7 +235,7 @@ export function ItemCombobox({
                       </div>
                     </div>
                     {s.source === 'price_book' && (
-                      <span className="text-[10px] text-p-600 bg-p-50 px-1.5 py-0.5 rounded border border-p-200 flex-shrink-0">
+                      <span className="text-xs text-p-600 bg-p-50 px-1.5 py-0.5 rounded border border-p-200 flex-shrink-0">
                         Price Book
                       </span>
                     )}

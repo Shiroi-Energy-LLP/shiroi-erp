@@ -72,15 +72,15 @@ export default async function TaskDetailPage({ params }: TaskDetailPageProps) {
         <div className="space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
             {isAiTask && (
-              <Badge variant="outline" className="text-[10px] border-amber-300 text-amber-700">
+              <Badge variant="outline" className="text-xs border-amber-300 text-amber-700">
                 AI
               </Badge>
             )}
             <h1 className="text-lg font-heading font-bold text-n-900">{displayTitle}</h1>
-            <Badge variant={task.is_completed ? 'success' : overdue ? 'error' : 'warning'} className="text-[10px]">
+            <Badge variant={task.is_completed ? 'success' : overdue ? 'error' : 'warning'} className="text-xs">
               {task.is_completed ? 'Closed' : overdue ? 'Overdue' : 'Open'}
             </Badge>
-            <Badge variant={getPriorityVariant(task.priority)} className="text-[10px]">
+            <Badge variant={getPriorityVariant(task.priority)} className="text-xs">
               {task.priority?.charAt(0).toUpperCase() + task.priority?.slice(1)}
             </Badge>
           </div>

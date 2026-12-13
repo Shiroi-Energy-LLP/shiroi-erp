@@ -15,8 +15,8 @@ interface Props {
   projects: PickerProject[];
 }
 
-const numInput = 'w-16 h-7 px-1 text-[11px] text-right tabular-nums border border-n-200 rounded';
-const txtInput = 'h-7 px-1.5 text-[11px] border border-n-200 rounded';
+const numInput = 'w-16 h-7 px-1 text-xs text-right tabular-nums border border-n-200 rounded';
+const txtInput = 'h-7 px-1.5 text-xs border border-n-200 rounded';
 
 export function BomImportRowCard({ row, projects }: Props) {
   const router = useRouter();
@@ -72,16 +72,16 @@ export function BomImportRowCard({ row, projects }: Props) {
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-sm font-medium text-n-900">{row.project_name}</span>
-              <span className="text-[10px] text-n-400 font-mono">{row.sheet_name}</span>
-              <Badge className={`text-[10px] ${MATCH_CONFIDENCE_CLASS[row.match_confidence] ?? ''}`}>
+              <span className="text-xs text-n-400 font-mono">{row.sheet_name}</span>
+              <Badge className={`text-xs ${MATCH_CONFIDENCE_CLASS[row.match_confidence] ?? ''}`}>
                 {MATCH_CONFIDENCE_LABEL[row.match_confidence]} {row.match_score > 0 ? row.match_score.toFixed(2) : ''}
               </Badge>
-              <span className="text-[10px] text-n-500">{row.line_count} lines</span>
+              <span className="text-xs text-n-500">{row.line_count} lines</span>
               {row.status_review === 'imported' && (
-                <span className="inline-flex items-center gap-1 text-[10px] text-[#16A34A]"><CheckCircle2 className="h-3 w-3" /> Imported</span>
+                <span className="inline-flex items-center gap-1 text-xs text-[#16A34A]"><CheckCircle2 className="h-3 w-3" /> Imported</span>
               )}
               {row.status_review === 'error' && (
-                <span className="inline-flex items-center gap-1 text-[10px] text-red-600"><AlertTriangle className="h-3 w-3" /> {row.import_error}</span>
+                <span className="inline-flex items-center gap-1 text-xs text-red-600"><AlertTriangle className="h-3 w-3" /> {row.import_error}</span>
               )}
             </div>
 
@@ -100,7 +100,7 @@ export function BomImportRowCard({ row, projects }: Props) {
                   <button
                     key={c.project_id}
                     onClick={() => setProjectId(c.project_id)}
-                    className={`px-2 py-0.5 rounded-full text-[10px] border transition-colors ${
+                    className={`px-2 py-0.5 rounded-full text-xs border transition-colors ${
                       projectId === c.project_id ? 'bg-shiroi-gold/20 border-shiroi-gold text-shiroi-ink' : 'border-n-200 text-n-600 hover:bg-n-50'
                     }`}
                     title={c.project_number}
@@ -114,24 +114,24 @@ export function BomImportRowCard({ row, projects }: Props) {
 
           {!readOnly && (
             <div className="flex items-center gap-2 flex-shrink-0">
-              <Button size="sm" variant="outline" className="h-8 text-[11px] gap-1" onClick={handleSkip} disabled={busy !== null}>
+              <Button size="sm" variant="outline" className="h-8 text-xs gap-1" onClick={handleSkip} disabled={busy !== null}>
                 <X className="h-3 w-3" /> Skip
               </Button>
-              <Button size="sm" className="h-8 text-[11px] gap-1" onClick={handleConfirm} disabled={busy !== null || !projectId}>
+              <Button size="sm" className="h-8 text-xs gap-1" onClick={handleConfirm} disabled={busy !== null || !projectId}>
                 <Check className="h-3 w-3" /> {busy === 'confirm' ? 'Importing…' : 'Confirm'}
               </Button>
             </div>
           )}
         </div>
 
-        {error && <p className="text-[11px] text-red-600 ml-7">{error}</p>}
+        {error && <p className="text-xs text-red-600 ml-7">{error}</p>}
 
         {/* Editable line table */}
         {expanded && (
           <div className="ml-7 border border-n-200 rounded overflow-x-auto">
-            <table className="text-[11px] min-w-[1100px] w-full">
+            <table className="text-xs min-w-[1100px] w-full">
               <thead className="bg-n-50">
-                <tr className="text-[9px] uppercase tracking-wide text-n-500">
+                <tr className="text-xs uppercase tracking-wide text-n-500">
                   <th className="px-1.5 py-1 text-left">Category</th>
                   <th className="px-1.5 py-1 text-left">Description</th>
                   <th className="px-1.5 py-1 text-left">Make</th>
@@ -164,7 +164,7 @@ export function BomImportRowCard({ row, projects }: Props) {
                 ))}
               </tbody>
               <tfoot>
-                <tr className="border-t border-n-200 bg-n-50 text-[10px] font-medium text-n-600">
+                <tr className="border-t border-n-200 bg-n-50 text-xs font-medium text-n-600">
                   <td className="px-1.5 py-1" colSpan={6}>Totals (incl. GST)</td>
                   <td className="px-1.5 py-1 text-right tabular-nums">{Math.round(conTotal).toLocaleString('en-IN')}</td>
                   <td className="px-1.5 py-1" colSpan={2} />

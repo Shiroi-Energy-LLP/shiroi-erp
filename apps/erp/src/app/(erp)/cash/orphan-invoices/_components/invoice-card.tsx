@@ -29,27 +29,27 @@ export function InvoiceCard({ data, selected, onSelect, onAssign, onExclude, onD
           </div>
           <div className="text-right">
             <p className="text-sm font-mono font-bold">{formatINR(Number(invoice.total_amount))}</p>
-            <Badge variant="outline" className="text-[10px]">
+            <Badge variant="outline" className="text-xs">
               {invoice.status ?? 'unknown'}
             </Badge>
           </div>
         </div>
 
         <div>
-          <p className="text-[10px] uppercase font-bold text-n-500 mb-1">Line items</p>
+          <p className="text-xs uppercase font-bold text-n-500 mb-1">Line items</p>
           <LineItemsTable items={line_items} />
         </div>
 
         {invoice.notes && (
           <div>
-            <p className="text-[10px] uppercase font-bold text-n-500 mb-1">Notes</p>
+            <p className="text-xs uppercase font-bold text-n-500 mb-1">Notes</p>
             <p className="text-xs italic">{invoice.notes}</p>
           </div>
         )}
 
         {linked_payments.length > 0 && (
           <div>
-            <p className="text-[10px] uppercase font-bold text-n-500 mb-1">Linked payments</p>
+            <p className="text-xs uppercase font-bold text-n-500 mb-1">Linked payments</p>
             <div className="space-y-1">
               {linked_payments.map((p) => (
                 <div key={p.id} className="flex justify-between text-xs">

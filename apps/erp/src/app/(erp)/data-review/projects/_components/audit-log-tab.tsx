@@ -106,7 +106,7 @@ export function AuditLogTab() {
             <div className="space-y-0.5">
               <DecisionChip decision={row.decision} />
               {row.decision === 'confirmed' && (
-                <p className="text-[10px] text-n-500">
+                <p className="text-xs text-n-500">
                   {row.prev_size_kwp !== row.new_size_kwp && (
                     <span>kWp: {row.prev_size_kwp} â†’ {row.new_size_kwp} Â· </span>
                   )}
@@ -116,7 +116,7 @@ export function AuditLogTab() {
                 </p>
               )}
               {row.decision === 'duplicate' && (
-                <p className="text-[10px] text-n-500">
+                <p className="text-xs text-n-500">
                   Score: {row.losing_score} (this) vs {row.winning_score} (kept)
                   {row.notes && ` Â· ${row.notes}`}
                 </p>
@@ -124,7 +124,7 @@ export function AuditLogTab() {
             </div>
 
             {/* Made by (UUID short) */}
-            <span className="font-mono text-[10px] text-n-500">
+            <span className="font-mono text-xs text-n-500">
               {row.made_by.slice(0, 8)}â€¦
             </span>
 
@@ -134,7 +134,7 @@ export function AuditLogTab() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="h-6 text-[10px] px-2"
+                  className="h-6 text-xs px-2"
                   disabled={undoing && undoingId === row.project_id}
                   onClick={() => handleUndo(row)}
                 >
@@ -170,10 +170,10 @@ export function AuditLogTab() {
 
 function DecisionChip({ decision }: { decision: 'confirmed' | 'duplicate' | 'undo' }) {
   if (decision === 'confirmed') {
-    return <Badge className="bg-green-100 text-green-800 border-green-200 text-[10px] px-1.5 py-0">confirmed</Badge>;
+    return <Badge className="bg-green-100 text-green-800 border-green-200 text-xs px-1.5 py-0">confirmed</Badge>;
   }
   if (decision === 'duplicate') {
-    return <Badge className="bg-red-100 text-red-800 border-red-200 text-[10px] px-1.5 py-0">duplicate</Badge>;
+    return <Badge className="bg-red-100 text-red-800 border-red-200 text-xs px-1.5 py-0">duplicate</Badge>;
   }
-  return <Badge className="bg-gray-100 text-gray-700 border-gray-200 text-[10px] px-1.5 py-0">undo</Badge>;
+  return <Badge className="bg-gray-100 text-gray-700 border-gray-200 text-xs px-1.5 py-0">undo</Badge>;
 }

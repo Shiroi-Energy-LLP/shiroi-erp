@@ -103,7 +103,7 @@ export function BoqItemStatusSelect({ projectId, itemId, currentStatus }: BoqIte
           <option key={opt.value} value={opt.value}>{opt.label}</option>
         ))}
       </select>
-      {saving && <span className="text-[10px] text-n-400">…</span>}
+      {saving && <span className="text-xs text-n-400">…</span>}
     </div>
   );
 }
@@ -466,7 +466,7 @@ export function BoqFinalSummary({
     <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
       {/* Project Cost */}
       <div className="px-4 py-3 bg-white border border-n-200 rounded-lg">
-        <div className="text-[10px] text-n-500 mb-1 uppercase tracking-wide">Project Cost</div>
+        <div className="text-xs text-n-500 mb-1 uppercase tracking-wide">Project Cost</div>
         {editing ? (
           <div className="flex items-center gap-1">
             <Input
@@ -494,21 +494,21 @@ export function BoqFinalSummary({
             {formatINR(projectCost)}
           </div>
         )}
-        <div className="text-[10px] text-n-400 mt-0.5">
+        <div className="text-xs text-n-400 mt-0.5">
           {projectCostManual ? 'Manual entry' : 'From contracted value'}
         </div>
       </div>
 
       {/* BOQ Material Budget */}
       <div className="px-4 py-3 bg-white border border-n-200 rounded-lg">
-        <div className="text-[10px] text-n-500 mb-1 uppercase tracking-wide">Material Budget</div>
+        <div className="text-xs text-n-500 mb-1 uppercase tracking-wide">Material Budget</div>
         <div className="text-lg font-bold font-mono text-n-900">{formatINR(boqTotal)}</div>
-        <div className="text-[10px] text-n-400 mt-0.5">Sum of BOQ items</div>
+        <div className="text-xs text-n-400 mt-0.5">Sum of BOQ items</div>
       </div>
 
       {/* Site Expenses */}
       <div className="px-4 py-3 bg-white border border-n-200 rounded-lg">
-        <div className="text-[10px] text-n-500 mb-1 uppercase tracking-wide">Site Expenses</div>
+        <div className="text-xs text-n-500 mb-1 uppercase tracking-wide">Site Expenses</div>
         {editingBudget ? (
           <div className="flex items-center gap-1">
             <Input
@@ -536,25 +536,25 @@ export function BoqFinalSummary({
             {formatINR(siteExpenses)}
           </div>
         )}
-        <div className="text-[10px] text-n-400 mt-0.5">
+        <div className="text-xs text-n-400 mt-0.5">
           {siteExpensesApproved > 0 ? `Approved: ${formatINR(siteExpensesApproved)}` : 'Estimated budget'}
         </div>
       </div>
 
       {/* Total Outflow */}
       <div className="px-4 py-3 bg-white border border-n-200 rounded-lg">
-        <div className="text-[10px] text-n-500 mb-1 uppercase tracking-wide">Total Outflow</div>
+        <div className="text-xs text-n-500 mb-1 uppercase tracking-wide">Total Outflow</div>
         <div className="text-lg font-bold font-mono text-n-900">{formatINR(actualBudget)}</div>
-        <div className="text-[10px] text-n-400 mt-0.5">Material + Site Expenses</div>
+        <div className="text-xs text-n-400 mt-0.5">Material + Site Expenses</div>
       </div>
 
       {/* Expected Margin */}
       <div className={`px-4 py-3 border rounded-lg ${marginBg}`}>
-        <div className="text-[10px] text-n-500 mb-1 uppercase tracking-wide">Final Margin</div>
+        <div className="text-xs text-n-500 mb-1 uppercase tracking-wide">Final Margin</div>
         <div className={`text-lg font-bold font-mono ${marginColor}`}>
           {margin.toFixed(1)}%
         </div>
-        <div className="text-[10px] text-n-400 mt-0.5">
+        <div className="text-xs text-n-400 mt-0.5">
           {formatINR(projectCost - actualBudget)} profit
         </div>
       </div>
@@ -790,35 +790,35 @@ export function BoqEditButton({ projectId, item }: { projectId: string; item: Bo
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30" onClick={() => setOpen(false)}>
       <div className="bg-white rounded-lg shadow-lg p-4 w-[440px] space-y-3" onClick={(e) => e.stopPropagation()}>
         <h4 className="text-sm font-semibold text-n-900">Edit BOQ item</h4>
-        <p className="text-[11px] text-n-500">Same fields as the inline double-click editor.</p>
+        <p className="text-xs text-n-500">Same fields as the inline double-click editor.</p>
         <div>
-          <label className="block text-[10px] text-n-500 mb-0.5">Description *</label>
+          <label className="block text-xs text-n-500 mb-0.5">Description *</label>
           <Input value={form.item_description}
             onChange={(e) => setForm({ ...form, item_description: e.target.value })} className="text-xs h-8" />
         </div>
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label className="block text-[10px] text-n-500 mb-0.5">Brand</label>
+            <label className="block text-xs text-n-500 mb-0.5">Brand</label>
             <Input value={form.brand} onChange={(e) => setForm({ ...form, brand: e.target.value })} className="text-xs h-8" />
           </div>
           <div>
-            <label className="block text-[10px] text-n-500 mb-0.5">Model</label>
+            <label className="block text-xs text-n-500 mb-0.5">Model</label>
             <Input value={form.model} onChange={(e) => setForm({ ...form, model: e.target.value })} className="text-xs h-8" />
           </div>
         </div>
         <div className="grid grid-cols-3 gap-2">
           <div>
-            <label className="block text-[10px] text-n-500 mb-0.5">Qty *</label>
+            <label className="block text-xs text-n-500 mb-0.5">Qty *</label>
             <Input type="number" step="0.01" value={form.quantity}
               onChange={(e) => setForm({ ...form, quantity: e.target.value })} className="text-xs h-8" />
           </div>
           <div>
-            <label className="block text-[10px] text-n-500 mb-0.5">Rate</label>
+            <label className="block text-xs text-n-500 mb-0.5">Rate</label>
             <Input type="number" step="0.01" value={form.unit_price}
               onChange={(e) => setForm({ ...form, unit_price: e.target.value })} className="text-xs h-8" />
           </div>
           <div>
-            <label className="block text-[10px] text-n-500 mb-0.5">GST %</label>
+            <label className="block text-xs text-n-500 mb-0.5">GST %</label>
             <Select value={form.gst_rate} onChange={(e) => setForm({ ...form, gst_rate: e.target.value })} className="text-xs h-8">
               {BOQ_EDIT_GST_RATES.map((r) => <option key={r} value={r}>{r}%</option>)}
             </Select>

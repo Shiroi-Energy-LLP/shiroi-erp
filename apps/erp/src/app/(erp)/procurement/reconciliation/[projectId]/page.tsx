@@ -98,25 +98,25 @@ export default async function POReconciliationPage({ params }: PageProps) {
         <Card>
           <CardContent className="py-3 px-4 text-center">
             <div className="text-base font-bold font-mono text-n-900">{formatINR(totalPO)}</div>
-            <div className="text-[10px] text-n-500 uppercase font-medium mt-0.5">Total PO Value</div>
+            <div className="text-xs text-n-500 uppercase font-medium mt-0.5">Total PO Value</div>
           </CardContent>
         </Card>
         <Card className="border-amber-200 bg-amber-50">
           <CardContent className="py-3 px-4 text-center">
             <div className="text-base font-bold font-mono text-amber-700">{formatINR(totalUnbilled)}</div>
-            <div className="text-[10px] text-amber-600 uppercase font-medium mt-0.5">Unbilled</div>
+            <div className="text-xs text-amber-600 uppercase font-medium mt-0.5">Unbilled</div>
           </CardContent>
         </Card>
         <Card className="border-blue-200 bg-blue-50">
           <CardContent className="py-3 px-4 text-center">
             <div className="text-base font-bold font-mono text-blue-700">{formatINR(totalBilled)}</div>
-            <div className="text-[10px] text-blue-600 uppercase font-medium mt-0.5">Billed</div>
+            <div className="text-xs text-blue-600 uppercase font-medium mt-0.5">Billed</div>
           </CardContent>
         </Card>
         <Card className="border-green-200 bg-green-50">
           <CardContent className="py-3 px-4 text-center">
             <div className="text-base font-bold font-mono text-green-700">{formatINR(totalPaid)}</div>
-            <div className="text-[10px] text-green-600 uppercase font-medium mt-0.5">Paid</div>
+            <div className="text-xs text-green-600 uppercase font-medium mt-0.5">Paid</div>
           </CardContent>
         </Card>
       </div>

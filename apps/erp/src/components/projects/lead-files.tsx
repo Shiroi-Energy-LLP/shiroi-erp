@@ -131,7 +131,7 @@ export function LeadFiles({ leadId, files }: LeadFilesProps) {
 
           return (
             <div key={key}>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-n-500 mb-1.5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-n-500 mb-1.5">
                 {label} ({groupFiles.length})
               </p>
               <div className="space-y-1">
@@ -152,7 +152,7 @@ export function LeadFiles({ leadId, files }: LeadFilesProps) {
                         >
                           {file.name.replace(/^\d+_/, '')}
                         </button>
-                        <span className="text-[11px] text-n-400">
+                        <span className="text-xs text-n-400">
                           {formatFileSize(file.size)}
                           {file.created_at && ` · ${formatDateFromTimestamp(file.created_at)}`}
                         </span>

@@ -87,7 +87,7 @@ export function AINarrative({ reportId, projectId, existingNarrative, generatedA
               {narrative}
             </p>
             {lastGenerated && (
-              <p className="text-[11px] text-n-400 mt-2 flex items-center gap-1">
+              <p className="text-xs text-n-400 mt-2 flex items-center gap-1">
                 <Clock className="h-3 w-3" />
                 Generated {formatDateTime(lastGenerated)}
               </p>

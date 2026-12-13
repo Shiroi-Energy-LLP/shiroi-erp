@@ -25,14 +25,14 @@ interface StepBomProps {
 function BoiStatusBadge({ status }: { status: string }) {
   switch (status) {
     case 'locked':
-      return <Badge variant="default" className="text-[10px]"><Lock className="h-3 w-3 mr-1" /> Locked</Badge>;
+      return <Badge variant="default" className="text-xs"><Lock className="h-3 w-3 mr-1" /> Locked</Badge>;
     case 'approved':
-      return <Badge variant="success" className="text-[10px]"><CheckCircle2 className="h-3 w-3 mr-1" /> Approved</Badge>;
+      return <Badge variant="success" className="text-xs"><CheckCircle2 className="h-3 w-3 mr-1" /> Approved</Badge>;
     case 'submitted':
-      return <Badge variant="pending" className="text-[10px]"><Send className="h-3 w-3 mr-1" /> Submitted</Badge>;
+      return <Badge variant="pending" className="text-xs"><Send className="h-3 w-3 mr-1" /> Submitted</Badge>;
     case 'draft':
     default:
-      return <Badge variant="neutral" className="text-[10px]"><Clock className="h-3 w-3 mr-1" /> Draft</Badge>;
+      return <Badge variant="neutral" className="text-xs"><Clock className="h-3 w-3 mr-1" /> Draft</Badge>;
   }
 }
 
@@ -157,7 +157,7 @@ export async function StepBom({ projectId }: StepBomProps) {
                 <div className="flex items-center gap-3">
                   <CardTitle className="text-sm font-bold">BOI-{boi.boi_number}</CardTitle>
                   <BoiStatusBadge status={boi.status} />
-                  <span className="text-[11px] text-n-500 font-mono">{items.length} items</span>
+                  <span className="text-xs text-n-500 font-mono">{items.length} items</span>
                 </div>
                 <div className="flex items-center gap-2">
                   {/* Workflow buttons based on status */}
@@ -177,7 +177,7 @@ export async function StepBom({ projectId }: StepBomProps) {
               </div>
 
               {/* Prepared By / Approved By */}
-              <div className="flex items-center gap-4 mt-1.5 text-[11px] text-n-500">
+              <div className="flex items-center gap-4 mt-1.5 text-xs text-n-500">
                 {boi.prepared_by_name && (
                   <span>Prepared: <strong className="text-n-950">{boi.prepared_by_name}</strong></span>
                 )}
@@ -193,7 +193,7 @@ export async function StepBom({ projectId }: StepBomProps) {
                 )}
               </div>
               {isLocked && canManageItems && (
-                <p className="text-[10px] text-amber-700 mt-1">
+                <p className="text-xs text-amber-700 mt-1">
                   Locked BOI — PM edits remain possible and are recorded in the item history.
                 </p>
               )}

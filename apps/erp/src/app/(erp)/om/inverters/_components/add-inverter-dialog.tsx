@@ -224,7 +224,7 @@ export function AddInverterDialog({ monitoringCredentials }: AddInverterDialogPr
                   <option key={c.id} value={c.id}>{c.label}</option>
                 ))}
               </select>
-              <p className="text-[10px] text-n-400 mt-0.5">
+              <p className="text-xs text-n-400 mt-0.5">
                 Master API credential for this brand (e.g. Sungrow OAuth token).
               </p>
             </div>
@@ -243,7 +243,7 @@ export function AddInverterDialog({ monitoringCredentials }: AddInverterDialogPr
             </div>
           )}
           {brand === 'growatt' && (
-            <p className="text-[10px] text-amber-600 bg-amber-50 rounded p-2">
+            <p className="text-xs text-amber-600 bg-amber-50 rounded p-2">
               Growatt uses per-customer credentials from Plant Monitoring, not a master token.
               No credential selection needed here.
             </p>
@@ -259,7 +259,7 @@ export function AddInverterDialog({ monitoringCredentials }: AddInverterDialogPr
               placeholder={brand === 'sungrow' ? 'Sungrow ps_id' : brand === 'growatt' ? 'Growatt plant_id' : 'Vendor site/plant ID'}
               className="h-9 text-sm"
             />
-            <p className="text-[10px] text-n-400 mt-0.5">
+            <p className="text-xs text-n-400 mt-0.5">
               Vendor-specific plant or site identifier (e.g. Sungrow ps_id, Growatt plant_id).
             </p>
           </div>
@@ -274,7 +274,7 @@ export function AddInverterDialog({ monitoringCredentials }: AddInverterDialogPr
               placeholder="Device serial as seen by vendor API"
               className="h-9 text-sm"
             />
-            <p className="text-[10px] text-n-400 mt-0.5">
+            <p className="text-xs text-n-400 mt-0.5">
               Device serial number as the vendor API identifies it (may differ from physical label).
             </p>
           </div>

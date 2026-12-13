@@ -144,12 +144,12 @@ function CorrectionDisplay({ line }: { line: BOMLine }) {
         </div>
       )}
       {line.correction_overridden && (
-        <Badge variant="warning" className="text-[10px]">
+        <Badge variant="warning" className="text-xs">
           Overridden
         </Badge>
       )}
       {line.correction_overridden && line.override_reason && (
-        <div className="text-[10px] text-muted-foreground italic">
+        <div className="text-xs text-muted-foreground italic">
           {line.override_reason}
         </div>
       )}

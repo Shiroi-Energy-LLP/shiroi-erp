@@ -92,7 +92,7 @@ export function PMDonutChart({ data }: DonutChartProps) {
             </ResponsiveContainer>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span className="font-heading text-2xl font-bold text-n-950">{totalProjects}</span>
-              <span className="text-[10px] text-n-500 uppercase tracking-wider">Projects</span>
+              <span className="text-xs text-n-500 uppercase tracking-wider">Projects</span>
             </div>
           </div>
 

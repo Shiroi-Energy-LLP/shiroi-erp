@@ -57,14 +57,14 @@ export function HandoverBox({
         <CardTitle className="text-sm flex items-center gap-2">
           <Package className="h-4 w-4 text-n-500" />
           Handover Pack
-          {pack && <Badge variant="success" className="text-[10px]">v{pack.version}</Badge>}
+          {pack && <Badge variant="success" className="text-xs">v{pack.version}</Badge>}
         </CardTitle>
       </CardHeader>
       <CardContent className="flex-1 flex flex-col items-center justify-center gap-2 text-center py-4">
         {error && <p className="text-xs text-[#991B1B]">{error}</p>}
         {pack ? (
           <>
-            <div className="flex items-center gap-1.5 text-[11px] text-n-400">
+            <div className="flex items-center gap-1.5 text-xs text-n-400">
               <Clock className="h-3 w-3" />
               {formatDateTime(pack.generated_at)}
             </div>
@@ -147,7 +147,7 @@ export function FileRow({
       >
         {file.name.replace(/^\d+_/, '')}
       </span>
-      <span className="text-[10px] text-n-300 hidden sm:inline flex-shrink-0 pointer-events-none">
+      <span className="text-xs text-n-300 hidden sm:inline flex-shrink-0 pointer-events-none">
         {formatFileSize(file.metadata?.size)}
       </span>
       <div
@@ -207,12 +207,12 @@ export function GeneratedDocRow({
       <DocIcon className="h-3 w-3 text-[#5A8DEE] flex-shrink-0" />
       <span className="text-[12px] text-n-800 truncate flex-1 font-medium">{label}</span>
       {sublabel && (
-        <span className="text-[10px] text-n-400 flex-shrink-0 hidden sm:inline">
+        <span className="text-xs text-n-400 flex-shrink-0 hidden sm:inline">
           {sublabel}
         </span>
       )}
       {badgeText && (
-        <Badge variant={badgeVariant ?? 'info'} className="text-[9px] px-1 py-0 flex-shrink-0">
+        <Badge variant={badgeVariant ?? 'info'} className="text-xs px-1 py-0 flex-shrink-0">
           {badgeText}
         </Badge>
       )}
@@ -265,7 +265,7 @@ export function LeadFileRow({
       >
         {file.name.replace(/^\d+_/, '')}
       </button>
-      <Badge variant="secondary" className="text-[9px] px-1 py-0 flex-shrink-0">
+      <Badge variant="secondary" className="text-xs px-1 py-0 flex-shrink-0">
         Proposal
       </Badge>
       <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 flex-shrink-0">

@@ -131,7 +131,7 @@ export function ViewTabs({
             {view.is_default && <Star className="h-3 w-3 text-amber-500 fill-amber-500" />}
             {view.name}
             {view.visibility === 'everyone' && (
-              <span className="text-[9px] text-n-400 ml-1">(shared)</span>
+              <span className="text-xs text-n-400 ml-1">(shared)</span>
             )}
           </button>
 

@@ -88,7 +88,7 @@ export function TaskWorkLog({ taskId }: { taskId: string }) {
             <form onSubmit={handleSubmit} className="bg-white border border-n-200 rounded-md p-3 space-y-2">
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <Label className="text-[11px]">Date</Label>
+                  <Label className="text-xs">Date</Label>
                   <Input
                     name="logDate"
                     type="date"
@@ -97,16 +97,16 @@ export function TaskWorkLog({ taskId }: { taskId: string }) {
                   />
                 </div>
                 <div>
-                  <Label className="text-[11px]">Progress %</Label>
+                  <Label className="text-xs">Progress %</Label>
                   <Input name="progressPct" type="number" min="0" max="100" step="5" placeholder="%" className="h-7 text-xs" />
                 </div>
                 <div>
-                  <Label className="text-[11px]">Hours</Label>
+                  <Label className="text-xs">Hours</Label>
                   <Input name="hoursSpent" type="number" min="0" step="0.5" placeholder="hrs" className="h-7 text-xs" />
                 </div>
               </div>
               <div>
-                <Label className="text-[11px]">Description *</Label>
+                <Label className="text-xs">Description *</Label>
                 <textarea
                   name="description"
                   required
@@ -133,7 +133,7 @@ export function TaskWorkLog({ taskId }: { taskId: string }) {
             <div className="space-y-1.5">
               {logs.map((log) => (
                 <div key={log.id} className="bg-white border border-n-200 rounded-md px-3 py-2">
-                  <div className="flex items-center gap-3 text-[11px] text-n-500 mb-1">
+                  <div className="flex items-center gap-3 text-xs text-n-500 mb-1">
                     <span className="font-medium text-n-700">{formatDate(log.log_date)}</span>
                     {log.employees && 'full_name' in log.employees && (
                       <span>by {(log.employees as { full_name: string }).full_name}</span>

@@ -61,7 +61,7 @@ export function QcApprovalControls({
         <RotateCcw className="h-3.5 w-3.5 mr-1" />
         {loading ? '...' : 'Rework Required'}
       </Button>
-      {error && <span className="text-[10px] text-red-600">{error}</span>}
+      {error && <span className="text-xs text-red-600">{error}</span>}
     </div>
   );
 }

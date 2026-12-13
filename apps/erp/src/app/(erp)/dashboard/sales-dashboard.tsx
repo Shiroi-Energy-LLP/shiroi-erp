@@ -148,7 +148,7 @@ export async function SalesDashboard() {
                       className="flex items-center justify-between rounded-md border border-n-200 px-3 py-2"
                     >
                       <span
-                        className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                        className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${
                           FUNNEL_COLORS[status] ?? 'bg-n-100 text-n-600'
                         }`}
                       >

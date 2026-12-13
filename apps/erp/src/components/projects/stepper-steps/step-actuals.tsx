@@ -147,7 +147,7 @@ export async function StepActuals({ projectId }: StepActualsProps) {
               BOQ Items {isLocked ? '(Locked)' : '(Qty editable by PM)'}
             </CardTitle>
             {!isLocked && (
-              <span className="text-[10px] text-n-400">Click any quantity to edit (e.g., for returned materials)</span>
+              <span className="text-xs text-n-400">Click any quantity to edit (e.g., for returned materials)</span>
             )}
           </div>
         </CardHeader>
@@ -158,15 +158,15 @@ export async function StepActuals({ projectId }: StepActualsProps) {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-[11px]">
+              <table className="w-full text-xs">
                 <thead>
                   <tr className="border-b border-n-200 bg-n-50">
-                    <th className="px-3 py-1.5 text-left text-[10px] font-medium text-n-500">Category</th>
-                    <th className="px-3 py-1.5 text-left text-[10px] font-medium text-n-500">Description</th>
-                    <th className="px-3 py-1.5 text-left text-[10px] font-medium text-n-500">Brand / Model</th>
-                    <th className="px-3 py-1.5 text-right text-[10px] font-medium text-n-500">Qty</th>
-                    <th className="px-3 py-1.5 text-right text-[10px] font-medium text-n-500">Rate</th>
-                    <th className="px-3 py-1.5 text-right text-[10px] font-medium text-n-500">Total</th>
+                    <th className="px-3 py-1.5 text-left text-xs font-medium text-n-500">Category</th>
+                    <th className="px-3 py-1.5 text-left text-xs font-medium text-n-500">Description</th>
+                    <th className="px-3 py-1.5 text-left text-xs font-medium text-n-500">Brand / Model</th>
+                    <th className="px-3 py-1.5 text-right text-xs font-medium text-n-500">Qty</th>
+                    <th className="px-3 py-1.5 text-right text-xs font-medium text-n-500">Rate</th>
+                    <th className="px-3 py-1.5 text-right text-xs font-medium text-n-500">Total</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -199,7 +199,7 @@ export async function StepActuals({ projectId }: StepActualsProps) {
                 </tbody>
                 <tfoot>
                   <tr className="bg-n-50 border-t border-n-300">
-                    <td colSpan={5} className="px-3 py-1.5 text-right text-[10px] font-medium text-n-700">
+                    <td colSpan={5} className="px-3 py-1.5 text-right text-xs font-medium text-n-700">
                       BOQ Total
                     </td>
                     <td className="px-3 py-1.5 text-right font-mono font-semibold text-n-900">
@@ -255,13 +255,13 @@ function KpiCard({
     <Card>
       <CardContent className="pt-5">
         <div className="flex items-center justify-between mb-2">
-          <div className="text-[10px] text-n-500">{label}</div>
+          <div className="text-xs text-n-500">{label}</div>
           {icon}
         </div>
         <div className={`text-xl font-mono font-semibold ${highlight ?? 'text-n-900'}`}>
           {value}
         </div>
-        {sub && <div className="text-[10px] text-n-500 mt-0.5">{sub}</div>}
+        {sub && <div className="text-xs text-n-500 mt-0.5">{sub}</div>}
       </CardContent>
     </Card>
   );
