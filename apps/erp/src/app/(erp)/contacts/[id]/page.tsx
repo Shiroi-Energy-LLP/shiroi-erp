@@ -11,7 +11,7 @@ import {
 import { Pencil, Building2 } from 'lucide-react';
 
 const LIFECYCLE_COLORS: Record<string, string> = {
-  subscriber: '#7C818E',
+  subscriber: '#62666F',
   lead: '#2563EB',
   opportunity: '#EA580C',
   customer: '#16A34A',
@@ -47,9 +47,9 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
               variant="neutral"
               className="text-[10px] capitalize"
               style={{
-                color: LIFECYCLE_COLORS[stage] ?? '#7C818E',
-                borderColor: `${LIFECYCLE_COLORS[stage] ?? '#7C818E'}30`,
-                backgroundColor: `${LIFECYCLE_COLORS[stage] ?? '#7C818E'}10`,
+                color: LIFECYCLE_COLORS[stage] ?? '#62666F',
+                borderColor: `${LIFECYCLE_COLORS[stage] ?? '#62666F'}30`,
+                backgroundColor: `${LIFECYCLE_COLORS[stage] ?? '#62666F'}10`,
               }}
             >
               {stage}

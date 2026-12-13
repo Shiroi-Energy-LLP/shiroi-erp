@@ -80,7 +80,7 @@ export async function StepExecution({ projectId }: StepExecutionProps) {
         <SummaryCard label="Overall" value={`${overallPct}%`} color="#1A1D24" />
         <SummaryCard label="Tasks Completed" value={tasksCompleted.toString()} color="#065F46" />
         <SummaryCard label="Tasks Open" value={tasksOpen.toString()} color="#1E40AF" />
-        <SummaryCard label="Blocked" value={milestoneBlocked.toString()} color={milestoneBlocked > 0 ? '#991B1B' : '#7C818E'} />
+        <SummaryCard label="Blocked" value={milestoneBlocked.toString()} color={milestoneBlocked > 0 ? '#991B1B' : '#62666F'} />
         <SummaryCard label="Daily Reports" value={reportCount.toString()} color="#1A1D24" />
       </div>
 

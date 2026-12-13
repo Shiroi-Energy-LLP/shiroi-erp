@@ -11,6 +11,7 @@ Format: `[YYYY-MM-DD] <headline> → <migration(s) if any> · <spec if any> · <
 ## December 2026
 
 - **[2026-12-13]** fix(proposals): the New Proposal wizard's final Create Proposal button now saves via `createProposalAction` and opens the new proposal; failures show a plain message and keep the entries · proposals
+- **[2026-12-13]** fix(ui): grey label/caption text darkened to pass WCAG 4.5:1 — `n-500` #7C818E→#62666F, `n-400` #9CA0AB→#686C78, light `--muted-foreground` to match, plus hard-coded greys in status pills · design-system
 
 ## November 2026
 
