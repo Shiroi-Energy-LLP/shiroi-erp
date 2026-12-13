@@ -233,7 +233,7 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
           <h3 className="text-sm font-semibold text-n-800">
             Comparison — {rfqNumber}
           </h3>
-          <p className="text-[11px] text-n-500">
+          <p className="text-xs text-n-500">
             {items.length} item{items.length === 1 ? '' : 's'} · {vendorColumns.length} vendor{vendorColumns.length === 1 ? '' : 's'} · {awardByItem.size}/{items.length} awarded
           </p>
         </div>
@@ -241,7 +241,7 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
           <Button
             size="sm"
             variant="outline"
-            className="h-8 text-[11px] gap-1"
+            className="h-8 text-xs gap-1"
             disabled={actionBarBusy !== null || submittingAward}
             onClick={handleAutoAwardAll}
           >
@@ -250,7 +250,7 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
           </Button>
           <Button
             size="sm"
-            className="h-8 text-[11px] gap-1"
+            className="h-8 text-xs gap-1"
             disabled={actionBarBusy !== null || submittingAward || !allItemsAwarded}
             onClick={handleGeneratePOs}
             title={allItemsAwarded ? 'Generate POs from the current awards' : 'Award every item first'}
@@ -264,7 +264,7 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
       {error && (
         <div className="rounded border border-red-200 bg-red-50 px-3 py-2 flex items-start gap-2">
           <AlertTriangle className="h-3.5 w-3.5 text-red-600 mt-0.5" />
-          <p className="text-[11px] text-red-700">{error}</p>
+          <p className="text-xs text-red-700">{error}</p>
         </div>
       )}
 
@@ -273,11 +273,11 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
           {vendorSummary.map((v) => (
             <div key={v.invitationId} className="border border-n-200 rounded px-3 py-2">
-              <div className="text-[11px] font-medium text-n-800 truncate" title={v.vendorName}>
+              <div className="text-xs font-medium text-n-800 truncate" title={v.vendorName}>
                 {v.vendorName}
               </div>
               <div className="flex items-baseline justify-between mt-0.5">
-                <span className="text-[10px] text-n-500">
+                <span className="text-xs text-n-500">
                   {v.quotedItems}/{items.length} items quoted
                 </span>
                 <span className="text-xs font-semibold tabular-nums text-n-800">
@@ -285,7 +285,7 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
                 </span>
               </div>
               {v.variance !== null && (
-                <div className="text-[10px] mt-0.5">
+                <div className="text-xs mt-0.5">
                   <span
                     className={
                       v.variance > 5
@@ -307,22 +307,22 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
 
       {/* Pricing matrix */}
       <div className="border border-n-200 rounded overflow-x-auto">
-        <table className="w-full text-[11px]">
+        <table className="w-full text-xs">
           <thead className="bg-n-50">
             <tr>
-              <th className="px-2 py-2 text-left text-[10px] font-semibold text-n-500 uppercase sticky left-0 bg-n-50 z-10 min-w-[180px]">
+              <th className="px-2 py-2 text-left text-xs font-semibold text-n-500 uppercase sticky left-0 bg-n-50 z-10 min-w-[180px]">
                 Item
               </th>
-              <th className="px-2 py-2 text-right text-[10px] font-semibold text-n-500 uppercase">
+              <th className="px-2 py-2 text-right text-xs font-semibold text-n-500 uppercase">
                 Qty
               </th>
-              <th className="px-2 py-2 text-right text-[10px] font-semibold text-n-500 uppercase">
+              <th className="px-2 py-2 text-right text-xs font-semibold text-n-500 uppercase">
                 PB Rate
               </th>
               {vendorColumns.map((col) => (
                 <th
                   key={col.invitationId}
-                  className="px-2 py-2 text-right text-[10px] font-semibold text-n-500 uppercase min-w-[110px]"
+                  className="px-2 py-2 text-right text-xs font-semibold text-n-500 uppercase min-w-[110px]"
                   title={col.vendorName}
                 >
                   <div className="truncate max-w-[110px]">{col.vendorName}</div>
@@ -340,7 +340,7 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
                     <div className="text-n-800 font-medium truncate max-w-[180px]" title={item.description}>
                       {item.description}
                     </div>
-                    <div className="text-[10px] text-n-500">{item.itemCategory}</div>
+                    <div className="text-xs text-n-500">{item.itemCategory}</div>
                   </td>
                   <td className="px-2 py-2 text-right text-n-600 tabular-nums align-top">
                     {item.quantity} {item.unit}
@@ -387,7 +387,7 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
                           {isL1 && (
                             <Badge
                               variant="secondary"
-                              className="h-4 px-1 text-[9px] bg-green-100 text-green-700"
+                              className="h-4 px-1 text-xs bg-green-100 text-green-700"
                             >
                               L1
                             </Badge>
@@ -402,7 +402,7 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
                             {formatINR(quote.unitPrice)}
                           </span>
                         </div>
-                        <div className="text-[10px] text-n-500 tabular-nums">
+                        <div className="text-xs text-n-500 tabular-nums">
                           Σ {shortINR(quote.totalPrice)}
                           {v !== null && (
                             <span className={over5 ? 'text-amber-600 ml-1' : 'text-n-400 ml-1'}>
@@ -422,7 +422,7 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
             <tfoot className="bg-n-50/70">
               {/* Payment terms row */}
               <tr className="border-t border-n-200">
-                <td className="px-2 py-2 text-[10px] font-semibold text-n-600 uppercase sticky left-0 bg-n-50/70 z-10">
+                <td className="px-2 py-2 text-xs font-semibold text-n-600 uppercase sticky left-0 bg-n-50/70 z-10">
                   Payment terms
                 </td>
                 <td className="px-2 py-2" colSpan={2} />
@@ -431,7 +431,7 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
                   return (
                     <td
                       key={`pt-${col.invitationId}`}
-                      className="px-2 py-2 text-right text-[11px] text-n-700 align-top"
+                      className="px-2 py-2 text-right text-xs text-n-700 align-top"
                     >
                       {t?.paymentTerms ? (
                         <span title={t.paymentTerms} className="inline-block max-w-[140px] truncate">
@@ -446,7 +446,7 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
               </tr>
               {/* Delivery row */}
               <tr className="border-t border-n-100">
-                <td className="px-2 py-2 text-[10px] font-semibold text-n-600 uppercase sticky left-0 bg-n-50/70 z-10">
+                <td className="px-2 py-2 text-xs font-semibold text-n-600 uppercase sticky left-0 bg-n-50/70 z-10">
                   Delivery
                 </td>
                 <td className="px-2 py-2" colSpan={2} />
@@ -455,7 +455,7 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
                   return (
                     <td
                       key={`dt-${col.invitationId}`}
-                      className="px-2 py-2 text-right text-[11px] text-n-700 align-top"
+                      className="px-2 py-2 text-right text-xs text-n-700 align-top"
                     >
                       {t?.deliveryDays !== null && t?.deliveryDays !== undefined ? (
                         <span className="tabular-nums">
@@ -470,7 +470,7 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
               </tr>
               {/* Notes row */}
               <tr className="border-t border-n-100">
-                <td className="px-2 py-2 text-[10px] font-semibold text-n-600 uppercase sticky left-0 bg-n-50/70 z-10">
+                <td className="px-2 py-2 text-xs font-semibold text-n-600 uppercase sticky left-0 bg-n-50/70 z-10">
                   Notes
                 </td>
                 <td className="px-2 py-2" colSpan={2} />
@@ -479,7 +479,7 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
                   return (
                     <td
                       key={`nt-${col.invitationId}`}
-                      className="px-2 py-2 text-right text-[10px] text-n-500 align-top"
+                      className="px-2 py-2 text-right text-xs text-n-500 align-top"
                     >
                       {t?.notes ? (
                         <span title={t.notes} className="inline-block max-w-[140px] truncate">
@@ -497,7 +497,7 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
         </table>
       </div>
 
-      <p className="text-[10px] text-n-500">
+      <p className="text-xs text-n-500">
         Green cell = lowest total per item (L1). Click any cell to award — non-L1 picks ask
         for a reason. Once every item is awarded, use <strong>Generate POs</strong> to create
         one draft PO per vendor.
@@ -518,25 +518,25 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
               </DialogDescription>
             </DialogHeader>
 
-            <div className="space-y-2 text-[11px]">
+            <div className="space-y-2 text-xs">
               <div className="rounded border border-n-200 bg-n-50 px-3 py-2">
-                <div className="text-[10px] text-n-500 uppercase font-medium mb-1">Item</div>
+                <div className="text-xs text-n-500 uppercase font-medium mb-1">Item</div>
                 <div className="text-n-800">{overrideState.itemDescription}</div>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div className="rounded border border-green-200 bg-green-50 px-3 py-2">
-                  <div className="text-[10px] text-green-700 uppercase font-medium mb-1">L1 (lowest)</div>
+                  <div className="text-xs text-green-700 uppercase font-medium mb-1">L1 (lowest)</div>
                   <div className="text-n-800 font-medium">{overrideState.l1VendorName}</div>
                   <div className="text-n-600 tabular-nums">{formatINR(overrideState.l1Total)}</div>
                 </div>
                 <div className="rounded border border-amber-200 bg-amber-50 px-3 py-2">
-                  <div className="text-[10px] text-amber-700 uppercase font-medium mb-1">Your pick</div>
+                  <div className="text-xs text-amber-700 uppercase font-medium mb-1">Your pick</div>
                   <div className="text-n-800 font-medium">{overrideState.vendorName}</div>
                   <div className="text-n-600 tabular-nums">{formatINR(overrideState.chosenTotal)}</div>
                 </div>
               </div>
               <div>
-                <label className="block text-[10px] uppercase tracking-wide text-n-500 font-medium mb-1">
+                <label className="block text-xs uppercase tracking-wide text-n-500 font-medium mb-1">
                   Reason for overriding L1
                 </label>
                 <textarea
@@ -544,13 +544,13 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
                   onChange={(e) => setOverrideReason(e.target.value)}
                   rows={3}
                   placeholder="e.g. preferred vendor, delivery timeline, past quality issues with L1…"
-                  className="w-full text-[11px] border border-n-200 rounded px-2 py-1.5"
+                  className="w-full text-xs border border-n-200 rounded px-2 py-1.5"
                   autoFocus
                 />
               </div>
             </div>
 
-            {error && <p className="text-[11px] text-red-600">{error}</p>}
+            {error && <p className="text-xs text-red-600">{error}</p>}
 
             <DialogFooter>
               <Button
@@ -558,7 +558,7 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
                 size="sm"
                 onClick={() => setOverrideState(null)}
                 disabled={submittingAward}
-                className="h-8 text-[11px]"
+                className="h-8 text-xs"
               >
                 Cancel
               </Button>
@@ -566,7 +566,7 @@ export function ComparisonMatrix({ comparison }: ComparisonMatrixProps) {
                 size="sm"
                 onClick={handleOverrideSubmit}
                 disabled={submittingAward || !overrideReason.trim()}
-                className="h-8 text-[11px]"
+                className="h-8 text-xs"
               >
                 {submittingAward ? 'Awarding…' : 'Confirm override'}
               </Button>

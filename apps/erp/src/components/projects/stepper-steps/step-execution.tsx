@@ -115,17 +115,17 @@ export async function StepExecution({ projectId }: StepExecutionProps) {
               <table className="w-full text-sm [&_td]:align-top">
                 <thead>
                   <tr className="border-b border-n-200 bg-n-50">
-                    <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500">Task Name</th>
-                    <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500">Milestone</th>
-                    <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500">Assigned To</th>
-                    <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500">Assigned Date</th>
-                    <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500">Status</th>
-                    <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500">Priority</th>
-                    <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500">Due Date</th>
-                    <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500">Notes</th>
-                    <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500">Done By</th>
-                    <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500">Activity Log</th>
-                    <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500 w-[60px]">Actions</th>
+                    <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500">Task Name</th>
+                    <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500">Milestone</th>
+                    <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500">Assigned To</th>
+                    <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500">Assigned Date</th>
+                    <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500">Status</th>
+                    <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500">Priority</th>
+                    <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500">Due Date</th>
+                    <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500">Notes</th>
+                    <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500">Done By</th>
+                    <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500">Activity Log</th>
+                    <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500 w-[60px]">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -200,7 +200,7 @@ export async function StepExecution({ projectId }: StepExecutionProps) {
           </CardContent>
         ) : (
           <CardContent>
-            <p className="text-[11px] text-n-400 text-center py-4">No execution tasks yet. Use &quot;Create Execution Task&quot; to add one.</p>
+            <p className="text-xs text-n-400 text-center py-4">No execution tasks yet. Use &quot;Create Execution Task&quot; to add one.</p>
           </CardContent>
         )}
       </Card>
@@ -223,12 +223,12 @@ export async function StepExecution({ projectId }: StepExecutionProps) {
               <table className="w-full text-sm [&_td]:align-top">
                 <thead>
                   <tr className="border-b border-n-200 bg-n-50">
-                    <th className="px-3 py-2 text-left text-[10px] font-medium text-n-500">Milestone</th>
-                    <th className="px-3 py-2 text-left text-[10px] font-medium text-n-500">Status</th>
-                    <th className="px-3 py-2 text-right text-[10px] font-medium text-n-500 w-[50px]">%</th>
-                    <th className="px-3 py-2 text-left text-[10px] font-medium text-n-500">Planned Date</th>
-                    <th className="px-3 py-2 text-left text-[10px] font-medium text-n-500">Actual Date</th>
-                    <th className="px-3 py-2 text-left text-[10px] font-medium text-n-500">Info</th>
+                    <th className="px-3 py-2 text-left text-xs font-medium text-n-500">Milestone</th>
+                    <th className="px-3 py-2 text-left text-xs font-medium text-n-500">Status</th>
+                    <th className="px-3 py-2 text-right text-xs font-medium text-n-500 w-[50px]">%</th>
+                    <th className="px-3 py-2 text-left text-xs font-medium text-n-500">Planned Date</th>
+                    <th className="px-3 py-2 text-left text-xs font-medium text-n-500">Actual Date</th>
+                    <th className="px-3 py-2 text-left text-xs font-medium text-n-500">Info</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -242,7 +242,7 @@ export async function StepExecution({ projectId }: StepExecutionProps) {
                         <td className="px-3 py-1.5">
                           <span className="font-medium text-n-900">{label}</span>
                           {mc && mc.total > 0 && (
-                            <span className="text-[9px] text-n-400 ml-1.5">({mc.done}/{mc.total} tasks)</span>
+                            <span className="text-xs text-n-400 ml-1.5">({mc.done}/{mc.total} tasks)</span>
                           )}
                         </td>
                         <td className="px-3 py-1.5">
@@ -255,7 +255,7 @@ export async function StepExecution({ projectId }: StepExecutionProps) {
                           />
                         </td>
                         <td className="px-3 py-1.5 text-right">
-                          <span className={`font-mono text-[11px] ${
+                          <span className={`font-mono text-xs ${
                             pct === 100 ? 'text-green-600 font-bold' :
                             pct > 0 ? 'text-blue-600' : 'text-n-400'
                           }`}>
@@ -342,7 +342,7 @@ export async function StepExecution({ projectId }: StepExecutionProps) {
 function SummaryCard({ label, value, color }: { label: string; value: string; color: string }) {
   return (
     <div className="px-4 py-3 bg-white border border-n-200 rounded-lg min-w-[100px]">
-      <div className="text-[10px] text-n-500 mb-0.5">{label}</div>
+      <div className="text-xs text-n-500 mb-0.5">{label}</div>
       <div className="text-xl font-bold" style={{ color }}>{value}</div>
     </div>
   );
@@ -357,7 +357,7 @@ function PriorityBadge({ priority }: { priority: string }) {
   };
 
   return (
-    <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium capitalize ${colors[priority] ?? colors.medium}`}>
+    <span className={`text-xs px-1.5 py-0.5 rounded font-medium capitalize ${colors[priority] ?? colors.medium}`}>
       {priority}
     </span>
   );

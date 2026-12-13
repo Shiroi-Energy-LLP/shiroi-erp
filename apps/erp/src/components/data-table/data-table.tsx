@@ -495,8 +495,8 @@ export function DataTable({
       // Compact badge mode (per Vivek): show "MGMT REF" for internal, "CUSTOMER"
       // for external. Hover surfaces the full partner name via title.
       const pillClass = isInternal
-        ? 'inline-flex items-center justify-center rounded-full h-6 min-w-[88px] px-2.5 text-[10px] font-bold uppercase tracking-[0.08em] bg-status-success-bg text-status-success-text'
-        : 'inline-flex items-center justify-center rounded-full h-6 min-w-[88px] px-2.5 text-[10px] font-bold uppercase tracking-[0.08em] bg-[#FCE7F3] text-[#9D174D]';
+        ? 'inline-flex items-center justify-center rounded-full h-6 min-w-[88px] px-2.5 text-xs font-bold uppercase tracking-[0.08em] bg-status-success-bg text-status-success-text'
+        : 'inline-flex items-center justify-center rounded-full h-6 min-w-[88px] px-2.5 text-xs font-bold uppercase tracking-[0.08em] bg-[#FCE7F3] text-[#9D174D]';
       return (
         <span {...editProps} className={`${editProps.className ?? ''} inline-flex items-center`} title={referrerName}>
           <span className={pillClass}>{isInternal ? 'MGMT REF' : 'Customer'}</span>
@@ -544,7 +544,7 @@ export function DataTable({
       return (
         <span {...editableProps}>
           <span
-            className="inline-flex items-center justify-center rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] min-w-[88px] border"
+            className="inline-flex items-center justify-center rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.08em] min-w-[88px] border"
             style={{ backgroundColor: colors.bg, color: colors.text, borderColor: colors.border }}
           >
             {label}
@@ -677,7 +677,7 @@ export function DataTable({
           <div className={containedScroll ? undefined : 'overflow-x-auto'}>
             <table className="w-full caption-bottom text-sm">
               <TableHeader className="sticky top-0 z-10 bg-white shadow-[0_1px_0_0_rgb(229_231_235)]">
-                <TableRow className={entityType === 'leads' ? 'bg-gradient-to-b from-n-50 to-white border-b-2 border-n-200 [&_th]:text-[10px] [&_th]:font-bold [&_th]:uppercase [&_th]:tracking-[0.08em] [&_th]:text-n-600 [&_th]:h-11' : 'bg-n-100'}>
+                <TableRow className={entityType === 'leads' ? 'bg-gradient-to-b from-n-50 to-white border-b-2 border-n-200 [&_th]:text-xs [&_th]:font-bold [&_th]:uppercase [&_th]:tracking-[0.08em] [&_th]:text-n-600 [&_th]:h-11' : 'bg-n-100'}>
                   {/* Checkbox header */}
                   {onSelectionChange && (
                     <TableHead className="w-8 border-r border-n-100 px-3">
@@ -691,7 +691,7 @@ export function DataTable({
                   {visibleColumnDefs.map((col) => (
                     <TableHead
                       key={col.key}
-                      className={`text-[11px] font-semibold uppercase tracking-wider text-n-500 ${col.sortable ? 'cursor-pointer select-none hover:text-n-900' : ''}`}
+                      className={`text-xs font-semibold uppercase tracking-wider text-n-500 ${col.sortable ? 'cursor-pointer select-none hover:text-n-900' : ''}`}
                       onClick={() => handleSort(col)}
                       style={col.width ? { width: col.width } : undefined}
                     >

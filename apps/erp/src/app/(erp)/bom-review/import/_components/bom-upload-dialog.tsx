@@ -95,7 +95,7 @@ export function BomUploadDialog() {
           </DialogHeader>
 
           <div>
-            <label className="block text-[10px] uppercase tracking-wide text-n-500 font-medium mb-1">
+            <label className="block text-xs uppercase tracking-wide text-n-500 font-medium mb-1">
               Excel file (.xlsx / .xls)
             </label>
             <input
@@ -103,20 +103,20 @@ export function BomUploadDialog() {
               accept=".xlsx,.xls,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
               onChange={handleFileChange}
               disabled={parsing || uploading}
-              className="block w-full text-[11px] file:mr-3 file:py-1 file:px-2 file:text-[11px] file:border file:border-n-200 file:rounded file:bg-white hover:file:bg-n-50"
+              className="block w-full text-xs file:mr-3 file:py-1 file:px-2 file:text-xs file:border file:border-n-200 file:rounded file:bg-white hover:file:bg-n-50"
             />
-            {parsing && <p className="text-[10px] text-n-500 mt-1">Parsing…</p>}
+            {parsing && <p className="text-xs text-n-500 mt-1">Parsing…</p>}
           </div>
 
           {warnings.length > 0 && (
             <div className="rounded border border-amber-200 bg-amber-50 px-3 py-2">
               <div className="flex items-center gap-1.5 mb-1">
                 <AlertTriangle className="h-3 w-3 text-amber-600" />
-                <span className="text-[11px] font-medium text-amber-800">
+                <span className="text-xs font-medium text-amber-800">
                   {warnings.length} warning{warnings.length === 1 ? '' : 's'}
                 </span>
               </div>
-              <ul className="text-[10px] text-amber-700 space-y-0.5 list-disc ml-4 max-h-24 overflow-y-auto">
+              <ul className="text-xs text-amber-700 space-y-0.5 list-disc ml-4 max-h-24 overflow-y-auto">
                 {warnings.map((w, i) => <li key={i}>{w}</li>)}
               </ul>
             </div>
@@ -126,17 +126,17 @@ export function BomUploadDialog() {
             <div>
               <div className="flex items-center gap-1.5 mb-1">
                 <FileSpreadsheet className="h-3 w-3 text-p-600" />
-                <span className="text-[11px] font-medium text-n-700">
+                <span className="text-xs font-medium text-n-700">
                   {sheets.length} sheet{sheets.length === 1 ? '' : 's'} · {totalLines} line items
                 </span>
               </div>
               <div className="border border-n-200 rounded max-h-56 overflow-y-auto">
-                <table className="w-full text-[11px]">
+                <table className="w-full text-xs">
                   <thead className="bg-n-50 sticky top-0">
                     <tr>
-                      <th className="px-2 py-1 text-left text-[10px] font-semibold text-n-500 uppercase">Sheet</th>
-                      <th className="px-2 py-1 text-left text-[10px] font-semibold text-n-500 uppercase">Project name</th>
-                      <th className="px-2 py-1 text-right text-[10px] font-semibold text-n-500 uppercase">Lines</th>
+                      <th className="px-2 py-1 text-left text-xs font-semibold text-n-500 uppercase">Sheet</th>
+                      <th className="px-2 py-1 text-left text-xs font-semibold text-n-500 uppercase">Project name</th>
+                      <th className="px-2 py-1 text-right text-xs font-semibold text-n-500 uppercase">Lines</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -153,13 +153,13 @@ export function BomUploadDialog() {
             </div>
           )}
 
-          {error && <p className="text-[11px] text-red-600">{error}</p>}
+          {error && <p className="text-xs text-red-600">{error}</p>}
 
           <DialogFooter>
-            <Button variant="outline" size="sm" onClick={() => { setOpen(false); reset(); }} disabled={uploading} className="h-8 text-[11px]">
+            <Button variant="outline" size="sm" onClick={() => { setOpen(false); reset(); }} disabled={uploading} className="h-8 text-xs">
               Cancel
             </Button>
-            <Button size="sm" onClick={handleSubmit} disabled={uploading || parsing || sheets.length === 0} className="h-8 text-[11px] gap-1">
+            <Button size="sm" onClick={handleSubmit} disabled={uploading || parsing || sheets.length === 0} className="h-8 text-xs gap-1">
               <Upload className="h-3 w-3" />
               {uploading ? 'Staging…' : `Stage ${sheets.length} sheet${sheets.length === 1 ? '' : 's'} for review`}
             </Button>

@@ -209,7 +209,7 @@ export function DcCertificatesPanel({ projectId, certificates, viewerRole }: DcC
 
               <div className="flex-shrink-0">
                 {isSigned ? (
-                  <Badge variant="success" className="text-[10px]">Signed</Badge>
+                  <Badge variant="success" className="text-xs">Signed</Badge>
                 ) : canSign ? (
                   <button
                     onClick={() => setSigningType(type)}
@@ -219,7 +219,7 @@ export function DcCertificatesPanel({ projectId, certificates, viewerRole }: DcC
                     Sign
                   </button>
                 ) : (
-                  <Badge variant="outline" className="text-[10px] text-n-400">Pending</Badge>
+                  <Badge variant="outline" className="text-xs text-n-400">Pending</Badge>
                 )}
               </div>
             </div>

@@ -189,7 +189,7 @@ export function BomPicker({
                         <div className="min-w-0 flex-1">
                           <div className="font-medium truncate">{p.item_description}</div>
                           <div className="text-n-500 mt-0.5">
-                            <Badge variant="neutral" className="text-[10px] mr-1">
+                            <Badge variant="neutral" className="text-xs mr-1">
                               {p.item_category}
                             </Badge>
                             {p.brand && <span className="mr-2">{p.brand}</span>}
@@ -253,7 +253,7 @@ export function BomPicker({
                       <div className="text-xs text-n-500 flex items-center gap-2 mt-0.5">
                         {line.brand && <span>{line.brand}</span>}
                         {!line.price_book_id && (
-                          <Badge variant="warning" className="text-[10px]">
+                          <Badge variant="warning" className="text-xs">
                             <AlertTriangle className="w-3 h-3 mr-0.5 inline" />
                             Not in Price Book
                           </Badge>

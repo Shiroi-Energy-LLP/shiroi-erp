@@ -35,7 +35,7 @@ export async function MilestoneProgressPanel({ projectId }: { projectId: string 
           </div>
           <div className="text-right">
             <div className="text-3xl font-bold text-n-900">{overallPct}%</div>
-            <div className="text-[10px] text-n-500">Overall completion</div>
+            <div className="text-xs text-n-500">Overall completion</div>
           </div>
         </div>
         <div className="mt-2 h-2.5 w-full rounded-full bg-n-200 overflow-hidden">
@@ -57,10 +57,10 @@ export async function MilestoneProgressPanel({ projectId }: { projectId: string 
           <table className="w-full text-sm [&_td]:align-top">
             <thead>
               <tr className="border-b border-n-200 bg-n-50">
-                <th className="px-3 py-1.5 text-left text-[10px] font-medium text-n-500">Milestone</th>
-                <th className="px-3 py-1.5 text-right text-[10px] font-medium text-n-500 w-[70px]">Weight</th>
-                <th className="px-3 py-1.5 text-right text-[10px] font-medium text-n-500 w-[90px]">Tasks</th>
-                <th className="px-3 py-1.5 text-right text-[10px] font-medium text-n-500 w-[70px]">%</th>
+                <th className="px-3 py-1.5 text-left text-xs font-medium text-n-500">Milestone</th>
+                <th className="px-3 py-1.5 text-right text-xs font-medium text-n-500 w-[70px]">Weight</th>
+                <th className="px-3 py-1.5 text-right text-xs font-medium text-n-500 w-[90px]">Tasks</th>
+                <th className="px-3 py-1.5 text-right text-xs font-medium text-n-500 w-[70px]">%</th>
                 <th className="px-3 py-1.5 w-[200px]"></th>
               </tr>
             </thead>
@@ -69,7 +69,7 @@ export async function MilestoneProgressPanel({ projectId }: { projectId: string 
                 <tr key={r.id} className="border-b border-n-100 hover:bg-n-50">
                   <td className="px-3 py-1.5 font-medium text-n-900">{r.label}</td>
                   <td className="px-3 py-1.5 text-right whitespace-nowrap">
-                    <Badge variant="outline" className="text-[10px]">{r.weight}%</Badge>
+                    <Badge variant="outline" className="text-xs">{r.weight}%</Badge>
                   </td>
                   <td className="px-3 py-1.5 text-right font-mono text-n-500 whitespace-nowrap">
                     {r.total > 0 ? `${r.done}/${r.total}` : '—'}

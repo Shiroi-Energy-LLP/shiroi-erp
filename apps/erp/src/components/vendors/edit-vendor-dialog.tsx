@@ -166,7 +166,7 @@ function EditVendorDialog({
         <form onSubmit={handleSubmit} className="space-y-4 pt-2">
           {/* Identity */}
           <section className="space-y-3">
-            <h4 className="text-[10px] font-semibold uppercase tracking-wide text-n-500">Identity</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-n-500">Identity</h4>
             <div>
               <Label htmlFor="companyName">Company name <span className="text-red-500">*</span></Label>
               <Input
@@ -228,7 +228,7 @@ function EditVendorDialog({
 
           {/* Address */}
           <section className="space-y-3">
-            <h4 className="text-[10px] font-semibold uppercase tracking-wide text-n-500">Address</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-n-500">Address</h4>
             <div>
               <Label htmlFor="addressLine1">Address line 1</Label>
               <Input
@@ -275,7 +275,7 @@ function EditVendorDialog({
 
           {/* Compliance */}
           <section className="space-y-3">
-            <h4 className="text-[10px] font-semibold uppercase tracking-wide text-n-500">Tax & Compliance</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-n-500">Tax & Compliance</h4>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label htmlFor="gstin">GSTIN</Label>
@@ -304,7 +304,7 @@ function EditVendorDialog({
 
           {/* Terms */}
           <section className="space-y-3">
-            <h4 className="text-[10px] font-semibold uppercase tracking-wide text-n-500">Payment & Flags</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-n-500">Payment & Flags</h4>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label htmlFor="paymentTermsDays">Payment terms (days)</Label>

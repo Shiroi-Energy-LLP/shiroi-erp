@@ -80,11 +80,11 @@ export async function StepDelivery({ projectId }: StepDeliveryProps) {
 
         {/* Status summary pills */}
         {dcCount > 0 && (
-          <div className="flex items-center gap-2 text-[11px]">
+          <div className="flex items-center gap-2 text-xs">
             <span className="font-mono text-n-500">{dcCount} DCs</span>
-            {draftCount > 0 && <Badge variant="neutral" className="text-[10px]">{draftCount} Draft</Badge>}
-            {dispatchedCount > 0 && <Badge variant="warning" className="text-[10px]">{dispatchedCount} Dispatched</Badge>}
-            {deliveredCount > 0 && <Badge variant="success" className="text-[10px]">{deliveredCount} Delivered</Badge>}
+            {draftCount > 0 && <Badge variant="neutral" className="text-xs">{draftCount} Draft</Badge>}
+            {dispatchedCount > 0 && <Badge variant="warning" className="text-xs">{dispatchedCount} Dispatched</Badge>}
+            {deliveredCount > 0 && <Badge variant="success" className="text-xs">{deliveredCount} Delivered</Badge>}
           </div>
         )}
       </div>
@@ -113,13 +113,13 @@ export async function StepDelivery({ projectId }: StepDeliveryProps) {
               <table className="w-full text-sm [&_td]:align-top">
                 <thead>
                   <tr className="border-b border-n-200 bg-n-50">
-                    <th className="px-2 py-2 text-left text-[10px] font-medium text-n-500 w-[60px]">DC #</th>
-                    <th className="px-2 py-2 text-left text-[10px] font-medium text-n-500">Challan No.</th>
-                    <th className="px-2 py-2 text-left text-[10px] font-medium text-n-500">Date</th>
-                    <th className="px-2 py-2 text-left text-[10px] font-medium text-n-500">Deliver To</th>
-                    <th className="px-2 py-2 text-center text-[10px] font-medium text-n-500 w-[50px]">Items</th>
-                    <th className="px-2 py-2 text-left text-[10px] font-medium text-n-500 w-[80px]">Status</th>
-                    <th className="px-2 py-2 text-left text-[10px] font-medium text-n-500 w-[100px]">Actions</th>
+                    <th className="px-2 py-2 text-left text-xs font-medium text-n-500 w-[60px]">DC #</th>
+                    <th className="px-2 py-2 text-left text-xs font-medium text-n-500">Challan No.</th>
+                    <th className="px-2 py-2 text-left text-xs font-medium text-n-500">Date</th>
+                    <th className="px-2 py-2 text-left text-xs font-medium text-n-500">Deliver To</th>
+                    <th className="px-2 py-2 text-center text-xs font-medium text-n-500 w-[50px]">Items</th>
+                    <th className="px-2 py-2 text-left text-xs font-medium text-n-500 w-[80px]">Status</th>
+                    <th className="px-2 py-2 text-left text-xs font-medium text-n-500 w-[100px]">Actions</th>
                   </tr>
                 </thead>
                 <tbody>

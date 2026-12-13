@@ -151,11 +151,11 @@ export function VendorAssignmentTable({
         {/* Bulk vendor assignment */}
         {assignableItems.length > 0 && (
           <>
-            <label className="text-[10px] text-n-500 font-medium">Assign Vendor:</label>
+            <label className="text-xs text-n-500 font-medium">Assign Vendor:</label>
             <select
               value={bulkVendor}
               onChange={(e) => setBulkVendor(e.target.value)}
-              className="h-7 text-[11px] border border-n-200 rounded px-1.5 max-w-[180px]"
+              className="h-7 text-xs border border-n-200 rounded px-1.5 max-w-[180px]"
             >
               <option value="">Select vendor...</option>
               {vendors.map((v) => (
@@ -165,7 +165,7 @@ export function VendorAssignmentTable({
             <Button
               size="sm"
               variant="outline"
-              className="h-7 text-[10px] px-2"
+              className="h-7 text-xs px-2"
               disabled={!bulkVendor || selected.size === 0 || saving}
               onClick={handleBulkAssign}
             >
@@ -179,7 +179,7 @@ export function VendorAssignmentTable({
         {assignedWithVendor.length > 0 && (
           <Button
             size="sm"
-            className="h-7 text-[10px] px-2 gap-1"
+            className="h-7 text-xs px-2 gap-1"
             disabled={creatingPOs}
             onClick={handleCreatePOs}
           >
@@ -193,7 +193,7 @@ export function VendorAssignmentTable({
           <Button
             size="sm"
             variant="outline"
-            className="h-7 text-[10px] px-2 gap-1"
+            className="h-7 text-xs px-2 gap-1"
             disabled={saving}
             onClick={handleMarkReceived}
           >
@@ -207,7 +207,7 @@ export function VendorAssignmentTable({
           <Button
             size="sm"
             variant="outline"
-            className="h-7 text-[10px] px-2 gap-1 text-purple-700 border-purple-200 hover:bg-purple-50"
+            className="h-7 text-xs px-2 gap-1 text-purple-700 border-purple-200 hover:bg-purple-50"
             disabled={saving}
             onClick={handleReadyToDispatch}
           >
@@ -216,7 +216,7 @@ export function VendorAssignmentTable({
         )}
 
         {message && (
-          <span className="text-[10px] text-p-600 font-medium ml-auto">{message}</span>
+          <span className="text-xs text-p-600 font-medium ml-auto">{message}</span>
         )}
       </div>
 
@@ -235,16 +235,16 @@ export function VendorAssignmentTable({
                   />
                 </th>
               )}
-              <th className="px-2 py-1.5 text-[10px] font-semibold text-n-500 uppercase w-8">#</th>
-              <th className="px-2 py-1.5 text-[10px] font-semibold text-n-500 uppercase">Category</th>
-              <th className="px-2 py-1.5 text-[10px] font-semibold text-n-500 uppercase">Description</th>
-              <th className="px-2 py-1.5 text-[10px] font-semibold text-n-500 uppercase">Brand</th>
-              <th className="px-2 py-1.5 text-[10px] font-semibold text-n-500 uppercase">HSN</th>
-              <th className="px-2 py-1.5 text-[10px] font-semibold text-n-500 uppercase text-right">Qty</th>
-              <th className="px-2 py-1.5 text-[10px] font-semibold text-n-500 uppercase text-right">Rate</th>
-              <th className="px-2 py-1.5 text-[10px] font-semibold text-n-500 uppercase text-right">Total</th>
-              <th className="px-2 py-1.5 text-[10px] font-semibold text-n-500 uppercase w-[160px]">Vendor</th>
-              <th className="px-2 py-1.5 text-[10px] font-semibold text-n-500 uppercase">Status</th>
+              <th className="px-2 py-1.5 text-xs font-semibold text-n-500 uppercase w-8">#</th>
+              <th className="px-2 py-1.5 text-xs font-semibold text-n-500 uppercase">Category</th>
+              <th className="px-2 py-1.5 text-xs font-semibold text-n-500 uppercase">Description</th>
+              <th className="px-2 py-1.5 text-xs font-semibold text-n-500 uppercase">Brand</th>
+              <th className="px-2 py-1.5 text-xs font-semibold text-n-500 uppercase">HSN</th>
+              <th className="px-2 py-1.5 text-xs font-semibold text-n-500 uppercase text-right">Qty</th>
+              <th className="px-2 py-1.5 text-xs font-semibold text-n-500 uppercase text-right">Rate</th>
+              <th className="px-2 py-1.5 text-xs font-semibold text-n-500 uppercase text-right">Total</th>
+              <th className="px-2 py-1.5 text-xs font-semibold text-n-500 uppercase w-[160px]">Vendor</th>
+              <th className="px-2 py-1.5 text-xs font-semibold text-n-500 uppercase">Status</th>
             </tr>
           </thead>
           <tbody>
@@ -264,20 +264,20 @@ export function VendorAssignmentTable({
                       ) : null}
                     </td>
                   )}
-                  <td className="px-2 py-1 text-[10px] font-mono text-n-400">{item.line_number}</td>
-                  <td className="px-2 py-1 text-[11px] font-medium text-n-800">
+                  <td className="px-2 py-1 text-xs font-mono text-n-400">{item.line_number}</td>
+                  <td className="px-2 py-1 text-xs font-medium text-n-800">
                     {(item.item_category || '').replace(/_/g, ' ')}
                   </td>
-                  <td className="px-2 py-1 text-[11px] text-n-700 max-w-[200px] truncate" title={item.item_description}>
+                  <td className="px-2 py-1 text-xs text-n-700 max-w-[200px] truncate" title={item.item_description}>
                     {item.item_description}
                   </td>
-                  <td className="px-2 py-1 text-[10px] text-n-500">
+                  <td className="px-2 py-1 text-xs text-n-500">
                     {[item.brand, item.model].filter(Boolean).join(' ') || '—'}
                   </td>
-                  <td className="px-2 py-1 text-[10px] text-n-400 font-mono">{item.hsn_code || '—'}</td>
-                  <td className="px-2 py-1 text-[11px] text-right font-mono">{item.quantity} {item.unit}</td>
-                  <td className="px-2 py-1 text-[11px] text-right font-mono">{formatINR(Number(item.unit_price))}</td>
-                  <td className="px-2 py-1 text-[11px] text-right font-mono font-medium">{formatINR(Number(item.total_price))}</td>
+                  <td className="px-2 py-1 text-xs text-n-400 font-mono">{item.hsn_code || '—'}</td>
+                  <td className="px-2 py-1 text-xs text-right font-mono">{item.quantity} {item.unit}</td>
+                  <td className="px-2 py-1 text-xs text-right font-mono">{formatINR(Number(item.unit_price))}</td>
+                  <td className="px-2 py-1 text-xs text-right font-mono font-medium">{formatINR(Number(item.total_price))}</td>
                   <td className="px-2 py-1">
                     {isAssignable ? (
                       <VendorInlineSelect
@@ -288,7 +288,7 @@ export function VendorAssignmentTable({
                         currentVendorName={item.vendor_name}
                       />
                     ) : (
-                      <span className="text-[10px] text-n-600">{item.vendor_name || '—'}</span>
+                      <span className="text-xs text-n-600">{item.vendor_name || '—'}</span>
                     )}
                   </td>
                   <td className="px-2 py-1">
@@ -337,7 +337,7 @@ function VendorInlineSelect({
       value={currentVendorId ?? ''}
       onChange={handleChange}
       disabled={saving}
-      className="h-6 text-[10px] border border-n-200 rounded px-1 w-full max-w-[150px] bg-white"
+      className="h-6 text-xs border border-n-200 rounded px-1 w-full max-w-[150px] bg-white"
     >
       <option value="">— Select —</option>
       {vendors.map((v) => (
@@ -376,7 +376,7 @@ export function PriorityToggle({
     <Button
       size="sm"
       variant={currentPriority === 'high' ? 'default' : 'outline'}
-      className={`h-7 text-[10px] px-2 gap-1 ${currentPriority === 'high' ? 'bg-red-600 hover:bg-red-700' : ''}`}
+      className={`h-7 text-xs px-2 gap-1 ${currentPriority === 'high' ? 'bg-red-600 hover:bg-red-700' : ''}`}
       onClick={toggle}
       disabled={saving}
     >
@@ -393,16 +393,16 @@ export function PriorityToggle({
 function StatusBadge({ status }: { status: string }) {
   switch (status) {
     case 'yet_to_place':
-      return <Badge variant="warning" className="text-[9px] px-1 py-0">Yet to Place</Badge>;
+      return <Badge variant="warning" className="text-xs px-1 py-0">Yet to Place</Badge>;
     case 'order_placed':
-      return <Badge variant="info" className="text-[9px] px-1 py-0">Ordered</Badge>;
+      return <Badge variant="info" className="text-xs px-1 py-0">Ordered</Badge>;
     case 'received':
-      return <Badge variant="success" className="text-[9px] px-1 py-0">Received</Badge>;
+      return <Badge variant="success" className="text-xs px-1 py-0">Received</Badge>;
     case 'ready_to_dispatch':
-      return <Badge variant="default" className="text-[9px] px-1 py-0 bg-purple-100 text-purple-700">Ready</Badge>;
+      return <Badge variant="default" className="text-xs px-1 py-0 bg-purple-100 text-purple-700">Ready</Badge>;
     case 'delivered':
-      return <Badge variant="success" className="text-[9px] px-1 py-0">Delivered</Badge>;
+      return <Badge variant="success" className="text-xs px-1 py-0">Delivered</Badge>;
     default:
-      return <Badge variant="outline" className="text-[9px] px-1 py-0">{status}</Badge>;
+      return <Badge variant="outline" className="text-xs px-1 py-0">{status}</Badge>;
   }
 }

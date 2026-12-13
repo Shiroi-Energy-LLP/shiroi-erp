@@ -83,7 +83,7 @@ export function PoRateInlineEdit({ poId, itemId, currentRate }: PoRateInlineEdit
       >
         ✕
       </button>
-      {error && <span className="text-[10px] text-red-600">{error}</span>}
+      {error && <span className="text-xs text-red-600">{error}</span>}
     </div>
   );
 }

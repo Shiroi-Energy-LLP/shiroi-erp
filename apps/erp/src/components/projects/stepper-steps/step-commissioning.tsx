@@ -172,7 +172,7 @@ export async function StepCommissioning({ projectId }: StepCommissioningProps) {
                       ? 'warning'
                       : 'default'
                 }
-                className="capitalize text-[10px]"
+                className="capitalize text-xs"
               >
                 {(r.status ?? 'draft').replace(/_/g, ' ')}
               </Badge>
@@ -200,7 +200,7 @@ export async function StepCommissioning({ projectId }: StepCommissioningProps) {
               </span>
             </div>
             {irLow && (
-              <div className="bg-red-50 border border-red-200 rounded-md p-2 text-[10px] text-red-700 font-medium">
+              <div className="bg-red-50 border border-red-200 rounded-md p-2 text-xs text-red-700 font-medium">
                 IR reading below 0.5 MΩ — Critical service ticket auto-created (4h SLA)
               </div>
             )}
@@ -219,19 +219,19 @@ export async function StepCommissioning({ projectId }: StepCommissioningProps) {
               <table className="w-full text-sm [&_td]:align-top">
                 <thead>
                   <tr className="border-b border-n-200 bg-n-50">
-                    <th className="px-3 py-1.5 text-left text-[10px] font-medium text-n-500">
+                    <th className="px-3 py-1.5 text-left text-xs font-medium text-n-500">
                       Inverter No.
                     </th>
-                    <th className="px-3 py-1.5 text-left text-[10px] font-medium text-n-500">
+                    <th className="px-3 py-1.5 text-left text-xs font-medium text-n-500">
                       String No.
                     </th>
-                    <th className="px-3 py-1.5 text-right text-[10px] font-medium text-n-500">
+                    <th className="px-3 py-1.5 text-right text-xs font-medium text-n-500">
                       Vmp (V)
                     </th>
-                    <th className="px-3 py-1.5 text-right text-[10px] font-medium text-n-500">
+                    <th className="px-3 py-1.5 text-right text-xs font-medium text-n-500">
                       Isc (A)
                     </th>
-                    <th className="px-3 py-1.5 text-center text-[10px] font-medium text-n-500">
+                    <th className="px-3 py-1.5 text-center text-xs font-medium text-n-500">
                       Polarity
                     </th>
                   </tr>
@@ -347,7 +347,7 @@ function CheckItem({ label, checked }: { label: string; checked: boolean }) {
   return (
     <div className="flex items-center gap-1.5 text-xs">
       <span
-        className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-bold ${
+        className={`w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold ${
           checked ? 'bg-green-100 text-green-700' : 'bg-n-100 text-n-400'
         }`}
       >

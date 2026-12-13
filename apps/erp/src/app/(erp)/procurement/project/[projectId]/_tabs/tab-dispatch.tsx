@@ -70,15 +70,15 @@ export function TabDispatch({ purchaseOrders, viewerRole }: TabDispatchProps) {
           <table className="w-full">
             <thead>
               <tr className="border-b border-n-200 bg-n-50">
-                <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-left">PO #</th>
-                <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-left">Vendor</th>
-                <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-left">Sent to vendor</th>
-                <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-left">Vendor shipped</th>
-                <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-left">Tracking</th>
-                <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-left">Received</th>
-                <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-left">Stage</th>
-                <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-left">Status</th>
-                <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-right">Action</th>
+                <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-left">PO #</th>
+                <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-left">Vendor</th>
+                <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-left">Sent to vendor</th>
+                <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-left">Vendor shipped</th>
+                <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-left">Tracking</th>
+                <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-left">Received</th>
+                <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-left">Stage</th>
+                <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-left">Status</th>
+                <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-right">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -89,7 +89,7 @@ export function TabDispatch({ purchaseOrders, viewerRole }: TabDispatchProps) {
                 const sentAt = po.sent_to_vendor_at ?? po.dispatched_at;
                 return (
                   <tr key={po.id} className="border-b border-n-100 hover:bg-n-50 align-top">
-                    <td className="px-3 py-2 text-[11px]">
+                    <td className="px-3 py-2 text-xs">
                       <Link
                         href={`/procurement/${po.id}`}
                         className="text-p-600 hover:underline font-medium"
@@ -97,19 +97,19 @@ export function TabDispatch({ purchaseOrders, viewerRole }: TabDispatchProps) {
                         {po.po_number}
                       </Link>
                     </td>
-                    <td className="px-3 py-2 text-[11px] text-n-700">
+                    <td className="px-3 py-2 text-xs text-n-700">
                       {po.vendors?.company_name ?? '—'}
                     </td>
-                    <td className="px-3 py-2 text-[10px] text-n-600">
+                    <td className="px-3 py-2 text-xs text-n-600">
                       {sentAt ? formatDate(sentAt) : '—'}
                     </td>
-                    <td className="px-3 py-2 text-[10px] text-n-600">
+                    <td className="px-3 py-2 text-xs text-n-600">
                       {po.vendor_dispatch_date ? formatDate(po.vendor_dispatch_date) : '—'}
                     </td>
-                    <td className="px-3 py-2 text-[10px] text-n-700 font-mono">
+                    <td className="px-3 py-2 text-xs text-n-700 font-mono">
                       {po.vendor_tracking_number ?? '—'}
                     </td>
-                    <td className="px-3 py-2 text-[10px] text-n-600">
+                    <td className="px-3 py-2 text-xs text-n-600">
                       {po.acknowledged_at
                         ? formatDate(po.acknowledged_at)
                         : po.expected_delivery_date

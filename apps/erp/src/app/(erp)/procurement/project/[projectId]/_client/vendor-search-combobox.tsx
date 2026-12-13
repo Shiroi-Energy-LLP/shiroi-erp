@@ -109,7 +109,7 @@ export function VendorSearchCombobox({
           {selected.map((v) => (
             <span
               key={v.id}
-              className="inline-flex items-center gap-1 bg-p-100 text-p-800 rounded px-2 py-0.5 text-[10px] font-medium"
+              className="inline-flex items-center gap-1 bg-p-100 text-p-800 rounded px-2 py-0.5 text-xs font-medium"
             >
               {v.company_name}
               <button
@@ -135,10 +135,10 @@ export function VendorSearchCombobox({
           onFocus={() => { if (results.length > 0) setOpen(true); }}
           onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false); }}
           placeholder="Type company name or contact person (min 2 chars)…"
-          className="w-full h-8 text-[11px] border border-n-200 rounded px-2 placeholder:text-n-400"
+          className="w-full h-8 text-xs border border-n-200 rounded px-2 placeholder:text-n-400"
         />
         {loading && (
-          <div className="absolute right-2 top-2 text-[10px] text-n-400">Searching…</div>
+          <div className="absolute right-2 top-2 text-xs text-n-400">Searching…</div>
         )}
 
         {/* Dropdown */}
@@ -148,14 +148,14 @@ export function VendorSearchCombobox({
             className="absolute z-50 top-full left-0 right-0 mt-1 bg-white border border-n-200 rounded shadow-lg max-h-52 overflow-y-auto"
           >
             {results.length === 0 && !loading && (
-              <div className="px-3 py-2 text-[11px] text-n-500">No vendors found.</div>
+              <div className="px-3 py-2 text-xs text-n-500">No vendors found.</div>
             )}
             {results.map((v) => (
               <button
                 key={v.id}
                 type="button"
                 className={[
-                  'w-full text-left px-3 py-2 text-[11px] hover:bg-n-50 flex items-center justify-between gap-2',
+                  'w-full text-left px-3 py-2 text-xs hover:bg-n-50 flex items-center justify-between gap-2',
                   selectedIds.has(v.id) ? 'opacity-50 cursor-default' : '',
                 ].join(' ')}
                 onClick={() => selectVendor(v)}
@@ -164,13 +164,13 @@ export function VendorSearchCombobox({
                 <div>
                   <div className="font-medium text-n-800">{v.company_name}</div>
                   {(v.contact_person || v.phone) && (
-                    <div className="text-[10px] text-n-500">
+                    <div className="text-xs text-n-500">
                       {[v.contact_person, v.phone].filter(Boolean).join(' · ')}
                     </div>
                   )}
                 </div>
                 {selectedIds.has(v.id) && (
-                  <span className="text-[10px] text-green-700">Added</span>
+                  <span className="text-xs text-green-700">Added</span>
                 )}
               </button>
             ))}
@@ -178,7 +178,7 @@ export function VendorSearchCombobox({
             {/* Add new vendor CTA — always shown when query ≥ 2 chars */}
             <button
               type="button"
-              className="w-full text-left px-3 py-2 text-[11px] border-t border-n-100 text-p-600 hover:bg-p-50 flex items-center gap-1.5"
+              className="w-full text-left px-3 py-2 text-xs border-t border-n-100 text-p-600 hover:bg-p-50 flex items-center gap-1.5"
               onClick={() => { setOpen(false); setShowAddDialog(true); }}
             >
               <UserPlus className="h-3 w-3" />

@@ -79,7 +79,7 @@ export function AuditLogTable() {
                     {r.entity_type} · {r.entity_id.slice(0, 8)}…
                   </TableCell>
                   <TableCell>
-                    <span className={`text-[10px] font-medium px-2 py-0.5 rounded ${DECISION_COLORS[r.decision] ?? 'bg-gray-100 text-gray-700'}`}>
+                    <span className={`text-xs font-medium px-2 py-0.5 rounded ${DECISION_COLORS[r.decision] ?? 'bg-gray-100 text-gray-700'}`}>
                       {r.decision}
                     </span>
                   </TableCell>

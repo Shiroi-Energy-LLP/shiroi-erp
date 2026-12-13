@@ -123,7 +123,7 @@ export function CustomerInfoBox({ projectId, project, primaryContact }: Customer
               <div className="text-xs text-n-500 mb-0.5">Contact Name</div>
               <div className="text-sm font-medium text-n-900">{displayContactName}</div>
               {primaryContact && (
-                <div className="text-[11px] text-n-400 mt-0.5">from contacts DB</div>
+                <div className="text-xs text-n-400 mt-0.5">from contacts DB</div>
               )}
             </div>
             <div className="grid grid-cols-2 gap-3">

@@ -54,7 +54,7 @@ export function FinancialBox({
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="text-base">Financial</CardTitle>
-          <span className="text-[10px] uppercase tracking-wider text-n-500">
+          <span className="text-xs uppercase tracking-wider text-n-500">
             Role: {viewerRole.replace(/_/g, ' ')}
           </span>
         </div>
@@ -65,7 +65,7 @@ export function FinancialBox({
           <div className="flex items-center justify-between">
             <div className="text-xs text-n-500">Order Value (from final proposal)</div>
             {!canEditOrder && (
-              <div className="flex items-center gap-1 text-[10px] text-n-500">
+              <div className="flex items-center gap-1 text-xs text-n-500">
                 <Lock className="h-3 w-3" /> Editable by PM only
               </div>
             )}

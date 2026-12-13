@@ -119,7 +119,7 @@ export function SendRfqPanel({
     return (
       <div className="text-center py-6">
         <p className="text-sm text-n-600">No BOQ items available for RFQ.</p>
-        <p className="text-[11px] text-n-500 mt-1">All items are already assigned to vendors or ordered.</p>
+        <p className="text-xs text-n-500 mt-1">All items are already assigned to vendors or ordered.</p>
       </div>
     );
   }
@@ -128,11 +128,11 @@ export function SendRfqPanel({
     <div className="space-y-4">
       {/* BOQ item picker */}
       <div>
-        <label className="block text-[10px] uppercase tracking-wide text-n-500 font-medium mb-1">
+        <label className="block text-xs uppercase tracking-wide text-n-500 font-medium mb-1">
           BOQ items ({selectedBoq.size}/{boqItems.length})
         </label>
         <div className="border border-n-200 rounded max-h-48 overflow-y-auto">
-          <table className="w-full text-[11px]">
+          <table className="w-full text-xs">
             <tbody>
               {boqItems.map((item) => (
                 <tr
@@ -151,7 +151,7 @@ export function SendRfqPanel({
                   </td>
                   <td className="px-2 py-1.5">
                     <span className="text-n-800">{item.item_description}</span>
-                    <span className="text-[10px] text-n-500 ml-2">
+                    <span className="text-xs text-n-500 ml-2">
                       {item.quantity} {item.unit}
                     </span>
                   </td>
@@ -164,7 +164,7 @@ export function SendRfqPanel({
 
       {/* Vendor typeahead */}
       <div>
-        <label className="block text-[10px] uppercase tracking-wide text-n-500 font-medium mb-1">
+        <label className="block text-xs uppercase tracking-wide text-n-500 font-medium mb-1">
           Vendors ({selectedVendors.length} selected)
         </label>
         <VendorSearchCombobox
@@ -177,18 +177,18 @@ export function SendRfqPanel({
       {/* Deadline + notes */}
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-[10px] uppercase tracking-wide text-n-500 font-medium mb-1">
+          <label className="block text-xs uppercase tracking-wide text-n-500 font-medium mb-1">
             Deadline
           </label>
           <input
             type="datetime-local"
             value={deadline}
             onChange={(e) => setDeadline(e.target.value)}
-            className="w-full h-8 text-[11px] border border-n-200 rounded px-2"
+            className="w-full h-8 text-xs border border-n-200 rounded px-2"
           />
         </div>
         <div>
-          <label className="block text-[10px] uppercase tracking-wide text-n-500 font-medium mb-1">
+          <label className="block text-xs uppercase tracking-wide text-n-500 font-medium mb-1">
             Notes (optional)
           </label>
           <input
@@ -196,7 +196,7 @@ export function SendRfqPanel({
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Delivery schedule, payment terms, etc."
-            className="w-full h-8 text-[11px] border border-n-200 rounded px-2"
+            className="w-full h-8 text-xs border border-n-200 rounded px-2"
           />
         </div>
       </div>
@@ -204,11 +204,11 @@ export function SendRfqPanel({
       {/* Submit + errors */}
       <div className="flex items-center justify-between">
         <div>
-          {error && <p className="text-[11px] text-red-600">{error}</p>}
+          {error && <p className="text-xs text-red-600">{error}</p>}
         </div>
         <Button
           size="sm"
-          className="h-8 text-[11px] px-3 gap-1"
+          className="h-8 text-xs px-3 gap-1"
           disabled={submitting || selectedBoq.size === 0 || selectedVendors.length === 0}
           onClick={handleCreate}
         >

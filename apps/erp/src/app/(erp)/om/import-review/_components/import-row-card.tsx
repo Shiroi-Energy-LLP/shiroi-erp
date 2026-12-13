@@ -55,7 +55,7 @@ function PasswordField({ value, label }: { value: string | null; label: string }
   }, [revealed]);
   if (!value) return null;
   return (
-    <div className="flex items-center gap-1.5 text-[11px]">
+    <div className="flex items-center gap-1.5 text-xs">
       <span className="text-n-500 w-24 flex-shrink-0">{label}:</span>
       <span className={`font-mono ${revealed ? 'text-n-900' : 'text-n-500 tracking-widest'}`}>
         {revealed ? value : '••••••••'}
@@ -126,23 +126,23 @@ export function ImportRowCard({ row, selected, onToggleSelect, fetchChildren, pr
             <div className="flex items-center gap-2 flex-wrap">
               <h3 className="text-sm font-medium text-n-900">{row.project_name}</h3>
               {row.source_status && (
-                <Badge variant={statusBadgeVariant(row.source_status)} className="text-[10px] px-1.5 py-0">
+                <Badge variant={statusBadgeVariant(row.source_status)} className="text-xs px-1.5 py-0">
                   {row.source_status}
                 </Badge>
               )}
               {row.source_year && (
-                <span className="text-[10px] text-n-500">{row.source_year}</span>
+                <span className="text-xs text-n-500">{row.source_year}</span>
               )}
               {row.system_size_kwp && (
-                <span className="text-[10px] text-n-700 font-medium">{row.system_size_kwp} kWp</span>
+                <span className="text-xs text-n-700 font-medium">{row.system_size_kwp} kWp</span>
               )}
-              <Badge variant={matchBadgeVariant(row.match_confidence)} className="text-[10px] px-1.5 py-0">
+              <Badge variant={matchBadgeVariant(row.match_confidence)} className="text-xs px-1.5 py-0">
                 {row.match_confidence === 'none' ? 'no match' : `${row.match_confidence} ${row.match_confidence === 'exact' ? '1.00' : row.match_score.toFixed(2)}`}
               </Badge>
               {row.matched_project_id && row.matched_customer_name && (
                 <Link
                   href={`/projects/${row.matched_project_id}`}
-                  className="text-[10px] text-shiroi-gold-dark hover:underline inline-flex items-center gap-0.5"
+                  className="text-xs text-shiroi-gold-dark hover:underline inline-flex items-center gap-0.5"
                   target="_blank"
                 >
                   → {row.matched_customer_name}
@@ -150,18 +150,18 @@ export function ImportRowCard({ row, selected, onToggleSelect, fetchChildren, pr
                 </Link>
               )}
               {row.child_count > 0 && (
-                <Badge variant="info" className="text-[10px] px-1.5 py-0">
+                <Badge variant="info" className="text-xs px-1.5 py-0">
                   +{row.child_count} inverters
                 </Badge>
               )}
               {row.portal_brand && (
-                <Badge variant="outline" className="text-[10px] px-1.5 py-0 capitalize">
+                <Badge variant="outline" className="text-xs px-1.5 py-0 capitalize">
                   {row.portal_brand}
                 </Badge>
               )}
             </div>
 
-            <div className="flex items-center gap-2 text-[11px] text-n-600 mt-1 flex-wrap">
+            <div className="flex items-center gap-2 text-xs text-n-600 mt-1 flex-wrap">
               {row.city && <span>{row.city}</span>}
               {row.contact_name && <span>· {row.contact_name}</span>}
               {row.contact_phone && <span>· {row.contact_phone}</span>}
@@ -170,7 +170,7 @@ export function ImportRowCard({ row, selected, onToggleSelect, fetchChildren, pr
             </div>
 
             {row.source_sheets.length > 0 && (
-              <div className="text-[10px] text-n-400 mt-0.5 truncate">
+              <div className="text-xs text-n-400 mt-0.5 truncate">
                 Sources: {row.source_sheets.map((s) => s.sheet).join(' · ')}
               </div>
             )}
@@ -203,21 +203,21 @@ export function ImportRowCard({ row, selected, onToggleSelect, fetchChildren, pr
               </div>
             )}
             {row.status_review === 'imported' && row.imported_project_id && (
-              <Link href={`/projects/${row.imported_project_id}`} className="text-[#16A34A] text-[11px] hover:underline inline-flex items-center gap-1" target="_blank">
+              <Link href={`/projects/${row.imported_project_id}`} className="text-[#16A34A] text-xs hover:underline inline-flex items-center gap-1" target="_blank">
                 <CheckCircle2 className="h-3 w-3" /> Imported
               </Link>
             )}
             {row.status_review === 'rejected' && (
-              <span className="text-[11px] text-red-600">Rejected{row.rejection_reason ? `: ${row.rejection_reason}` : ''}</span>
+              <span className="text-xs text-red-600">Rejected{row.rejection_reason ? `: ${row.rejection_reason}` : ''}</span>
             )}
             {row.status_review === 'error' && (
-              <span className="text-[11px] text-amber-600 inline-flex items-center gap-1">
+              <span className="text-xs text-amber-600 inline-flex items-center gap-1">
                 <AlertTriangle className="h-3 w-3" />
                 Error
               </span>
             )}
             {actionError && (
-              <span className="text-[10px] text-red-600 max-w-[280px] text-right">{actionError}</span>
+              <span className="text-xs text-red-600 max-w-[280px] text-right">{actionError}</span>
             )}
           </div>
         </div>
@@ -232,7 +232,7 @@ export function ImportRowCard({ row, selected, onToggleSelect, fetchChildren, pr
 
 function ExpandedDetails({ row, children_ }: { row: PendingImport; children_: PendingChild[] | null }) {
   return (
-    <div className="mt-3 pt-3 border-t border-n-100 grid grid-cols-2 gap-3 text-[11px]">
+    <div className="mt-3 pt-3 border-t border-n-100 grid grid-cols-2 gap-3 text-xs">
       <div className="space-y-1.5">
         <SectionTitle>Hardware</SectionTitle>
         <KV label="Panel" value={[row.panel_make, row.panel_wattage ? `${row.panel_wattage}Wp` : null, row.panel_qty ? `×${row.panel_qty}` : null].filter(Boolean).join(' ')} />
@@ -311,7 +311,7 @@ function ExpandedDetails({ row, children_ }: { row: PendingImport; children_: Pe
         )}
 
         {row.import_error && (
-          <div className="mt-3 p-2 bg-red-50 border border-red-200 rounded text-[11px] text-red-800">
+          <div className="mt-3 p-2 bg-red-50 border border-red-200 rounded text-xs text-red-800">
             <strong>Import error:</strong> {row.import_error}
           </div>
         )}
@@ -342,7 +342,7 @@ function ExpandedDetails({ row, children_ }: { row: PendingImport; children_: Pe
 }
 
 function SectionTitle({ children, className = '' }: { children: React.ReactNode; className?: string }) {
-  return <div className={`text-[10px] font-semibold text-n-500 uppercase tracking-wider ${className}`}>{children}</div>;
+  return <div className={`text-xs font-semibold text-n-500 uppercase tracking-wider ${className}`}>{children}</div>;
 }
 
 function KV({ label, value }: { label: string; value: React.ReactNode }) {

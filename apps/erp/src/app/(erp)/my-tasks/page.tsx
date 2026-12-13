@@ -7,7 +7,7 @@ import { KpiCard, Card, CardContent, Eyebrow } from '@repo/ui';
 import { ListPageShell } from '@/components/list-page-shell';
 import { ClipboardList } from 'lucide-react';
 
-const TH = 'px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider';
+const TH = 'px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider';
 
 export default async function MyTasksPage() {
   const employeeId = await getCurrentEmployeeId();

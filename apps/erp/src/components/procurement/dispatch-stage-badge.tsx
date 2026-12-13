@@ -33,7 +33,7 @@ const STAGE_LABEL: Record<DispatchStage, string> = {
 
 export function DispatchStageBadge({ stage }: { stage: string | null | undefined }) {
   if (!stage) {
-    return <span className="text-[10px] text-n-400">—</span>;
+    return <span className="text-xs text-n-400">—</span>;
   }
   const s = stage as DispatchStage;
   return (

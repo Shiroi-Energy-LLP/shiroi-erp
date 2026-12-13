@@ -48,10 +48,10 @@ export function CustomerListPane({ customers, selected, onSelect }: Props) {
                 }`}
               >
                 <p className="text-xs font-bold text-n-950 truncate">{c.zoho_customer_name}</p>
-                <p className="text-[10px] text-n-500 mt-0.5">
+                <p className="text-xs text-n-500 mt-0.5">
                   {c.invoice_count} invoices · {shortINR(total.toNumber())}
                 </p>
-                <p className="text-[10px] text-n-500">
+                <p className="text-xs text-n-500">
                   {c.candidate_project_count} ERP candidates
                 </p>
               </button>

@@ -106,7 +106,7 @@ export function PaymentsTrackerTable({ rows, allRows, summary, filter, thisWeekC
               <div className={`text-xl font-bold font-mono mt-1 ${thisWeekCount > 0 ? 'text-amber-700' : 'text-n-400'}`}>
                 {thisWeekCount}
               </div>
-              <div className="text-[10px] text-n-400 mt-0.5">milestones</div>
+              <div className="text-xs text-n-400 mt-0.5">milestones</div>
             </CardContent>
           </Card>
         </Link>
@@ -279,13 +279,13 @@ export function PaymentsTrackerTable({ rows, allRows, summary, filter, thisWeekC
                                 projectCustomerName={row.customer_name}
                               />
                               {nextMilestone.expected_payment_date && (
-                                <div className="text-[10px] text-amber-700 font-medium flex items-center gap-0.5">
+                                <div className="text-xs text-amber-700 font-medium flex items-center gap-0.5">
                                   <CalendarClock className="h-2.5 w-2.5 inline" />
                                   {formatDateShort(nextMilestone.expected_payment_date)}
                                 </div>
                               )}
                               {nextMilestone.follow_up_count > 0 && !nextMilestone.expected_payment_date && (
-                                <div className="text-[10px] text-n-500">
+                                <div className="text-xs text-n-500">
                                   {nextMilestone.follow_up_count}× followed up
                                 </div>
                               )}

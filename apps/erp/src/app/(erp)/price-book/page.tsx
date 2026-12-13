@@ -162,15 +162,15 @@ export default async function PriceBookPage({ searchParams }: PageProps) {
             <table className="w-full text-sm [&_td]:align-top">
               <thead className="sticky top-0 z-10 bg-white shadow-[0_1px_0_0_rgb(229_231_235)]">
                   <tr className="border-b border-n-200 bg-n-50 text-left">
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider w-10 text-right">S.No</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Category</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Item</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Make</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider text-right">Qty</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Unit</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider text-right">Rate / Unit</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Vendor</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider w-16 text-center">Actions</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider w-10 text-right">S.No</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Category</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Item</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Make</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider text-right">Qty</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Unit</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider text-right">Rate / Unit</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Vendor</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider w-16 text-center">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-n-100">
@@ -192,7 +192,7 @@ export default async function PriceBookPage({ searchParams }: PageProps) {
                         <td className="px-2 py-2 max-w-[260px]">
                           <div className="text-n-900 font-medium">{item.item_description}</div>
                           {item.specification && (
-                            <div className="text-[10px] text-n-400 mt-0.5">{item.specification}</div>
+                            <div className="text-xs text-n-400 mt-0.5">{item.specification}</div>
                           )}
                         </td>
 
@@ -247,20 +247,20 @@ export default async function PriceBookPage({ searchParams }: PageProps) {
           {/* Pagination */}
           {totalPages > 1 && (
             <div className="flex items-center justify-between px-4 py-2.5 border-t border-n-200 bg-n-50">
-              <span className="text-[11px] text-n-500">
+              <span className="text-xs text-n-500">
                 Page {page} of {totalPages} &middot; {total} items
               </span>
               <div className="flex gap-2">
                 {page > 1 && (
                   <Link href={pageUrl(page - 1)}>
-                    <Button size="sm" variant="outline" className="h-7 text-[11px] px-2.5">
+                    <Button size="sm" variant="outline" className="h-7 text-xs px-2.5">
                       ← Previous
                     </Button>
                   </Link>
                 )}
                 {page < totalPages && (
                   <Link href={pageUrl(page + 1)}>
-                    <Button size="sm" variant="outline" className="h-7 text-[11px] px-2.5">
+                    <Button size="sm" variant="outline" className="h-7 text-xs px-2.5">
                       Next →
                     </Button>
                   </Link>

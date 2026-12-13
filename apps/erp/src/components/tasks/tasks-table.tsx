@@ -54,7 +54,7 @@ export function TasksTable({ tasks, employees }: TasksTableProps) {
             <td className="px-3 py-2 align-top font-medium text-n-900">
               <Link href={`/tasks/${task.id}`} className="flex items-center gap-1.5 flex-wrap hover:text-p-600 hover:underline">
                 {typeof task.title === 'string' && task.title.startsWith('[AI] ') && (
-                  <Badge variant="outline" className="text-[10px] border-amber-300 text-amber-700 shrink-0">AI</Badge>
+                  <Badge variant="outline" className="text-xs border-amber-300 text-amber-700 shrink-0">AI</Badge>
                 )}
                 <span title={task.title}>
                   {typeof task.title === 'string' && task.title.startsWith('[AI] ')
@@ -80,7 +80,7 @@ export function TasksTable({ tasks, employees }: TasksTableProps) {
 
             {/* Priority */}
             <td className="px-3 py-2 align-top whitespace-nowrap">
-              <Badge variant={getPriorityVariant(task.priority)} className="text-[10px] px-1.5 py-0">
+              <Badge variant={getPriorityVariant(task.priority)} className="text-xs px-1.5 py-0">
                 {task.priority?.charAt(0).toUpperCase() + task.priority?.slice(1)}
               </Badge>
             </td>

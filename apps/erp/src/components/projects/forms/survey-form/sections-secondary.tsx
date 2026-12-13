@@ -102,7 +102,7 @@ export function SectionEquipment({
                   </Label>
                 </div>
                 {toggled && (
-                  <Badge variant="success" className="text-[10px]">Finalized</Badge>
+                  <Badge variant="success" className="text-xs">Finalized</Badge>
                 )}
               </div>
               {toggled && (
@@ -137,7 +137,7 @@ export function SectionEquipment({
               className="max-w-[200px]"
             />
             {cs.spare_feeder_rating && (
-              <Badge variant="success" className="text-[10px]">Recorded</Badge>
+              <Badge variant="success" className="text-xs">Recorded</Badge>
             )}
           </div>
           {cs.spare_feeder_rating && (

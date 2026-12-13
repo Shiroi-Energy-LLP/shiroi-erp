@@ -43,7 +43,7 @@ export function PlantMonitoringPasswordCell({ password }: PlantMonitoringPasswor
 
   return (
     <div className="flex items-center gap-1.5">
-      <span className={`font-mono text-[11px] ${revealed ? 'text-n-900' : 'text-n-500 tracking-widest'}`}>
+      <span className={`font-mono text-xs ${revealed ? 'text-n-900' : 'text-n-500 tracking-widest'}`}>
         {revealed ? password : '••••••••'}
       </span>
       <button

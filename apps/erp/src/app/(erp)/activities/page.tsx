@@ -30,7 +30,7 @@ interface Props {
 function SummaryChip({ label, value, color }: { label: string; value: number; color: string }) {
   return (
     <div className="px-4 py-3 bg-white border border-n-200 rounded-lg min-w-[110px]">
-      <div className="text-[10px] text-n-500 mb-0.5">{label}</div>
+      <div className="text-xs text-n-500 mb-0.5">{label}</div>
       <div className="text-xl font-bold" style={{ color }}>{value}</div>
     </div>
   );
@@ -120,7 +120,7 @@ export default async function ActivitiesPage({ searchParams }: Props) {
           {hasMore && <Link className="text-blue-600 hover:underline" href={pageHref(page + 1)}>Next →</Link>}
         </span>
       </div>
-      <p className="text-[10px] text-n-400">
+      <p className="text-xs text-n-400">
         Showing up to {ACTIVITIES_PAGE_SIZE} per page.
       </p>
     </ListPageShell>

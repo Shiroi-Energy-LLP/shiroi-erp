@@ -134,7 +134,7 @@ export function SubmitRequisitionButton({ projectId }: SubmitRequisitionButtonPr
                   size="sm"
                   onClick={addLine}
                   disabled={lines.length >= 20}
-                  className="h-6 px-2 text-[11px] gap-1"
+                  className="h-6 px-2 text-xs gap-1"
                 >
                   <Plus className="h-3 w-3" /> Add item
                 </Button>

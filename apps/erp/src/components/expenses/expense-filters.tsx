@@ -142,7 +142,7 @@ export function ExpenseFilters({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <div className="text-[11px] uppercase tracking-wide text-gray-500 mb-1">{label}</div>
+      <div className="text-xs uppercase tracking-wide text-gray-500 mb-1">{label}</div>
       {children}
     </div>
   );

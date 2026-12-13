@@ -60,7 +60,7 @@ export function FollowUpDialog({ milestone, projectCustomerName }: FollowUpDialo
       >
         Follow Up
         {milestone.follow_up_count > 0 && (
-          <span className="ml-1 inline-flex items-center justify-center rounded-full bg-amber-100 text-amber-800 text-[10px] font-semibold w-4 h-4">
+          <span className="ml-1 inline-flex items-center justify-center rounded-full bg-amber-100 text-amber-800 text-xs font-semibold w-4 h-4">
             {milestone.follow_up_count}
           </span>
         )}

@@ -45,7 +45,7 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
             <h1 className="text-2xl font-bold text-n-950">{contact.name}</h1>
             <Badge
               variant="neutral"
-              className="text-[10px] capitalize"
+              className="text-xs capitalize"
               style={{
                 color: LIFECYCLE_COLORS[stage] ?? '#62666F',
                 borderColor: `${LIFECYCLE_COLORS[stage] ?? '#62666F'}30`,
@@ -184,9 +184,9 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
                       <p className="text-xs text-n-500 mt-0.5">{ccr.role_title}</p>
                       <div className="mt-1 flex items-center justify-between gap-2">
                         {ccr.ended_at ? (
-                          <Badge variant="neutral" className="text-[9px]">Ended {ccr.ended_at}</Badge>
+                          <Badge variant="neutral" className="text-xs">Ended {ccr.ended_at}</Badge>
                         ) : (
-                          <Badge variant="success" className="text-[9px]">Active</Badge>
+                          <Badge variant="success" className="text-xs">Active</Badge>
                         )}
                         {!ccr.ended_at && (
                           <EndRoleButton

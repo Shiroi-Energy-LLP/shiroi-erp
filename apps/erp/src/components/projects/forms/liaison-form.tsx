@@ -99,7 +99,7 @@ export function DiscomStatusForm({
       value={currentStatus}
       onChange={handleChange}
       disabled={saving}
-      className="text-[10px] bg-transparent border border-n-200 rounded px-2 py-0.5 cursor-pointer focus:ring-1 focus:ring-p-300"
+      className="text-xs bg-transparent border border-n-200 rounded px-2 py-0.5 cursor-pointer focus:ring-1 focus:ring-p-300"
     >
       {DISCOM_STATUSES.map((s) => (
         <option key={s.value} value={s.value}>
@@ -152,7 +152,7 @@ export function CeigStatusForm({
       value={currentStatus}
       onChange={handleChange}
       disabled={saving}
-      className="text-[10px] bg-transparent border border-n-200 rounded px-2 py-0.5 cursor-pointer focus:ring-1 focus:ring-p-300"
+      className="text-xs bg-transparent border border-n-200 rounded px-2 py-0.5 cursor-pointer focus:ring-1 focus:ring-p-300"
     >
       {CEIG_STATUSES.map((s) => (
         <option key={s.value} value={s.value}>
@@ -194,7 +194,7 @@ export function NetMeterForm({
   }
 
   return (
-    <Button size="sm" variant="ghost" onClick={handleToggle} disabled={saving} className="text-[10px] h-6 px-2">
+    <Button size="sm" variant="ghost" onClick={handleToggle} disabled={saving} className="text-xs h-6 px-2">
       {saving ? '...' : installed ? 'Mark Pending' : 'Mark Installed'}
     </Button>
   );
@@ -233,7 +233,7 @@ export function FollowupForm({ projectId }: { projectId: string }) {
 
   if (!open) {
     return (
-      <Button size="sm" variant="outline" onClick={() => setOpen(true)} className="text-[10px] h-7">
+      <Button size="sm" variant="outline" onClick={() => setOpen(true)} className="text-xs h-7">
         <PhoneForwarded className="h-3 w-3 mr-1" /> Record Follow-up
       </Button>
     );
@@ -243,31 +243,31 @@ export function FollowupForm({ projectId }: { projectId: string }) {
     <form onSubmit={handleSubmit} className="border border-n-200 rounded-md p-2 space-y-2 bg-n-50/40">
       <div className="grid grid-cols-2 gap-2">
         <div>
-          <label className="text-[10px] text-n-500 block mb-0.5">Next Follow-up Date</label>
+          <label className="text-xs text-n-500 block mb-0.5">Next Follow-up Date</label>
           <input
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="w-full text-[11px] border border-n-200 rounded px-2 py-1 bg-white"
+            className="w-full text-xs border border-n-200 rounded px-2 py-1 bg-white"
             required
           />
         </div>
         <div>
-          <label className="text-[10px] text-n-500 block mb-0.5">Notes (optional)</label>
+          <label className="text-xs text-n-500 block mb-0.5">Notes (optional)</label>
           <input
             type="text"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Called TANGEDCO office..."
-            className="w-full text-[11px] border border-n-200 rounded px-2 py-1 bg-white"
+            className="w-full text-xs border border-n-200 rounded px-2 py-1 bg-white"
           />
         </div>
       </div>
       <div className="flex gap-1.5">
-        <Button type="submit" size="sm" disabled={saving} className="text-[10px] h-6 px-2">
+        <Button type="submit" size="sm" disabled={saving} className="text-xs h-6 px-2">
           {saving ? 'Saving...' : 'Save'}
         </Button>
-        <Button type="button" size="sm" variant="ghost" onClick={() => setOpen(false)} className="text-[10px] h-6 px-2">
+        <Button type="button" size="sm" variant="ghost" onClick={() => setOpen(false)} className="text-xs h-6 px-2">
           Cancel
         </Button>
       </div>
@@ -322,7 +322,7 @@ export function LiaisonFieldEditor({
           type={type}
           value={inputVal}
           onChange={(e) => setInputVal(e.target.value)}
-          className={`text-[11px] border border-n-200 rounded px-1.5 py-0.5 bg-white ${type === 'date' ? 'w-28' : 'w-32'} ${mono ? 'font-mono' : ''}`}
+          className={`text-xs border border-n-200 rounded px-1.5 py-0.5 bg-white ${type === 'date' ? 'w-28' : 'w-32'} ${mono ? 'font-mono' : ''}`}
           autoFocus
           onKeyDown={(e) => {
             if (e.key === 'Enter') handleSave();
@@ -422,7 +422,7 @@ export function LiaisonDocUpload({
       <select
         value={docType}
         onChange={(e) => setDocType(e.target.value)}
-        className="text-[10px] border border-n-200 rounded px-2 py-1 bg-white"
+        className="text-xs border border-n-200 rounded px-2 py-1 bg-white"
       >
         {DOC_TYPE_OPTIONS.map((opt) => (
           <option key={opt.value} value={opt.value}>
@@ -430,7 +430,7 @@ export function LiaisonDocUpload({
           </option>
         ))}
       </select>
-      <label className="inline-flex items-center gap-1 px-2 py-1 rounded border border-dashed border-n-300 text-[10px] text-n-500 hover:border-p-400 hover:text-p-600 cursor-pointer transition-colors">
+      <label className="inline-flex items-center gap-1 px-2 py-1 rounded border border-dashed border-n-300 text-xs text-n-500 hover:border-p-400 hover:text-p-600 cursor-pointer transition-colors">
         <input
           ref={fileRef}
           type="file"
@@ -488,9 +488,9 @@ export function LiaisonActivityForm({ projectId }: { projectId: string }) {
         value={note}
         onChange={(e) => setNote(e.target.value)}
         placeholder="Add a note or activity log entry..."
-        className="flex-1 text-[11px] border border-n-200 rounded px-2 py-1 bg-white focus:outline-none focus:ring-1 focus:ring-p-400"
+        className="flex-1 text-xs border border-n-200 rounded px-2 py-1 bg-white focus:outline-none focus:ring-1 focus:ring-p-400"
       />
-      <Button type="submit" size="sm" variant="ghost" disabled={saving || !note.trim()} className="text-[10px] h-6 px-2">
+      <Button type="submit" size="sm" variant="ghost" disabled={saving || !note.trim()} className="text-xs h-6 px-2">
         {saving ? '...' : 'Add'}
       </Button>
     </form>

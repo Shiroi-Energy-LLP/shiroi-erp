@@ -60,7 +60,7 @@ export function KpiCard({ label, value, unit, trend, subNote, icon, className }:
     >
       <div className="flex items-start justify-between">
         <div className="flex flex-col gap-1.5">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-n-500">
+          <span className="text-xs font-semibold uppercase tracking-wider text-n-500">
             {label}
           </span>
 
@@ -74,11 +74,11 @@ export function KpiCard({ label, value, unit, trend, subNote, icon, className }:
           {trend && (
             <div className="flex items-center gap-1">
               <TrendIcon className={cn('h-3 w-3', trendTone)} />
-              <span className={cn('text-[11px] font-semibold', trendTone)}>{trend.label}</span>
+              <span className={cn('text-xs font-semibold', trendTone)}>{trend.label}</span>
             </div>
           )}
 
-          {subNote && <span className="text-[11px] text-n-400">{subNote}</span>}
+          {subNote && <span className="text-xs text-n-400">{subNote}</span>}
         </div>
 
         {Icon && <Icon className="h-5 w-5 text-n-500 flex-shrink-0" />}

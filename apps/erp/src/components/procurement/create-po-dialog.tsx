@@ -186,7 +186,7 @@ export function CreatePODialog({ projects, vendors }: CreatePODialogProps) {
                 {lineItems.map((item, idx) => (
                   <div key={idx} className="grid grid-cols-12 gap-2 items-end border rounded-lg p-2 bg-gray-50">
                     <div className="col-span-2">
-                      {idx === 0 && <label className="text-[10px] text-gray-500">Category</label>}
+                      {idx === 0 && <label className="text-xs text-gray-500">Category</label>}
                       <select
                         value={item.itemCategory}
                         onChange={(e) => updateLine(idx, 'itemCategory', e.target.value)}
@@ -198,7 +198,7 @@ export function CreatePODialog({ projects, vendors }: CreatePODialogProps) {
                       </select>
                     </div>
                     <div className="col-span-3">
-                      {idx === 0 && <label className="text-[10px] text-gray-500">Description</label>}
+                      {idx === 0 && <label className="text-xs text-gray-500">Description</label>}
                       <input
                         value={item.itemDescription}
                         onChange={(e) => updateLine(idx, 'itemDescription', e.target.value)}
@@ -207,7 +207,7 @@ export function CreatePODialog({ projects, vendors }: CreatePODialogProps) {
                       />
                     </div>
                     <div className="col-span-1">
-                      {idx === 0 && <label className="text-[10px] text-gray-500">Unit</label>}
+                      {idx === 0 && <label className="text-xs text-gray-500">Unit</label>}
                       <input
                         value={item.unit}
                         onChange={(e) => updateLine(idx, 'unit', e.target.value)}
@@ -215,7 +215,7 @@ export function CreatePODialog({ projects, vendors }: CreatePODialogProps) {
                       />
                     </div>
                     <div className="col-span-1">
-                      {idx === 0 && <label className="text-[10px] text-gray-500">Qty</label>}
+                      {idx === 0 && <label className="text-xs text-gray-500">Qty</label>}
                       <input
                         type="number"
                         value={item.quantity}
@@ -224,7 +224,7 @@ export function CreatePODialog({ projects, vendors }: CreatePODialogProps) {
                       />
                     </div>
                     <div className="col-span-2">
-                      {idx === 0 && <label className="text-[10px] text-gray-500">Unit Price (₹)</label>}
+                      {idx === 0 && <label className="text-xs text-gray-500">Unit Price (₹)</label>}
                       <input
                         type="number"
                         value={item.unitPrice}
@@ -234,7 +234,7 @@ export function CreatePODialog({ projects, vendors }: CreatePODialogProps) {
                       />
                     </div>
                     <div className="col-span-1">
-                      {idx === 0 && <label className="text-[10px] text-gray-500">GST %</label>}
+                      {idx === 0 && <label className="text-xs text-gray-500">GST %</label>}
                       <input
                         type="number"
                         value={item.gstRate}
@@ -243,7 +243,7 @@ export function CreatePODialog({ projects, vendors }: CreatePODialogProps) {
                       />
                     </div>
                     <div className="col-span-1">
-                      {idx === 0 && <label className="text-[10px] text-gray-500">Total</label>}
+                      {idx === 0 && <label className="text-xs text-gray-500">Total</label>}
                       <p className="text-xs font-mono py-1.5 text-right">
                         ₹{((parseFloat(item.quantity) || 0) * (parseFloat(item.unitPrice) || 0)).toLocaleString('en-IN')}
                       </p>

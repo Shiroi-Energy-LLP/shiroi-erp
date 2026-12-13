@@ -175,7 +175,7 @@ export default async function AttendancePage({ searchParams }: AttendancePagePro
                           weekend ? 'text-gray-400 bg-gray-100' : 'text-gray-600'
                         } ${isToday ? 'bg-blue-50 text-blue-700' : ''}`}
                       >
-                        <div className="text-[10px] uppercase tracking-wide opacity-70">
+                        <div className="text-xs uppercase tracking-wide opacity-70">
                           {weekdayLetter(year, month, d)}
                         </div>
                         <div className={isToday ? 'font-bold' : ''}>{d}</div>

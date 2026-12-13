@@ -80,14 +80,14 @@ export function TabPo({
                   <div className="flex-1 min-w-0">
                     <Link
                       href={`/procurement/${po.id}`}
-                      className="text-[11px] font-medium text-p-700 hover:underline"
+                      className="text-xs font-medium text-p-700 hover:underline"
                     >
                       {po.po_number}
                     </Link>
-                    <span className="text-[11px] text-n-700 ml-2">
+                    <span className="text-xs text-n-700 ml-2">
                       {vendorNameByPOId.get(po.id) ?? '—'}
                     </span>
-                    <span className="text-[11px] text-n-500 ml-2 font-mono">
+                    <span className="text-xs text-n-500 ml-2 font-mono">
                       {formatINR(po.total_amount)}
                     </span>
                   </div>
@@ -130,52 +130,52 @@ export function TabPo({
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-n-200 bg-n-50">
-                    <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-left">PO #</th>
-                    <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-left">Vendor</th>
-                    <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-left">Date</th>
-                    <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-right">Amount</th>
-                    <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-left">Status</th>
-                    <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-left">Approval</th>
-                    <th className="px-3 py-2 text-[10px] font-semibold text-n-500 uppercase text-right">Actions</th>
+                    <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-left">PO #</th>
+                    <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-left">Vendor</th>
+                    <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-left">Date</th>
+                    <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-right">Amount</th>
+                    <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-left">Status</th>
+                    <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-left">Approval</th>
+                    <th className="px-3 py-2 text-xs font-semibold text-n-500 uppercase text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {purchaseOrders.map((po) => (
                     <tr key={po.id} className="border-b border-n-100 hover:bg-n-50">
-                      <td className="px-3 py-2 text-[11px]">
+                      <td className="px-3 py-2 text-xs">
                         <Link href={`/procurement/${po.id}`} className="text-p-600 hover:underline font-medium">
                           {po.po_number}
                         </Link>
                       </td>
-                      <td className="px-3 py-2 text-[11px] text-n-700">{po.vendors?.company_name ?? '—'}</td>
-                      <td className="px-3 py-2 text-[10px] text-n-500">{formatDate(po.po_date)}</td>
-                      <td className="px-3 py-2 text-[11px] text-right font-mono">{formatINR(po.total_amount)}</td>
+                      <td className="px-3 py-2 text-xs text-n-700">{po.vendors?.company_name ?? '—'}</td>
+                      <td className="px-3 py-2 text-xs text-n-500">{formatDate(po.po_date)}</td>
+                      <td className="px-3 py-2 text-xs text-right font-mono">{formatINR(po.total_amount)}</td>
                       <td className="px-3 py-2"><POStatusBadge status={po.status} /></td>
                       <td className="px-3 py-2">
                         {po.approval_status === 'pending_approval' && (
-                          <Badge variant="secondary" className="h-4 px-1.5 text-[10px] bg-amber-100 text-amber-700">
+                          <Badge variant="secondary" className="h-4 px-1.5 text-xs bg-amber-100 text-amber-700">
                             Pending
                           </Badge>
                         )}
                         {po.approval_status === 'approved' && (
-                          <Badge variant="secondary" className="h-4 px-1.5 text-[10px] bg-green-100 text-green-700">
+                          <Badge variant="secondary" className="h-4 px-1.5 text-xs bg-green-100 text-green-700">
                             Approved
                           </Badge>
                         )}
                         {po.approval_status === 'rejected' && (
                           <div className="flex flex-col gap-0.5">
-                            <Badge variant="secondary" className="h-4 px-1.5 text-[10px] bg-red-100 text-red-700 w-fit">
+                            <Badge variant="secondary" className="h-4 px-1.5 text-xs bg-red-100 text-red-700 w-fit">
                               Rejected
                             </Badge>
                             {po.approval_rejection_reason && (
-                              <span className="text-[10px] text-n-500 max-w-[220px] truncate" title={po.approval_rejection_reason}>
+                              <span className="text-xs text-n-500 max-w-[220px] truncate" title={po.approval_rejection_reason}>
                                 {po.approval_rejection_reason}
                               </span>
                             )}
                           </div>
                         )}
                         {po.approval_status === 'draft' && (
-                          <Badge variant="secondary" className="h-4 px-1.5 text-[10px] bg-n-100 text-n-600">
+                          <Badge variant="secondary" className="h-4 px-1.5 text-xs bg-n-100 text-n-600">
                             Draft
                           </Badge>
                         )}

@@ -78,22 +78,22 @@ export function ActivitiesClient({
       {clientFilters && (
         <div className="flex items-end gap-2 flex-wrap">
           <div>
-            <label className="block text-[10px] text-n-500 mb-0.5">From</label>
+            <label className="block text-xs text-n-500 mb-0.5">From</label>
             <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="h-8 text-xs" />
           </div>
           <div>
-            <label className="block text-[10px] text-n-500 mb-0.5">To</label>
+            <label className="block text-xs text-n-500 mb-0.5">To</label>
             <Input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="h-8 text-xs" />
           </div>
           <div>
-            <label className="block text-[10px] text-n-500 mb-0.5">Stage</label>
+            <label className="block text-xs text-n-500 mb-0.5">Stage</label>
             <Select value={stageId} onChange={(e) => setStageId(e.target.value)} className="h-8 text-xs w-[180px]">
               <option value="">All stages</option>
               {stages.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
             </Select>
           </div>
           <div>
-            <label className="block text-[10px] text-n-500 mb-0.5">Manpower</label>
+            <label className="block text-xs text-n-500 mb-0.5">Manpower</label>
             <Select value={manpower} onChange={(e) => setManpower(e.target.value as '' | ManpowerType)} className="h-8 text-xs w-[150px]">
               <option value="">All types</option>
               {MANPOWER_ORDER.map((m) => <option key={m} value={m}>{MANPOWER_LABELS[m]}</option>)}
@@ -115,20 +115,20 @@ export function ActivitiesClient({
         <table className="w-full text-sm [&_td]:align-top">
           <thead className={stickyHeader ? 'sticky top-0 z-10 bg-white shadow-[0_1px_0_0_rgb(229_231_235)]' : undefined}>
             <tr className="border-b border-n-200 bg-n-50">
-              <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500 w-[30px]">#</th>
-              <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500 w-[90px]">Date</th>
+              <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500 w-[30px]">#</th>
+              <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500 w-[90px]">Date</th>
               {showProject && (
-                <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500">Project</th>
+                <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500">Project</th>
               )}
-              <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500 w-[140px]">Stage</th>
-              <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500 w-[110px]">Done By</th>
-              <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500">Description</th>
-              <th className="px-2 py-1.5 text-right text-[10px] font-medium text-n-500 w-[40px]">SE</th>
-              <th className="px-2 py-1.5 text-right text-[10px] font-medium text-n-500 w-[40px]">OS</th>
-              <th className="px-2 py-1.5 text-right text-[10px] font-medium text-n-500 w-[70px]">Contractor</th>
-              <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500 w-[120px]">Notes</th>
+              <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500 w-[140px]">Stage</th>
+              <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500 w-[110px]">Done By</th>
+              <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500">Description</th>
+              <th className="px-2 py-1.5 text-right text-xs font-medium text-n-500 w-[40px]">SE</th>
+              <th className="px-2 py-1.5 text-right text-xs font-medium text-n-500 w-[40px]">OS</th>
+              <th className="px-2 py-1.5 text-right text-xs font-medium text-n-500 w-[70px]">Contractor</th>
+              <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500 w-[120px]">Notes</th>
               {canManage && (
-                <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500 w-[60px]">Actions</th>
+                <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500 w-[60px]">Actions</th>
               )}
             </tr>
           </thead>

@@ -40,7 +40,7 @@ function SidebarNav({ role, collapsed }: { role: AppRole; collapsed: boolean }) 
       {sections.map((section) => (
         <div key={section.label}>
           {!collapsed && (
-            <div className="px-3 pb-1 pt-2 text-[9px] font-bold uppercase tracking-[0.16em] text-[rgba(255,255,255,0.25)] font-sans">
+            <div className="px-3 pb-1 pt-2 text-xs font-bold uppercase tracking-[0.16em] text-[rgba(255,255,255,0.25)] font-sans">
               {section.label}
             </div>
           )}

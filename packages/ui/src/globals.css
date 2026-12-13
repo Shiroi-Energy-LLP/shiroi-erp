@@ -89,12 +89,6 @@
     color: #007A38;
   }
 
-  /* Responsive font scaling — ensure small text is legible on mobile */
-  @media (max-width: 767px) {
-    .text-\[9px\] { font-size: 10px; }
-    .text-\[10px\] { font-size: 11px; }
-    .text-\[11px\] { font-size: 12px; }
-  }
 
   /* Reduced motion — disable all transitions for accessibility */
   @media (prefers-reduced-motion: reduce) {

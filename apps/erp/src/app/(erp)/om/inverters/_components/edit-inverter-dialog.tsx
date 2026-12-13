@@ -117,7 +117,7 @@ export function EditInverterDialogTrigger({
                 {INVERTER_BRANDS.find((b) => b.value === inverter.brand)?.label ?? inverter.brand}
               </option>
             </select>
-            <p className="text-[10px] text-n-400 mt-0.5">
+            <p className="text-xs text-n-400 mt-0.5">
               Brand cannot be changed (part of the unique key). Create a new inverter if needed.
             </p>
           </div>
@@ -193,7 +193,7 @@ export function EditInverterDialogTrigger({
                   <option key={c.id} value={c.id}>{c.label}</option>
                 ))}
               </select>
-              <p className="text-[10px] text-n-400 mt-0.5">
+              <p className="text-xs text-n-400 mt-0.5">
                 Master API credential for this brand (e.g. Sungrow OAuth token).
               </p>
             </div>
@@ -216,7 +216,7 @@ export function EditInverterDialogTrigger({
             </div>
           )}
           {inverter.brand === 'growatt' && (
-            <p className="text-[10px] text-amber-600 bg-amber-50 rounded p-2">
+            <p className="text-xs text-amber-600 bg-amber-50 rounded p-2">
               Growatt uses per-customer credentials from Plant Monitoring, not a master token.
               No credential selection needed here.
             </p>

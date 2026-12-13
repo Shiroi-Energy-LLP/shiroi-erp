@@ -206,7 +206,7 @@ export function ProjectCombobox({
                 >
                   <span className="truncate text-sm">{project.customer_name}{project.project_name ? ` – ${project.project_name}` : ''}</span>
                   {project.project_number && (
-                    <span className="ml-2 text-[10px] text-n-400 flex-shrink-0 font-mono">
+                    <span className="ml-2 text-xs text-n-400 flex-shrink-0 font-mono">
                       {project.project_number}
                     </span>
                   )}

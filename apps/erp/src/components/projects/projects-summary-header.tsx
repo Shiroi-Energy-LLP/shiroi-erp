@@ -32,11 +32,11 @@ export function ProjectsSummaryHeader({ rows }: { rows: ProjectStatusSummaryRow[
     <div className="flex flex-wrap items-stretch gap-2 pb-3">
       {/* Total system size + project count */}
       <div className="rounded-lg border border-shiroi-gold/30 bg-shiroi-gold/5 px-4 py-2.5 min-w-[170px]">
-        <div className="text-[10px] uppercase tracking-wider text-n-500">Total System Size</div>
+        <div className="text-xs uppercase tracking-wider text-n-500">Total System Size</div>
         <div className="text-lg font-bold text-n-900 tabular-nums">
           {formatKwp(totalKwp)} <span className="text-xs font-normal text-n-500">kWp</span>
         </div>
-        <div className="text-[10px] text-n-500">
+        <div className="text-xs text-n-500">
           {totalCount.toLocaleString('en-IN')} project{totalCount === 1 ? '' : 's'}
         </div>
       </div>
@@ -50,7 +50,7 @@ export function ProjectsSummaryHeader({ rows }: { rows: ProjectStatusSummaryRow[
             className="rounded-lg border px-3 py-2.5 min-w-[108px]"
             style={{ backgroundColor: s.bg, borderColor: s.border }}
           >
-            <div className="text-[10px] font-medium leading-tight" style={{ color: s.text }}>{s.label}</div>
+            <div className="text-xs font-medium leading-tight" style={{ color: s.text }}>{s.label}</div>
             <div className="text-lg font-bold tabular-nums" style={{ color: s.text }}>{count}</div>
           </div>
         );

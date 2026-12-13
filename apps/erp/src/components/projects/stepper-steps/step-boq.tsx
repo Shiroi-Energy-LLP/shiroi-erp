@@ -206,7 +206,7 @@ export async function StepBoq({ projectId }: StepBoqProps) {
               style={{ backgroundColor: colors.bg, borderColor: colors.border }}
             >
               <div className="text-lg font-bold" style={{ color: colors.text }}>{count}</div>
-              <div className="text-[10px] font-medium" style={{ color: colors.text }}>
+              <div className="text-xs font-medium" style={{ color: colors.text }}>
                 {STATUS_LABELS[status] ?? status}
               </div>
             </div>
@@ -291,16 +291,16 @@ export async function StepBoq({ projectId }: StepBoqProps) {
             <table className="w-full text-[12px]" id="boq-table">
               <thead>
                 <tr className="border-b border-n-200 bg-n-50">
-                  <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500 w-[30px]">#</th>
-                  <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500 w-[140px]">Category</th>
-                  <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500">Description</th>
-                  <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500 w-[80px]">Brand</th>
-                  <th className="px-2 py-1.5 text-right text-[10px] font-medium text-n-500 w-[60px]">Qty</th>
-                  {showCost && <th className="px-2 py-1.5 text-right text-[10px] font-medium text-n-500 w-[80px]">Rate</th>}
-                  {showCost && <th className="px-2 py-1.5 text-right text-[10px] font-medium text-n-500 w-[50px]">GST%</th>}
-                  {showCost && <th className="px-2 py-1.5 text-right text-[10px] font-medium text-n-500 w-[90px]">Amt (excl.)</th>}
-                  {showCost && <th className="px-2 py-1.5 text-right text-[10px] font-medium text-n-500 w-[90px]">Total (incl.)</th>}
-                  <th className="px-2 py-1.5 text-left text-[10px] font-medium text-n-500 w-[110px]">Status</th>
+                  <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500 w-[30px]">#</th>
+                  <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500 w-[140px]">Category</th>
+                  <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500">Description</th>
+                  <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500 w-[80px]">Brand</th>
+                  <th className="px-2 py-1.5 text-right text-xs font-medium text-n-500 w-[60px]">Qty</th>
+                  {showCost && <th className="px-2 py-1.5 text-right text-xs font-medium text-n-500 w-[80px]">Rate</th>}
+                  {showCost && <th className="px-2 py-1.5 text-right text-xs font-medium text-n-500 w-[50px]">GST%</th>}
+                  {showCost && <th className="px-2 py-1.5 text-right text-xs font-medium text-n-500 w-[90px]">Amt (excl.)</th>}
+                  {showCost && <th className="px-2 py-1.5 text-right text-xs font-medium text-n-500 w-[90px]">Total (incl.)</th>}
+                  <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500 w-[110px]">Status</th>
                   {showCost && <th className="px-2 py-1.5 w-8"></th>}
                 </tr>
               </thead>
@@ -329,7 +329,7 @@ export async function StepBoq({ projectId }: StepBoqProps) {
                         ) : (
                           <span>{qty}</span>
                         )}
-                        <span className="text-[10px] text-n-400 ml-0.5">{item.unit}</span>
+                        <span className="text-xs text-n-400 ml-0.5">{item.unit}</span>
                       </td>
                       {showCost && (
                         <td className="px-2 py-1.5 text-right">
@@ -420,7 +420,7 @@ export async function StepBoq({ projectId }: StepBoqProps) {
             Site Expenses ({approvedSiteExpenses > 0 ? 'approved' : 'estimated'}): <strong>{formatINR(approvedSiteExpenses > 0 ? approvedSiteExpenses : estimatedSiteExpensesBudget)}</strong>
             {' '}&mdash; included in margin calculation above.
             {approvedSiteExpenses === 0 && estimatedSiteExpensesBudget > 0 && (
-              <span className="text-[11px] text-amber-600"> Double-click the Site Expenses card to edit the estimate.</span>
+              <span className="text-xs text-amber-600"> Double-click the Site Expenses card to edit the estimate.</span>
             )}
           </span>
         </div>

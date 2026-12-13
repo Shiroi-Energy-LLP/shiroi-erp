@@ -10,7 +10,7 @@ function Eyebrow({ children, className }: EyebrowProps) {
   return (
     <div className={cn('flex items-center gap-2', className)}>
       <div className="w-3.5 h-0.5 rounded-full bg-shiroi-gold shrink-0" />
-      <span className="text-[10px] font-heading font-bold uppercase tracking-[0.14em] text-shiroi-gold-dark">
+      <span className="text-xs font-heading font-bold uppercase tracking-[0.14em] text-shiroi-gold-dark">
         {children}
       </span>
     </div>

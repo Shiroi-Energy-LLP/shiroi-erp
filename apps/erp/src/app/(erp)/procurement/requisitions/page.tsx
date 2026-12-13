@@ -95,10 +95,10 @@ export default async function RequisitionsPage() {
                           <span className="text-sm font-semibold text-n-700">Project unknown</span>
                         )}
                         <div className="flex items-center gap-2 mt-0.5">
-                          <span className="text-[11px] text-n-500">
+                          <span className="text-xs text-n-500">
                             by {req.requester?.full_name ?? 'Unknown'}
                           </span>
-                          <span className="text-[10px] text-n-400">
+                          <span className="text-xs text-n-400">
                             {formatDate(req.created_at)}
                           </span>
                         </div>
@@ -107,13 +107,13 @@ export default async function RequisitionsPage() {
                     <div className="flex items-center gap-2 flex-shrink-0">
                       <Badge
                         variant="outline"
-                        className={`text-[10px] px-1.5 h-5 ${URGENCY_CLASSES[req.urgency] ?? ''}`}
+                        className={`text-xs px-1.5 h-5 ${URGENCY_CLASSES[req.urgency] ?? ''}`}
                       >
                         {req.urgency.toUpperCase()}
                       </Badge>
                       <Badge
                         variant="outline"
-                        className={`text-[10px] px-1.5 h-5 ${STATUS_CLASSES[req.status] ?? ''}`}
+                        className={`text-xs px-1.5 h-5 ${STATUS_CLASSES[req.status] ?? ''}`}
                       >
                         {req.status}
                       </Badge>
@@ -124,7 +124,7 @@ export default async function RequisitionsPage() {
                   {/* Items list */}
                   <div className="space-y-1.5 mb-3">
                     {items.slice(0, 5).map((item, idx) => (
-                      <div key={idx} className="flex items-start gap-2 text-[11px]">
+                      <div key={idx} className="flex items-start gap-2 text-xs">
                         <span className="text-n-400 font-mono w-4 text-right flex-shrink-0">{idx + 1}.</span>
                         <span className="font-medium text-n-800">{item.description}</span>
                         <span className="text-n-500 flex-shrink-0">
@@ -136,7 +136,7 @@ export default async function RequisitionsPage() {
                       </div>
                     ))}
                     {items.length > 5 && (
-                      <p className="text-[10px] text-n-400 pl-6">
+                      <p className="text-xs text-n-400 pl-6">
                         + {items.length - 5} more items
                       </p>
                     )}
@@ -144,14 +144,14 @@ export default async function RequisitionsPage() {
 
                   {/* Notes */}
                   {req.notes && (
-                    <p className="text-[11px] text-n-600 bg-n-50 rounded px-2 py-1.5 mb-3">
+                    <p className="text-xs text-n-600 bg-n-50 rounded px-2 py-1.5 mb-3">
                       Note: {req.notes}
                     </p>
                   )}
 
                   {/* Review outcome (if already reviewed) */}
                   {req.review_notes && (
-                    <p className="text-[11px] text-n-500 italic mb-3">
+                    <p className="text-xs text-n-500 italic mb-3">
                       Review: {req.review_notes}
                     </p>
                   )}
@@ -161,7 +161,7 @@ export default async function RequisitionsPage() {
                     <div className="mb-3">
                       <Link
                         href={`/procurement/${req.converted_po_id}`}
-                        className="text-[11px] text-p-600 hover:underline"
+                        className="text-xs text-p-600 hover:underline"
                       >
                         Converted to PO: {req.converted_po.po_number}
                       </Link>

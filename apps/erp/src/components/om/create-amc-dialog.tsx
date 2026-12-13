@@ -165,8 +165,8 @@ export function CreateAmcDialog({ employees }: CreateAmcDialogProps) {
           {/* Free AMC fields */}
           {isFree && commDate && (
             <div className="bg-green-50 border border-green-200 rounded px-3 py-2">
-              <p className="text-[10px] text-green-700 font-medium mb-1">Free AMC — 3 visits auto-generated</p>
-              <p className="text-[10px] text-green-600">
+              <p className="text-xs text-green-700 font-medium mb-1">Free AMC — 3 visits auto-generated</p>
+              <p className="text-xs text-green-600">
                 Commissioning: {commDate} · Visits spread evenly over 1 year
               </p>
             </div>
@@ -175,7 +175,7 @@ export function CreateAmcDialog({ employees }: CreateAmcDialogProps) {
           {/* Paid AMC fields */}
           {!isFree && (
             <div className="space-y-3 bg-blue-50 border border-blue-200 rounded px-3 py-2.5">
-              <p className="text-[10px] text-blue-700 font-medium">Paid AMC Details</p>
+              <p className="text-xs text-blue-700 font-medium">Paid AMC Details</p>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <Label htmlFor="amc-start" className="text-xs">Start Date *</Label>

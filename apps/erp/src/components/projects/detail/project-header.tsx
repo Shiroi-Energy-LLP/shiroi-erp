@@ -116,7 +116,7 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
 
         {/* Editable status dropdown */}
         <div className="flex flex-col items-end gap-0.5">
-          <label className="text-[10px] uppercase tracking-wider text-n-500">Status</label>
+          <label className="text-xs uppercase tracking-wider text-n-500">Status</label>
           <select
             value={project.status}
             disabled={busy}
@@ -129,7 +129,7 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
               </option>
             ))}
           </select>
-          {error && <span className="text-[11px] text-red-600">{error}</span>}
+          {error && <span className="text-xs text-red-600">{error}</span>}
         </div>
 
         <div className="text-right border-l border-n-200 pl-3">

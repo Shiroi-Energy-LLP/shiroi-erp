@@ -209,7 +209,7 @@ export function ProjectCombobox({
               )}
             >
               <span className="block truncate">{p.name}</span>
-              <span className="block truncate text-[10px] text-n-400">
+              <span className="block truncate text-xs text-n-400">
                 {p.project_number}
               </span>
             </li>

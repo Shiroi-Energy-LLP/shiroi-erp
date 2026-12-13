@@ -18,7 +18,7 @@ export function HealthCheckButton({ inverterId }: HealthCheckButtonProps) {
         size="sm"
         variant="outline"
         disabled={pending}
-        className="h-6 text-[10px] px-2"
+        className="h-6 text-xs px-2"
         onClick={() => {
           setResult(null);
           startTransition(async () => {
@@ -31,7 +31,7 @@ export function HealthCheckButton({ inverterId }: HealthCheckButtonProps) {
       </Button>
       {result !== null && (
         <span
-          className={`text-[10px] font-medium ${result.ok ? 'text-green-700' : 'text-red-700'}`}
+          className={`text-xs font-medium ${result.ok ? 'text-green-700' : 'text-red-700'}`}
           title={result.message}
         >
           {result.ok ? '✓' : '✗'}

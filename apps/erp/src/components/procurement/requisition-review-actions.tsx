@@ -232,7 +232,7 @@ export function RequisitionReviewActions({
                 </div>
               )}
               {selectedVendorId && (
-                <p className="text-[11px] text-green-700 mt-1">
+                <p className="text-xs text-green-700 mt-1">
                   <Check className="inline h-3 w-3 mr-0.5" />
                   {selectedVendorName} — <button
                     onClick={() => { setSelectedVendorId(''); setSelectedVendorName(''); setVendorSearch(''); }}

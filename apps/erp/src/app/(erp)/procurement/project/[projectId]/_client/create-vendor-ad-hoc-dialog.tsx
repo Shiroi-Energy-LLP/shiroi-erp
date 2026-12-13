@@ -83,7 +83,7 @@ export function CreateVendorAdHocDialog({
 
         <form onSubmit={handleSubmit} className="space-y-3">
           <div>
-            <label className="block text-[10px] uppercase tracking-wide text-n-500 font-medium mb-1">
+            <label className="block text-xs uppercase tracking-wide text-n-500 font-medium mb-1">
               Company name <span className="text-red-500">*</span>
             </label>
             <input
@@ -98,7 +98,7 @@ export function CreateVendorAdHocDialog({
           </div>
 
           <div>
-            <label className="block text-[10px] uppercase tracking-wide text-n-500 font-medium mb-1">
+            <label className="block text-xs uppercase tracking-wide text-n-500 font-medium mb-1">
               Contact person
             </label>
             <input
@@ -112,7 +112,7 @@ export function CreateVendorAdHocDialog({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-[10px] uppercase tracking-wide text-n-500 font-medium mb-1">
+              <label className="block text-xs uppercase tracking-wide text-n-500 font-medium mb-1">
                 Phone
               </label>
               <input
@@ -124,7 +124,7 @@ export function CreateVendorAdHocDialog({
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase tracking-wide text-n-500 font-medium mb-1">
+              <label className="block text-xs uppercase tracking-wide text-n-500 font-medium mb-1">
                 Email
               </label>
               <input
@@ -137,11 +137,11 @@ export function CreateVendorAdHocDialog({
             </div>
           </div>
 
-          <p className="text-[10px] text-n-500">
+          <p className="text-xs text-n-500">
             At least one of phone or email is required (so we can send the RFQ).
           </p>
 
-          {error && <p className="text-[11px] text-red-600">{error}</p>}
+          {error && <p className="text-xs text-red-600">{error}</p>}
 
           <DialogFooter className="mt-2">
             <Button
@@ -150,7 +150,7 @@ export function CreateVendorAdHocDialog({
               size="sm"
               onClick={onClose}
               disabled={submitting}
-              className="h-8 text-[11px]"
+              className="h-8 text-xs"
             >
               Cancel
             </Button>
@@ -158,7 +158,7 @@ export function CreateVendorAdHocDialog({
               type="submit"
               size="sm"
               disabled={submitting}
-              className="h-8 text-[11px]"
+              className="h-8 text-xs"
             >
               {submitting ? 'Creating…' : 'Create vendor'}
             </Button>

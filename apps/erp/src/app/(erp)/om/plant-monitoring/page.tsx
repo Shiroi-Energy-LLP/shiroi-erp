@@ -151,7 +151,7 @@ export default async function PlantMonitoringPage({ searchParams }: PageProps) {
               {summary.missing}
             </div>
             {summary.missing > 0 && (
-              <div className="text-[10px] text-n-500 mt-0.5">
+              <div className="text-xs text-n-500 mt-0.5">
                 Projects with finalized commissioning but no credential
               </div>
             )}
@@ -196,13 +196,13 @@ export default async function PlantMonitoringPage({ searchParams }: PageProps) {
               <table className="w-full text-sm [&_td]:align-top">
                 <thead>
                   <tr className="border-b border-n-200 bg-n-50 text-left">
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Project</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Brand</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Username</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Password</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Monitoring Link</th>
-                    <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider">Created</th>
-                    {canEdit && <th className="px-2 py-2 text-[10px] font-semibold text-n-500 uppercase tracking-wider w-20">Actions</th>}
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Project</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Brand</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Username</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Password</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Monitoring Link</th>
+                    <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider">Created</th>
+                    {canEdit && <th className="px-2 py-2 text-xs font-semibold text-n-500 uppercase tracking-wider w-20">Actions</th>}
                   </tr>
                 </thead>
                 <tbody>
@@ -219,7 +219,7 @@ export default async function PlantMonitoringPage({ searchParams }: PageProps) {
                         </td>
                         <td className="px-2 py-1.5">
                           {cred.inverter_brand ? (
-                            <Badge variant={brandBadgeVariant(cred.inverter_brand)} className="text-[10px] px-1.5 py-0 capitalize">
+                            <Badge variant={brandBadgeVariant(cred.inverter_brand)} className="text-xs px-1.5 py-0 capitalize">
                               {cred.inverter_brand}
                             </Badge>
                           ) : (

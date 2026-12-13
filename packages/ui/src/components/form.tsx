@@ -98,7 +98,7 @@ function FormMessage({ className, children, ...props }: React.HTMLAttributes<HTM
     <p
       id={`${id}-${name}-error`}
       role="alert"
-      className={cn('text-[11px] text-[#DC2626]', className)}
+      className={cn('text-xs text-[#DC2626]', className)}
       {...props}
     >
       {body}
@@ -107,7 +107,7 @@ function FormMessage({ className, children, ...props }: React.HTMLAttributes<HTM
 }
 
 function FormDescription({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn('text-[11px] text-n-500', className)} {...props} />;
+  return <p className={cn('text-xs text-n-500', className)} {...props} />;
 }
 
 export {

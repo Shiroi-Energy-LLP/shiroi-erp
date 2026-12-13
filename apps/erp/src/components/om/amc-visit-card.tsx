@@ -60,7 +60,7 @@ export function AmcVisitCard({ visit, contractId, employees, events, canDelete }
           {isOverdue && ' · overdue'}
         </span>
 
-        <Badge variant={visitStatusVariant(visit.status)} className="text-[11px] capitalize">
+        <Badge variant={visitStatusVariant(visit.status)} className="text-xs capitalize">
           {visit.status.replace(/_/g, ' ')}
         </Badge>
 

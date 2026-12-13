@@ -220,11 +220,11 @@ function ScoreCard({
   return (
     <div className={`rounded-md border p-2 ${isCanonical ? 'border-green-400 bg-green-50' : 'border-n-200 bg-n-050'}`}>
       <p className="font-mono text-xs font-semibold text-n-950">{label}</p>
-      <p className="text-[10px] text-n-500 truncate">{subtitle}</p>
+      <p className="text-xs text-n-500 truncate">{subtitle}</p>
       <p className="text-lg font-bold text-n-950 mt-1">
         {score === null ? <Loader2 className="h-4 w-4 animate-spin" /> : score}
       </p>
-      <p className="text-[10px] text-n-500">data-richness score</p>
+      <p className="text-xs text-n-500">data-richness score</p>
     </div>
   );
 }

@@ -171,7 +171,7 @@ export async function StepLiaison({ projectId, readOnly = false }: StepLiaisonPr
                     )}
                   </div>
                   <span
-                    className={`text-[9px] mt-1 text-center leading-tight max-w-[72px] ${
+                    className={`text-xs mt-1 text-center leading-tight max-w-[72px] ${
                       stage.status === 'done'
                         ? 'text-green-700 font-medium'
                         : stage.status === 'active'
@@ -205,7 +205,7 @@ export async function StepLiaison({ projectId, readOnly = false }: StepLiaisonPr
               <DiscomStatusForm projectId={projectId} currentStatus={application.discom_status} />
             </div>
           </CardHeader>
-          <CardContent className="space-y-2 text-[11px]">
+          <CardContent className="space-y-2 text-xs">
             <FieldRow label="DISCOM" value={application.discom_name} />
             <FieldRow label="Status">
               <DiscomStatusBadge status={application.discom_status} />
@@ -235,9 +235,9 @@ export async function StepLiaison({ projectId, readOnly = false }: StepLiaisonPr
               <NetMeterForm projectId={projectId} installed={application.net_meter_installed} />
             </div>
           </CardHeader>
-          <CardContent className="space-y-2 text-[11px]">
+          <CardContent className="space-y-2 text-xs">
             <FieldRow label="Meter Installed">
-              <Badge variant={application.net_meter_installed ? 'success' : 'warning'} className="text-[10px]">
+              <Badge variant={application.net_meter_installed ? 'success' : 'warning'} className="text-xs">
                 {application.net_meter_installed ? 'Installed' : 'Pending'}
               </Badge>
             </FieldRow>
@@ -283,7 +283,7 @@ export async function StepLiaison({ projectId, readOnly = false }: StepLiaisonPr
                   </div>
                 </div>
               ) : (
-                <div className="grid grid-cols-2 md:grid-cols-5 gap-3 text-[11px]">
+                <div className="grid grid-cols-2 md:grid-cols-5 gap-3 text-xs">
                   <div>
                     <span className="text-n-500 block mb-0.5">Status</span>
                     <CeigStatusBadge status={application.ceig_status} />
@@ -331,12 +331,12 @@ export async function StepLiaison({ projectId, readOnly = false }: StepLiaisonPr
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
               <CardTitle className="text-sm">Follow-up Tracking</CardTitle>
-              <span className="text-[10px] text-n-500 font-mono">
+              <span className="text-xs text-n-500 font-mono">
                 {application.followup_count ?? 0} follow-ups
               </span>
             </div>
           </CardHeader>
-          <CardContent className="space-y-2 text-[11px]">
+          <CardContent className="space-y-2 text-xs">
             <FieldRow label="Last Follow-up" value={application.last_followup_date ? formatDate(application.last_followup_date) : null} />
             <FieldRow label="Next Follow-up">
               {application.next_followup_date ? (
@@ -363,7 +363,7 @@ export async function StepLiaison({ projectId, readOnly = false }: StepLiaisonPr
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
               <CardTitle className="text-sm">Liaison Documents</CardTitle>
-              <span className="text-[10px] text-n-400">{documents.length} docs</span>
+              <span className="text-xs text-n-400">{documents.length} docs</span>
             </div>
           </CardHeader>
           <CardContent className="p-0">
@@ -372,9 +372,9 @@ export async function StepLiaison({ projectId, readOnly = false }: StepLiaisonPr
                 <table className="w-full text-sm [&_td]:align-top">
                   <thead>
                     <tr className="border-b border-n-200 bg-n-50">
-                      <th className="px-3 py-1 text-left text-[10px] font-medium text-n-500">Type</th>
-                      <th className="px-3 py-1 text-left text-[10px] font-medium text-n-500">Name</th>
-                      <th className="px-3 py-1 text-left text-[10px] font-medium text-n-500">Status</th>
+                      <th className="px-3 py-1 text-left text-xs font-medium text-n-500">Type</th>
+                      <th className="px-3 py-1 text-left text-xs font-medium text-n-500">Name</th>
+                      <th className="px-3 py-1 text-left text-xs font-medium text-n-500">Status</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -385,7 +385,7 @@ export async function StepLiaison({ projectId, readOnly = false }: StepLiaisonPr
                         <td className="px-3 py-1 whitespace-nowrap">
                           <Badge
                             variant={doc.status === 'accepted' ? 'success' : doc.status === 'rejected' ? 'destructive' : 'warning'}
-                            className="text-[9px]"
+                            className="text-xs"
                           >
                             {doc.status}
                           </Badge>
@@ -504,7 +504,7 @@ function DiscomStatusBadge({ status }: { status: string }) {
         ? 'destructive'
         : 'warning';
   return (
-    <Badge variant={variant} className="text-[10px] capitalize">
+    <Badge variant={variant} className="text-xs capitalize">
       {status.replace(/_/g, ' ')}
     </Badge>
   );
@@ -520,7 +520,7 @@ function CeigStatusBadge({ status }: { status: string }) {
           ? 'info'
           : 'warning';
   return (
-    <Badge variant={variant} className="text-[10px] capitalize">
+    <Badge variant={variant} className="text-xs capitalize">
       {status.replace(/_/g, ' ')}
     </Badge>
   );

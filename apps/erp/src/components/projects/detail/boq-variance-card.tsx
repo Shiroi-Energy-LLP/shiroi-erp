@@ -113,7 +113,7 @@ export function BoqVarianceCard({
               {localNarrative}
             </p>
             {localAt && (
-              <p className="text-[10px] text-n-400 border-t border-n-100 pt-2">
+              <p className="text-xs text-n-400 border-t border-n-100 pt-2">
                 Generated {formatGeneratedAt(localAt)}
                 {localModel ? ` via ${localModel}` : ''}
               </p>

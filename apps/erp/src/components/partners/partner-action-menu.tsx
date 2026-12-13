@@ -206,7 +206,7 @@ function EditPartnerDialog({
         <form onSubmit={handleSubmit} className="space-y-4 pt-2">
           {/* Identity */}
           <section className="space-y-3">
-            <h4 className="text-[10px] font-semibold uppercase tracking-wide text-n-500">
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-n-500">
               Identity
             </h4>
             <div className="grid grid-cols-2 gap-3">
@@ -286,7 +286,7 @@ function EditPartnerDialog({
 
           {/* Commission */}
           <section className="space-y-3">
-            <h4 className="text-[10px] font-semibold uppercase tracking-wide text-n-500">
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-n-500">
               Commission
             </h4>
             <div className="grid grid-cols-2 gap-3">
@@ -324,7 +324,7 @@ function EditPartnerDialog({
 
           {/* Compliance */}
           <section className="space-y-3">
-            <h4 className="text-[10px] font-semibold uppercase tracking-wide text-n-500">
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-n-500">
               Compliance & Agreement
             </h4>
             <div className="grid grid-cols-2 gap-3">

@@ -65,12 +65,12 @@ function Section({
       {drillHref ? (
         <Link
           href={drillHref}
-          className="block text-[10px] font-semibold text-n-500 uppercase tracking-wider mb-1.5 hover:text-shiroi-gold-dark transition-colors"
+          className="block text-xs font-semibold text-n-500 uppercase tracking-wider mb-1.5 hover:text-shiroi-gold-dark transition-colors"
         >
           {headerLabel}
         </Link>
       ) : (
-        <div className="text-[10px] font-semibold text-n-500 uppercase tracking-wider mb-1.5">
+        <div className="text-xs font-semibold text-n-500 uppercase tracking-wider mb-1.5">
           {headerLabel}
         </div>
       )}
@@ -90,7 +90,7 @@ function Section({
                 >
                   {row.customer_name}
                 </Link>
-                <div className="text-[10px] text-n-500 flex items-center gap-1.5 flex-wrap">
+                <div className="text-xs text-n-500 flex items-center gap-1.5 flex-wrap">
                   {row.estimated_size_kwp !== null && <span>{row.estimated_size_kwp} kWp</span>}
                   {row.close_probability !== null && (
                     <span className="text-amber-700">{row.close_probability}%</span>
@@ -99,7 +99,7 @@ function Section({
               </div>
               <div className="text-right whitespace-nowrap">
                 <div className="font-mono font-medium text-n-900">{shortINR(row.derived_value)}</div>
-                <div className="text-[10px] text-n-500">{formatDate(row.expected_close_date)}</div>
+                <div className="text-xs text-n-500">{formatDate(row.expected_close_date)}</div>
               </div>
             </div>
           ))}

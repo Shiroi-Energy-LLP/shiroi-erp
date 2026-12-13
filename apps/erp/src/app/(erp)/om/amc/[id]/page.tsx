@@ -38,7 +38,7 @@ interface PageProps {
 function MetaItem({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <div className="text-[11px] uppercase tracking-wider text-n-500">{label}</div>
+      <div className="text-xs uppercase tracking-wider text-n-500">{label}</div>
       <div className="mt-0.5 text-sm text-n-800">{children}</div>
     </div>
   );
@@ -95,8 +95,8 @@ export default async function AmcDetailPage({ params }: PageProps) {
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-[11px] text-n-400">{contract.contract_number}</span>
-                <Badge variant={isFree ? 'outline' : 'info'} className="text-[11px]">
+                <span className="font-mono text-xs text-n-400">{contract.contract_number}</span>
+                <Badge variant={isFree ? 'outline' : 'info'} className="text-xs">
                   {AMC_CATEGORY_LABELS[contract.amc_category ?? ''] ?? 'AMC'}
                 </Badge>
                 <AmcStatusToggle contractId={contract.id} currentStatus={contract.status} />
@@ -147,7 +147,7 @@ export default async function AmcDetailPage({ params }: PageProps) {
 
           {contract.notes && (
             <div className="mt-4 border-t border-n-150 pt-3">
-              <div className="text-[11px] uppercase tracking-wider text-n-500">Notes</div>
+              <div className="text-xs uppercase tracking-wider text-n-500">Notes</div>
               <p className="mt-1 whitespace-pre-wrap break-words text-sm text-n-700">{contract.notes}</p>
             </div>
           )}

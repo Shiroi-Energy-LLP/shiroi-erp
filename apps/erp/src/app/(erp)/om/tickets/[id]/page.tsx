@@ -32,7 +32,7 @@ interface PageProps {
 function MetaItem({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <div className="text-[10px] uppercase tracking-wider text-n-500">{label}</div>
+      <div className="text-xs uppercase tracking-wider text-n-500">{label}</div>
       <div className="text-xs text-n-800 mt-0.5">{children}</div>
     </div>
   );
@@ -66,7 +66,7 @@ export default async function TicketDetailPage({ params }: PageProps) {
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[11px] text-n-400">{ticket.ticket_number}</span>
+                <span className="font-mono text-xs text-n-400">{ticket.ticket_number}</span>
                 <TicketStatusToggle ticketId={ticket.id} currentStatus={ticket.status} slaBreached={ticket.sla_breached} />
               </div>
               <h1 className="mt-1 text-lg font-heading font-bold text-n-900 break-words">{ticket.title}</h1>
@@ -88,7 +88,7 @@ export default async function TicketDetailPage({ params }: PageProps) {
             </MetaItem>
             <MetaItem label="Issue Type">{issueTypeLabel(ticket.issue_type)}</MetaItem>
             <MetaItem label="Severity">
-              <Badge variant={severityVariant(ticket.severity)} className="text-[10px] px-1.5 py-0 capitalize">
+              <Badge variant={severityVariant(ticket.severity)} className="text-xs px-1.5 py-0 capitalize">
                 {ticket.severity}
               </Badge>
             </MetaItem>
