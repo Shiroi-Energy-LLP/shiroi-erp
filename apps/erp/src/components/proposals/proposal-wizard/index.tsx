@@ -14,7 +14,9 @@
  *   ./step-review.tsx       Step 4 (Full review + submit)
  */
 import { useState, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
 import { Button } from '@repo/ui';
+import { createProposalAction } from '@/lib/proposal-actions';
 import { calcLineTotal, calcProposalTotals, validatePaymentSchedule } from '@/lib/proposal-calc';
 
 import type { Lead, SystemType, BOMLineInput, MilestoneInput } from './shared';
@@ -53,7 +55,9 @@ export function ProposalWizard({ leads }: { leads: Lead[] }) {
   // Step 3: Payment
   const [milestones, setMilestones] = useState<MilestoneInput[]>([createMilestone()]);
 
-  const [submitting] = useState(false);
+  const router = useRouter();
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   // Selected lead info
   const selectedLead = leads.find((l) => l.id === leadId);
@@ -139,6 +143,40 @@ export function ProposalWizard({ leads }: { leads: Lead[] }) {
 
   const handleBack = () => {
     if (step > 0) setStep(step - 1);
+  };
+
+  // Final step: create the proposal. Input stays in state on failure so
+  // nothing typed is lost; the error is shown next to the button.
+  const handleCreate = async () => {
+    if (submitting) return;
+    setSubmitting(true);
+    setSubmitError(null);
+    const result = await createProposalAction({
+      leadId,
+      systemType,
+      systemSizeKwp: Number(systemSizeKwp) || 0,
+      panelBrand,
+      panelModel,
+      panelWattage: Number(panelWattage) || 0,
+      panelCount: Number(panelCount) || 0,
+      inverterBrand,
+      inverterModel,
+      inverterCapacity: Number(inverterCapacity) || 0,
+      batteryBrand,
+      batteryModel,
+      batteryCapacity: Number(batteryCapacity) || 0,
+      structureType,
+      discount: discountNum,
+      notes,
+      bomLines: bomLines.map(({ key: _key, ...line }) => line),
+      milestones: milestones.map(({ key: _key, ...m }) => m),
+    });
+    if (!result.success) {
+      setSubmitError(`The proposal wasn't created: ${result.error}. Your entries are kept, so you can try again.`);
+      setSubmitting(false);
+      return;
+    }
+    router.push(`/proposals/${result.data.proposalId}`);
   };
 
   return (
@@ -265,12 +303,17 @@ export function ProposalWizard({ leads }: { leads: Lead[] }) {
           )}
         </div>
         <div className="flex items-center gap-2">
+          {submitError && (
+            <p role="alert" className="max-w-md text-sm text-status-error-text">
+              {submitError}
+            </p>
+          )}
           {step < STEPS.length - 1 ? (
             <Button onClick={handleNext} disabled={!canProceedFromStep(step)}>
               Continue
             </Button>
           ) : (
-            <Button disabled={submitting || !scheduleValidation.valid}>
+            <Button onClick={handleCreate} disabled={submitting || !scheduleValidation.valid}>
               {submitting ? 'Creating...' : 'Create Proposal'}
             </Button>
           )}

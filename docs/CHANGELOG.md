@@ -8,6 +8,10 @@ Format: `[YYYY-MM-DD] <headline> → <migration(s) if any> · <spec if any> · <
 
 ---
 
+## December 2026
+
+- **[2026-12-13]** fix(proposals): the New Proposal wizard's final Create Proposal button now saves via `createProposalAction` and opens the new proposal; failures show a plain message and keep the entries · proposals
+
 ## November 2026
 
 - **[2026-11-09]** feat(projects): sheet-sync phase 3 — Manivel's Tasks/Services/Activities tabs now drive ERP `tasks` / `om_service_tickets` / `project_activities` (sheet wins, blanks never erase, removals soft-delete/close); first pass 269+46+18 created, 7 adopted; `#REF!` flicker no longer logged → **mig 226**
