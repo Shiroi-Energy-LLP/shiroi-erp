@@ -138,7 +138,7 @@ export async function createReport(report: DailyReportInsert) {
       message: error.message,
       projectId: report.project_id,
     });
-    throw new Error(`Failed to create report: ${error.message}`);
+    throw new Error(`Couldn't save the daily report: ${error.message}.`);
   }
   return data;
 }
@@ -165,7 +165,7 @@ export async function updateReport(
 
   if (error) {
     console.error(`${op} Update failed:`, { code: error.code, message: error.message, id });
-    throw new Error(`Failed to update report: ${error.message}`);
+    throw new Error(`Couldn't update the daily report: ${error.message}.`);
   }
   return data;
 }
@@ -186,7 +186,7 @@ export async function createSitePhoto(photo: SitePhotoInsert) {
 
   if (error) {
     console.error(`${op} Insert failed:`, { code: error.code, message: error.message });
-    throw new Error(`Failed to create photo record: ${error.message}`);
+    throw new Error(`Couldn't save the photo: ${error.message}.`);
   }
   return data;
 }
@@ -209,7 +209,7 @@ export async function createCorrectionRequest(correction: CorrectionInsert) {
 
   if (error) {
     console.error(`${op} Insert failed:`, { code: error.code, message: error.message });
-    throw new Error(`Failed to create correction request: ${error.message}`);
+    throw new Error(`Couldn't create the correction request: ${error.message}.`);
   }
 
   // Flag original report

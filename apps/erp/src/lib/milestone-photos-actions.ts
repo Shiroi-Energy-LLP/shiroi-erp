@@ -144,7 +144,7 @@ export async function uploadMilestonePhoto(
     console.error(`${op} insert failed`, { error: insertErr?.message, timestamp: new Date().toISOString() });
     // Attempt to clean up the uploaded file
     await supabase.storage.from('documents').remove([storagePath]);
-    return err(insertErr?.message ?? 'Failed to save photo record');
+    return err(insertErr?.message ?? "Couldn't save the photo. Try again.");
   }
 
   console.log(`${op} uploaded milestone photo`, {

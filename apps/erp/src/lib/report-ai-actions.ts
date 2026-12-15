@@ -68,7 +68,7 @@ export async function generateAINarrative(
     return ok({ narrative });
   } catch (error) {
     console.error(`${op} Failed:`, error instanceof Error ? error.message : String(error));
-    return err('Failed to generate narrative', 'AI_FAILED');
+    return err("Couldn't generate the narrative. Try again.", 'AI_FAILED');
   }
 }
 

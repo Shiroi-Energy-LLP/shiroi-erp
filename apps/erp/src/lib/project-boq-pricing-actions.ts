@@ -39,7 +39,7 @@ export async function applyPriceBookRates(input: {
     .eq('project_id', input.projectId);
 
   if (itemsError || !items) {
-    return { success: false, error: itemsError?.message ?? 'Failed to fetch items' };
+    return { success: false, error: itemsError?.message ?? "Couldn't load the BOQ items. Try again." };
   }
 
   // Get active, priced price book entries

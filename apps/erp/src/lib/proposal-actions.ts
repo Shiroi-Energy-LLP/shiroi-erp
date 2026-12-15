@@ -108,7 +108,7 @@ export async function createProposalAction(input: CreateProposalInput): Promise<
     const { data: docNum, error: docErr } = await supabase.rpc('generate_doc_number', { doc_type: 'PROP' });
     if (docErr || !docNum) {
       console.error(`${op} Failed to generate proposal number:`, docErr);
-      return err(`Failed to generate proposal number: ${docErr?.message}`, docErr?.code);
+      return err(`Couldn't generate a proposal number: ${docErr?.message}.`, docErr?.code);
     }
 
     // Compute BOM line totals
@@ -204,7 +204,7 @@ export async function createProposalAction(input: CreateProposalInput): Promise<
 
     if (propErr) {
       console.error(`${op} Proposal insert failed:`, { code: propErr.code, message: propErr.message });
-      return err(`Failed to create proposal: ${propErr.message}`, propErr.code);
+      return err(`Couldn't create the proposal: ${propErr.message}.`, propErr.code);
     }
 
     // Insert BOM lines
@@ -322,7 +322,7 @@ export async function createBudgetaryQuoteAction(
     const { data: docNum, error: docErr } = await supabase.rpc('generate_doc_number', { doc_type: 'PROP' });
     if (docErr || !docNum) {
       console.error(`${op} Failed to generate proposal number:`, docErr);
-      return err(`Failed to generate proposal number: ${docErr?.message}`, docErr?.code);
+      return err(`Couldn't generate a proposal number: ${docErr?.message}.`, docErr?.code);
     }
 
     // Compute totals from generated BOM lines
@@ -388,7 +388,7 @@ export async function createBudgetaryQuoteAction(
 
     if (propErr) {
       console.error(`${op} Proposal insert failed:`, { code: propErr.code, message: propErr.message });
-      return err(`Failed to create proposal: ${propErr.message}`, propErr.code);
+      return err(`Couldn't create the proposal: ${propErr.message}.`, propErr.code);
     }
 
     // Insert BOM lines — note price_book_id propagation so Quote -> BOQ -> PO

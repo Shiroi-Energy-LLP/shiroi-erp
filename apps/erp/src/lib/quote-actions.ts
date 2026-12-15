@@ -90,7 +90,7 @@ export async function createDraftDetailedProposal(
       doc_type: 'PROP',
     });
     if (docErr || !docNum) {
-      return err(`Failed to generate proposal number: ${docErr?.message ?? 'unknown'}`);
+      return err(`Couldn't generate a proposal number: ${docErr?.message ?? 'unknown error'}.`);
     }
 
     // Insert draft proposal shell

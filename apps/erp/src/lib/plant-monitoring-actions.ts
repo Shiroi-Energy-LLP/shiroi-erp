@@ -72,7 +72,7 @@ export async function createPlantMonitoringCredential(input: {
     if (error?.code === '23505') {
       return err('A credential for this project and URL already exists', error.code);
     }
-    return err(error?.message ?? 'Failed to create credential', error?.code);
+    return err(error?.message ?? "Couldn't add the monitoring credential. Try again.", error?.code);
   }
 
   // Fetch back the inserted row (without password — that comes via search RPC)
@@ -126,7 +126,7 @@ export async function updatePlantMonitoringCredential(
     if (error?.code === '23505') {
       return err('Another credential for this project already uses this URL', error.code);
     }
-    return err(error?.message ?? 'Failed to update credential', error?.code);
+    return err(error?.message ?? "Couldn't update the monitoring credential. Try again.", error?.code);
   }
 
   const { data: row } = await supabase
@@ -167,7 +167,7 @@ export async function softDeletePlantMonitoringCredential(
 
   if (error || !data) {
     console.error(`${op} Failed:`, { id, code: error?.code, message: error?.message });
-    return err(error?.message ?? 'Failed to delete credential', error?.code);
+    return err(error?.message ?? "Couldn't delete the monitoring credential. Try again.", error?.code);
   }
 
   revalidatePath('/om/plant-monitoring');

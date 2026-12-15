@@ -421,7 +421,7 @@ export async function getAttendanceExportData(month: number, year: number) {
 
   if (error) {
     console.error(`${op} RPC failed:`, { code: error.code, message: error.message });
-    throw new Error(`Failed to fetch attendance export data: ${error.message}`);
+    throw new Error(`Couldn't load the attendance data for export: ${error.message}.`);
   }
 
   return data ?? [];

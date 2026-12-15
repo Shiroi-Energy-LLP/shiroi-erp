@@ -84,7 +84,7 @@ export async function createCustomerInvoice(
 
   if (error || !data) {
     console.error(`${op} Insert failed:`, { code: error?.code, message: error?.message, projectId: input.projectId });
-    return err(error?.message ?? 'Failed to create invoice', error?.code);
+    return err(error?.message ?? "Couldn't create the invoice. Try again.", error?.code);
   }
 
   revalidatePath('/invoices');
@@ -174,7 +174,7 @@ export async function recordCustomerPayment(
 
   if (error || !data) {
     console.error(`${op} Insert failed:`, { code: error?.code, message: error?.message, projectId: input.projectId });
-    return err(error?.message ?? 'Failed to record payment', error?.code);
+    return err(error?.message ?? "Couldn't record the payment. Try again.", error?.code);
   }
 
   // If linked to an invoice, update the invoice amounts

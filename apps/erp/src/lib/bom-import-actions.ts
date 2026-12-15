@@ -91,7 +91,7 @@ export async function seedBomImports(input: {
       });
       if (insErr) {
         console.error(`${op} Insert failed:`, { code: insErr.code, message: insErr.message, sheet: sheet.sheetName });
-        return err(`Failed to stage "${sheet.sheetName}": ${insErr.message}`, insErr.code);
+        return err(`Couldn't load the sheet "${sheet.sheetName}" for review: ${insErr.message}.`, insErr.code);
       }
       seeded++;
     }

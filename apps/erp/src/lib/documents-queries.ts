@@ -171,7 +171,7 @@ export async function getDocumentsForLead(
       message: error.message,
       timestamp: new Date().toISOString(),
     });
-    return err(`Failed to load documents: ${error.message}`, error.code);
+    return err(`Couldn't load the documents: ${error.message}.`, error.code);
   }
 
   return ok((data ?? []) as DocumentRow[]);
@@ -197,7 +197,7 @@ export async function getDocumentsForProposal(
       message: error.message,
       timestamp: new Date().toISOString(),
     });
-    return err(`Failed to load documents: ${error.message}`, error.code);
+    return err(`Couldn't load the documents: ${error.message}.`, error.code);
   }
 
   return ok((data ?? []) as DocumentRow[]);
@@ -223,7 +223,7 @@ export async function getDocumentsForProject(
       message: error.message,
       timestamp: new Date().toISOString(),
     });
-    return err(`Failed to load documents: ${error.message}`, error.code);
+    return err(`Couldn't load the documents: ${error.message}.`, error.code);
   }
 
   return ok((data ?? []) as DocumentRow[]);

@@ -246,7 +246,7 @@ export async function getLeadTasks(
       message: error.message,
       timestamp: new Date().toISOString(),
     });
-    return err(`Failed to load lead tasks: ${error.message}`, error.code);
+    return err(`Couldn't load the lead's tasks: ${error.message}.`, error.code);
   }
   return ok((data ?? []) as TaskRow[]);
 }

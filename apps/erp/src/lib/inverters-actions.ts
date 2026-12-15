@@ -101,7 +101,7 @@ export async function createInverter(
     if (error?.code === '23505') {
       return err('An inverter with this brand and serial number already exists', error.code);
     }
-    return err(error?.message ?? 'Failed to create inverter', error?.code);
+    return err(error?.message ?? "Couldn't add the inverter. Try again.", error?.code);
   }
 
   revalidatePath('/om/inverters');
@@ -154,7 +154,7 @@ export async function updateInverter(
     if (error?.code === '23505') {
       return err('An inverter with this brand and serial number already exists', error.code);
     }
-    return err(error?.message ?? 'Failed to update inverter', error?.code);
+    return err(error?.message ?? "Couldn't update the inverter. Try again.", error?.code);
   }
 
   revalidatePath('/om/inverters');

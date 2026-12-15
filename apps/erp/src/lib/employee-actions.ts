@@ -108,7 +108,7 @@ export async function createEmployeeAccount(input: CreateEmployeeInput): Promise
     if (authError.message.includes('already been registered')) {
       return err('An account with this email already exists', 'EMAIL_EXISTS');
     }
-    return err(`Failed to create auth account: ${authError.message}`, 'AUTH_CREATE_FAILED');
+    return err(`Couldn't create the employee's login account: ${authError.message}.`, 'AUTH_CREATE_FAILED');
   }
 
   if (!authData.user) {
@@ -302,7 +302,7 @@ export async function deactivateEmployee(employeeId: string): Promise<ActionResu
       reason: empError.message,
       timestamp: new Date().toISOString(),
     });
-    return err(`Failed to deactivate employee: ${empError.message}`, empError.code);
+    return err(`Couldn't deactivate the employee: ${empError.message}.`, empError.code);
   }
 
   // Deactivate profile
