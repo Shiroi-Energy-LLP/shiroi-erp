@@ -13,6 +13,7 @@ import {
   ArrowUpDown, Check, X, Loader2, ClipboardList,
 } from 'lucide-react';
 import { ColumnPicker } from './column-picker';
+import { TableEmptyState, entityLabel, hasActiveFilters } from './table-empty-state';
 import { ViewTabs } from './view-tabs';
 import type { ColumnDef } from './column-config';
 import { fyOptions } from '@/lib/helpers/fiscal-year';
@@ -300,6 +301,16 @@ export function DataTable({
 
   // ── URL helpers ──
 
+  // Pending state for sort, paging and filter changes, so the table never shows
+  // stale rows or "no results" while the next page of data is loading.
+  const [isNavigating, startNavigation] = React.useTransition();
+
+  function pushUrl(params: URLSearchParams) {
+    startNavigation(() => {
+      router.push(`${pathname}?${params.toString()}`);
+    });
+  }
+
   function updateUrl(params: Record<string, string | undefined>) {
     const current = new URLSearchParams(searchParams.toString());
     Object.entries(params).forEach(([key, val]) => {
@@ -307,8 +318,19 @@ export function DataTable({
       else current.delete(key);
     });
     if (!params.page) current.delete('page');
-    router.push(`${pathname}?${current.toString()}`);
+    pushUrl(current);
   }
+
+  function clearFilters() {
+    const kept = new URLSearchParams();
+    for (const key of ['sort', 'dir', 'view']) {
+      const value = searchParams.get(key);
+      if (value) kept.set(key, value);
+    }
+    pushUrl(kept);
+  }
+
+  const isFiltered = hasActiveFilters(new URLSearchParams(searchParams.toString()));
 
   function handleSort(column: ColumnDef) {
     if (!column.sortable || !column.sortKey) return;
@@ -356,7 +378,9 @@ export function DataTable({
       params.view = view.id;
       updateUrl(params);
     } else {
-      router.push(pathname);
+      startNavigation(() => {
+        router.push(pathname);
+      });
       setColumns(initialColumns);
     }
   }
@@ -644,7 +668,14 @@ export function DataTable({
       <div className="flex items-center justify-between px-1 py-2">
         <div className="flex items-center gap-2">
           <span className="text-sm text-n-500">
-            {total.toLocaleString('en-IN')} {entityType}
+            {total.toLocaleString('en-IN')} {entityLabel(entityType, total)}
+          </span>
+          <span role="status" aria-live="polite" className="text-xs text-n-500">
+            {isNavigating ? (
+              <span className="inline-flex items-center gap-1">
+                <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" /> Updating…
+              </span>
+            ) : null}
           </span>
 
           {/* Bulk actions slot */}
@@ -674,7 +705,10 @@ export function DataTable({
           the KPIs + table) and freezes there once the KPIs/Views scroll past. */}
       <Card>
         <CardContent className="p-0">
-          <div className={containedScroll ? undefined : 'overflow-x-auto'}>
+          <div
+            className={`${containedScroll ? '' : 'overflow-x-auto'} transition-opacity ${isNavigating ? 'opacity-60' : ''}`}
+            aria-busy={isNavigating}
+          >
             <table className="w-full caption-bottom text-sm">
               <TableHeader className="sticky top-0 z-10 bg-white shadow-[0_1px_0_0_rgb(229_231_235)]">
                 <TableRow className={entityType === 'leads' ? 'bg-gradient-to-b from-n-50 to-white border-b-2 border-n-200 [&_th]:text-xs [&_th]:font-bold [&_th]:uppercase [&_th]:tracking-[0.08em] [&_th]:text-n-600 [&_th]:h-11' : 'bg-n-100'}>
@@ -688,31 +722,45 @@ export function DataTable({
                       />
                     </TableHead>
                   )}
-                  {visibleColumnDefs.map((col) => (
+                  {visibleColumnDefs.map((col) => {
+                    const canSort = Boolean(col.sortable && col.sortKey);
+                    const isSorted = canSort && sortColumn === col.sortKey;
+                    const sortIcon = canSort ? (
+                      <span className="inline-flex flex-col" aria-hidden="true">
+                        {isSorted ? (
+                          sortDirection === 'asc' ? (
+                            <ChevronUp className="h-3 w-3 text-shiroi-gold-dark" />
+                          ) : (
+                            <ChevronDown className="h-3 w-3 text-shiroi-gold-dark" />
+                          )
+                        ) : (
+                          <ArrowUpDown className="h-3 w-3 opacity-30" />
+                        )}
+                      </span>
+                    ) : null;
+                    return (
                     <TableHead
                       key={col.key}
-                      className={`text-xs font-semibold uppercase tracking-wider text-n-500 ${col.sortable ? 'cursor-pointer select-none hover:text-n-900' : ''}`}
-                      onClick={() => handleSort(col)}
+                      className="text-xs font-semibold uppercase tracking-wider text-n-500"
                       style={col.width ? { width: col.width } : undefined}
+                      aria-sort={isSorted ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
                     >
-                      <div className="flex items-center gap-1">
-                        {col.label}
-                        {col.sortable && col.sortKey && (
-                          <span className="inline-flex flex-col">
-                            {sortColumn === col.sortKey ? (
-                              sortDirection === 'asc' ? (
-                                <ChevronUp className="h-3 w-3 text-shiroi-gold-dark" />
-                              ) : (
-                                <ChevronDown className="h-3 w-3 text-shiroi-gold-dark" />
-                              )
-                            ) : (
-                              <ArrowUpDown className="h-3 w-3 opacity-30" />
-                            )}
-                          </span>
-                        )}
-                      </div>
+                      {canSort ? (
+                        <button
+                          type="button"
+                          onClick={() => handleSort(col)}
+                          className="-mx-1 flex items-center gap-1 rounded px-1 uppercase tracking-wider hover:text-n-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          aria-label={`Sort by ${col.label}`}
+                        >
+                          {col.label}
+                          {sortIcon}
+                        </button>
+                      ) : (
+                        <div className="flex items-center gap-1">{col.label}</div>
+                      )}
                     </TableHead>
-                  ))}
+                    );
+                  })}
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -720,9 +768,15 @@ export function DataTable({
                   <TableRow>
                     <TableCell
                       colSpan={visibleColumnDefs.length + (onSelectionChange ? 1 : 0)}
-                      className="py-12 text-center text-n-400"
+                      className="p-0"
                     >
-                      No {entityType} found.
+                      <TableEmptyState
+                        entityType={entityType}
+                        filtered={isFiltered}
+                        page={page}
+                        onClearFilters={clearFilters}
+                        onFirstPage={() => updateUrl({ page: undefined })}
+                      />
                     </TableCell>
                   </TableRow>
                 ) : (
