@@ -37,7 +37,7 @@ export function LiaisonCreateButton({ projectId }: { projectId: string }) {
     if (result.success) {
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to create application');
+      setError(result.error ?? "Couldn't create the net metering application. Try again.");
     }
   }
 
@@ -90,7 +90,7 @@ export function DiscomStatusForm({
     if (result.success) {
       router.refresh();
     } else {
-      alert(result.error ?? 'Failed to update status');
+      alert(result.error ?? "Couldn't update the application status. Try again.");
     }
   }
 
@@ -143,7 +143,7 @@ export function CeigStatusForm({
     if (result.success) {
       router.refresh();
     } else {
-      alert(result.error ?? 'Failed to update CEIG status');
+      alert(result.error ?? "Couldn't update the CEIG status. Try again.");
     }
   }
 
@@ -189,7 +189,7 @@ export function NetMeterForm({
     if (result.success) {
       router.refresh();
     } else {
-      alert(result.error ?? 'Failed to update');
+      alert(result.error ?? "Couldn't update the net meter installation. Try again.");
     }
   }
 
@@ -227,7 +227,7 @@ export function FollowupForm({ projectId }: { projectId: string }) {
       setNotes('');
       router.refresh();
     } else {
-      alert(result.error ?? 'Failed to record followup');
+      alert(result.error ?? "Couldn't record the follow-up. Try again.");
     }
   }
 

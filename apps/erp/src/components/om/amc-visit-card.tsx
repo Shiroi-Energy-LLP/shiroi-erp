@@ -138,7 +138,7 @@ function DeleteVisitButton({ visitId, visitNumber }: { visitId: string; visitNum
     if (result.success) {
       router.refresh();
     } else {
-      alert(result.error ?? 'Failed to delete visit');
+      alert(result.error ?? "Couldn't delete the visit. Try again.");
     }
   }
 
@@ -184,7 +184,7 @@ function VisitReports({ visitId, contractId, reportPaths, onUploaded }: {
     if (result.success) {
       onUploaded();
     } else {
-      setError(result.error ?? 'Failed to record report');
+      setError(result.error ?? "Couldn't record the visit report. Try again.");
     }
   }
 
@@ -276,7 +276,7 @@ function VisitEditPanel({ visit, employees, onSaved }: {
       notes,
     });
     if (!detail.success) {
-      setError(detail.error ?? 'Failed to save visit details');
+      setError(detail.error ?? "Couldn't save the visit details. Try again.");
       setSaving(false);
       return;
     }
@@ -284,7 +284,7 @@ function VisitEditPanel({ visit, employees, onSaved }: {
     if (status !== visit.status) {
       const res = await updateVisitStatus(visit.id, status);
       if (!res.success) {
-        setError(res.error ?? 'Failed to update status');
+        setError(res.error ?? "Couldn't update the visit status. Try again.");
         setSaving(false);
         return;
       }
@@ -293,7 +293,7 @@ function VisitEditPanel({ visit, employees, onSaved }: {
     if (date !== visit.scheduled_date) {
       const res = await rescheduleVisit({ visitId: visit.id, newDate: date });
       if (!res.success) {
-        setError(res.error ?? 'Failed to reschedule');
+        setError(res.error ?? "Couldn't reschedule the visit. Try again.");
         setSaving(false);
         return;
       }
@@ -302,7 +302,7 @@ function VisitEditPanel({ visit, employees, onSaved }: {
     if (engineer !== (visit.assigned_to || '')) {
       const res = await assignVisitEngineer(visit.id, engineer);
       if (!res.success) {
-        setError(res.error ?? 'Failed to assign engineer');
+        setError(res.error ?? "Couldn't assign the engineer. Try again.");
         setSaving(false);
         return;
       }

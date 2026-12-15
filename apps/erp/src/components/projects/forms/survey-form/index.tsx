@@ -257,7 +257,7 @@ export function SurveyForm({ projectId, existing, onCancel }: SurveyFormProps) {
         router.refresh();
       }
     } else {
-      if (!silent) setError(result.error ?? 'Failed to save survey');
+      if (!silent) setError(result.error ?? "Couldn't save the survey. Try again.");
     }
   }
 

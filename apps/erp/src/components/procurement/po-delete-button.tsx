@@ -19,7 +19,7 @@ export function PoDeleteButton({ poId }: { poId: string }) {
         router.push('/procurement/orders');
       } else {
         console.error('[PoDeleteButton] Failed:', result.error);
-        alert(`Failed to cancel PO: ${result.error}`);
+        alert(`Couldn't cancel the purchase order: ${result.error}.`);
       }
     } catch (err) {
       console.error('[PoDeleteButton] Unexpected error:', err);

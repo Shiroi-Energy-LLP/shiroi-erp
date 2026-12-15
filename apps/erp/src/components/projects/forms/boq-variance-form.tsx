@@ -31,7 +31,7 @@ export function BoqSeedButton({ projectId, hasBomLines, hasVariances }: BoqActio
     if (result.success) {
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to seed BOQ from BOM');
+      setError(result.error ?? "Couldn't fill the BOQ from the BOM. Try again.");
     }
   }
 
@@ -228,7 +228,7 @@ export function BoqAddItemRow({
       setAdding(false);
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to add item');
+      setError(result.error ?? "Couldn't add the BOQ item. Try again.");
     }
   }
 
@@ -769,7 +769,7 @@ export function BoqEditButton({ projectId, item }: { projectId: string; item: Bo
       setOpen(false);
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to save');
+      setError(result.error ?? "Couldn't save the BOQ item. Try again.");
     }
   }
 

@@ -63,7 +63,7 @@ export function AmcVisitTimeline({ visitId, events }: AmcVisitTimelineProps) {
       setFile(null);
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to add update');
+      setError(result.error ?? "Couldn't add the update. Try again.");
     }
   }
 
@@ -75,7 +75,7 @@ export function AmcVisitTimeline({ visitId, events }: AmcVisitTimelineProps) {
     if (result.success) {
       router.refresh();
     } else {
-      alert(result.error ?? 'Failed to delete');
+      alert(result.error ?? "Couldn't delete the update. Try again.");
     }
   }
 

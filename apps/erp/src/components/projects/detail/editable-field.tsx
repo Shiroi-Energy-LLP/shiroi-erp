@@ -106,7 +106,7 @@ export function EditableField({
     setSaving(false);
 
     if (!res.success) {
-      setError(res.error ?? 'Failed to save');
+      setError(res.error ?? "Couldn't save this field. Try again.");
       return;
     }
     setEditing(false);

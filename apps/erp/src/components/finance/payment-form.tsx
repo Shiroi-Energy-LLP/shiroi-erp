@@ -91,7 +91,7 @@ export function PaymentForm({
       if (result.success) {
         onSuccess();
       } else {
-        setError(result.error ?? 'Failed to record payment');
+        setError(result.error ?? "Couldn't record the payment. Try again.");
       }
     });
   };

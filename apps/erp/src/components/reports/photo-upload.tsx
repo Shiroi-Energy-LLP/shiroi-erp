@@ -77,7 +77,7 @@ export function PhotoUpload({ projectId, reportDate, onPhotosChange }: PhotoUplo
 
         if (uploadError) {
           console.error(`${op} Upload failed for ${file.name}:`, uploadError.message);
-          setError(`Failed to upload "${file.name}": ${uploadError.message}`);
+          setError(`Couldn't upload "${file.name}": ${uploadError.message}.`);
           continue;
         }
 

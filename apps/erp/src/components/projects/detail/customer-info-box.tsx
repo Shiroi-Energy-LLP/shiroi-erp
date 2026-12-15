@@ -90,7 +90,7 @@ export function CustomerInfoBox({ projectId, project, primaryContact }: Customer
     setLinking(false);
     const failure = results.find((r) => !r.success);
     if (failure) {
-      setError(failure.error ?? 'Failed to link contact');
+      setError(failure.error ?? "Couldn't link the contact. Try again.");
       return;
     }
     setPickerOpen(false);

@@ -24,7 +24,7 @@ export function DeleteTicketButton({ ticketId, ticketTitle }: DeleteTicketButton
     if (result.success) {
       router.refresh();
     } else {
-      alert(result.error ?? 'Failed to delete ticket');
+      alert(result.error ?? "Couldn't delete the service ticket. Try again.");
     }
   }
 

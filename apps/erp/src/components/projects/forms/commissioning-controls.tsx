@@ -25,7 +25,7 @@ export function CommissioningPdfButton({ projectId }: { projectId: string }) {
       a.click();
       URL.revokeObjectURL(url);
     } catch {
-      alert('Failed to download commissioning report PDF.');
+      alert("Couldn't download the commissioning report PDF. Try again.");
     } finally {
       setDownloading(false);
     }
@@ -73,7 +73,7 @@ export function FinalizeButton({
     if (result.success) {
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to finalize');
+      setError(result.error ?? "Couldn't finalize the commissioning report. Try again.");
     }
   }
 

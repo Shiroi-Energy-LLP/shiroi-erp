@@ -81,7 +81,7 @@ export function ProjectsTableWrapper({
     setBulkBusy(false);
 
     if (!res.success) {
-      setBulkError(res.error ?? 'Failed to update');
+      setBulkError(res.error ?? "Couldn't update the status of the selected projects. Try again.");
       return;
     }
     setSelectedIds([]);

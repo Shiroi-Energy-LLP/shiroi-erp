@@ -62,9 +62,9 @@ export function ContactForm({ contact }: ContactFormProps) {
         router.push(`/contacts/${contact!.id}`);
         router.refresh();
       } else {
-        const errMsg = res.error ?? 'Failed to update contact';
+        const errMsg = res.error ?? "Couldn't update the contact. Try again.";
         setError(errMsg);
-        addToast({ variant: 'destructive', title: 'Failed to save contact', description: errMsg });
+        addToast({ variant: 'destructive', title: "Couldn't save the contact.", description: errMsg });
       }
     } else {
       const res = await createContact({
@@ -83,9 +83,9 @@ export function ContactForm({ contact }: ContactFormProps) {
         addToast({ variant: 'success', title: 'Contact saved', description: 'The contact has been saved successfully.' });
         router.push(`/contacts/${res.data.contactId}`);
       } else {
-        const errMsg = res.error ?? 'Failed to create contact';
+        const errMsg = res.error ?? "Couldn't create the contact. Try again.";
         setError(errMsg);
-        addToast({ variant: 'destructive', title: 'Failed to save contact', description: errMsg });
+        addToast({ variant: 'destructive', title: "Couldn't save the contact.", description: errMsg });
       }
     }
   }

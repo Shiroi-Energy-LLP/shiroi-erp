@@ -47,7 +47,7 @@ export function AdvanceStatusButton({ projectId, currentStatus }: AdvanceStatusB
     if (result.success) {
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to advance status');
+      setError(result.error ?? "Couldn't move the project to the next status. Try again.");
     }
   }
 

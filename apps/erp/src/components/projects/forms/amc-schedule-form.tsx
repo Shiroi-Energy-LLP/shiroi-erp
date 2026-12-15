@@ -47,7 +47,7 @@ export function AmcScheduleForm({ projectId, commissionedDate }: AmcScheduleForm
       setShowForm(false);
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to create AMC schedule');
+      setError(result.error ?? "Couldn't create the AMC schedule. Try again.");
     }
   }
 

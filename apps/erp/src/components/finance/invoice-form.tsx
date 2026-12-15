@@ -75,7 +75,7 @@ export function InvoiceForm({
       if (result.success) {
         onSuccess(result.data.invoiceNumber);
       } else {
-        setError(result.error ?? 'Failed to create invoice');
+        setError(result.error ?? "Couldn't create the invoice. Try again.");
       }
     });
   };

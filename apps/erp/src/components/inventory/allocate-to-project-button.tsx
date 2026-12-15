@@ -54,7 +54,7 @@ export function AllocateToProjectButton({
     setSaving(false);
 
     if (!result.success) {
-      setError(result.error ?? 'Failed to allocate');
+      setError(result.error ?? "Couldn't allocate the piece to the project. Try again.");
       return;
     }
     setOpen(false);

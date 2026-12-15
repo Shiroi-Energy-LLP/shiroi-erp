@@ -57,7 +57,7 @@ export function TaskWorkLog({ taskId }: { taskId: string }) {
       setLogs(data as WorkLogEntry[]);
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to add log');
+      setError(result.error ?? "Couldn't add the work log entry. Try again.");
     }
   }
 

@@ -83,7 +83,7 @@ export function CreateAmcDialog({ employees }: CreateAmcDialogProps) {
       setAmcAmount('');
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to create AMC');
+      setError(result.error ?? "Couldn't create the AMC. Try again.");
     }
   }
 
@@ -94,7 +94,7 @@ export function CreateAmcDialog({ employees }: CreateAmcDialogProps) {
       setProjectsLoading(true);
       Promise.all([getCommissionedProjects(), getAllProjectsForAmc()])
         .then(([comm, all]) => { setCommissionedProjects(comm); setAllProjects(all); })
-        .catch(() => setError('Failed to load projects. Close and reopen to retry.'))
+        .catch(() => setError("Couldn't load the projects. Close this window and open it again to retry."))
         .finally(() => setProjectsLoading(false));
     }
   }

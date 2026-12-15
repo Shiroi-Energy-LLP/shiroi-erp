@@ -79,7 +79,7 @@ export function BomInlineAddRow({
       setAdding(false);
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to add line');
+      setError(result.error ?? "Couldn't add the BOM line. Try again.");
     }
   }
 
@@ -245,7 +245,7 @@ export function BoiLockButton({ projectId, isLocked }: { projectId: string; isLo
       const result = await unlockBoi({ projectId });
       setLoading(false);
       if (result.success) router.refresh();
-      else setError(result.error ?? 'Failed to unlock');
+      else setError(result.error ?? "Couldn't unlock the BOI. Try again.");
     } else {
       if (!confirm('Submit and lock BOI? Items will not be editable after submission.')) return;
       setLoading(true);
@@ -253,7 +253,7 @@ export function BoiLockButton({ projectId, isLocked }: { projectId: string; isLo
       const result = await lockBoi({ projectId });
       setLoading(false);
       if (result.success) router.refresh();
-      else setError(result.error ?? 'Failed to submit');
+      else setError(result.error ?? "Couldn't submit the BOI. Try again.");
     }
   }
 
@@ -332,7 +332,7 @@ export function BoiInlineAddRow({
       setAdding(false);
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to add item');
+      setError(result.error ?? "Couldn't add the BOI item. Try again.");
     }
   }
 
@@ -473,7 +473,7 @@ export function BoiSubmitButton({ projectId, boiId }: { projectId: string; boiId
     const result = await submitBoiVersion({ projectId, boiId });
     setLoading(false);
     if (result.success) router.refresh();
-    else setError(result.error ?? 'Failed to submit');
+    else setError(result.error ?? "Couldn't submit the BOI for review. Try again.");
   }
 
   return (
@@ -499,7 +499,7 @@ export function BoiApproveButton({ projectId, boiId }: { projectId: string; boiI
     const result = await approveBoiVersion({ projectId, boiId });
     setLoading(false);
     if (result.success) router.refresh();
-    else setError(result.error ?? 'Failed to approve');
+    else setError(result.error ?? "Couldn't approve the BOI. Try again.");
   }
 
   return (
@@ -526,7 +526,7 @@ export function BoiLockVersionButton({ projectId, boiId, isLocked }: { projectId
       const result = await unlockBoiVersion({ projectId, boiId });
       setLoading(false);
       if (result.success) router.refresh();
-      else setError(result.error ?? 'Failed to unlock');
+      else setError(result.error ?? "Couldn't unlock the BOI. Try again.");
     } else {
       if (!confirm('Lock this BOI? No further edits will be allowed.')) return;
       setLoading(true);
@@ -534,7 +534,7 @@ export function BoiLockVersionButton({ projectId, boiId, isLocked }: { projectId
       const result = await lockBoiVersion({ projectId, boiId });
       setLoading(false);
       if (result.success) router.refresh();
-      else setError(result.error ?? 'Failed to lock');
+      else setError(result.error ?? "Couldn't lock the BOI. Try again.");
     }
   }
 
@@ -560,7 +560,7 @@ export function CreateNewBoiButton({ projectId }: { projectId: string }) {
     const result = await createBoiVersion({ projectId });
     setLoading(false);
     if (result.success) router.refresh();
-    else setError(result.error ?? 'Failed to create BOI');
+    else setError(result.error ?? "Couldn't create the BOI. Try again.");
   }
 
   return (
@@ -628,7 +628,7 @@ export function BoiEditButton({ projectId, item, units: unitsProp }: { projectId
       setOpen(false);
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to save');
+      setError(result.error ?? "Couldn't save the BOI item. Try again.");
     }
   }
 

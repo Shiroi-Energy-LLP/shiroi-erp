@@ -423,7 +423,7 @@ export function DataTable({
           return next;
         });
       }
-      setEditError(result.error ?? 'Failed to save');
+      setEditError(result.error ?? "Couldn't save the change. Try again.");
       setTimeout(() => setEditError(null), 3000);
     }
     // On success the overlay persists until the revalidated `data` arrives, then clears.

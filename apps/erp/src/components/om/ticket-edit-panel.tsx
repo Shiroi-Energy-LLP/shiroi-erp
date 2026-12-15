@@ -70,7 +70,7 @@ export function TicketEditPanel({ ticket, employees, projects }: TicketEditPanel
       router.refresh();
       setTimeout(() => setSaved(false), 2500);
     } else {
-      setError(result.error ?? 'Failed to update ticket');
+      setError(result.error ?? "Couldn't update the service ticket. Try again.");
     }
   }
 

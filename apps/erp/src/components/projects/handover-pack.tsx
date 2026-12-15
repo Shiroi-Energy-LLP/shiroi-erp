@@ -44,7 +44,7 @@ export function HandoverPack({ projectId, existingPack }: HandoverPackProps) {
     if (res.success) {
       router.refresh();
     } else {
-      setError(res.error ?? 'Failed to generate');
+      setError(res.error ?? "Couldn't generate the handover pack. Try again.");
     }
   }
 

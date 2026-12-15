@@ -62,7 +62,7 @@ export function TicketTimeline({ ticketId, events }: TicketTimelineProps) {
       setFile(null);
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to add update');
+      setError(result.error ?? "Couldn't add the update. Try again.");
     }
   }
 
@@ -74,7 +74,7 @@ export function TicketTimeline({ ticketId, events }: TicketTimelineProps) {
     if (result.success) {
       router.refresh();
     } else {
-      alert(result.error ?? 'Failed to delete');
+      alert(result.error ?? "Couldn't delete the update. Try again.");
     }
   }
 

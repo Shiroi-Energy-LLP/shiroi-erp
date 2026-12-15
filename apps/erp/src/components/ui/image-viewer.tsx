@@ -118,7 +118,7 @@ export function ImageViewer({ images, initialIndex, open, onOpenChange }: ImageV
               draggable={false}
             />
           ) : (
-            <p className="text-white/60 text-sm">Failed to load image</p>
+            <p className="text-white/60 text-sm">Couldn&apos;t load this image.</p>
           )}
 
           {/* Next arrow */}

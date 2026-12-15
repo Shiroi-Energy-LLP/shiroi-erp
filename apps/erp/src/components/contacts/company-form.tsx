@@ -74,9 +74,9 @@ export function CompanyForm({ company }: CompanyFormProps) {
         router.push(`/companies/${company!.id}`);
         router.refresh();
       } else {
-        const errMsg = res.error ?? 'Failed to update company';
+        const errMsg = res.error ?? "Couldn't update the company. Try again.";
         setError(errMsg);
-        addToast({ variant: 'destructive', title: 'Failed to save company', description: errMsg });
+        addToast({ variant: 'destructive', title: "Couldn't save the company.", description: errMsg });
       }
     } else {
       const res = await createCompany({
@@ -98,9 +98,9 @@ export function CompanyForm({ company }: CompanyFormProps) {
         addToast({ variant: 'success', title: 'Company saved', description: 'The company has been saved successfully.' });
         router.push(`/companies/${res.data.companyId}`);
       } else {
-        const errMsg = res.error ?? 'Failed to create company';
+        const errMsg = res.error ?? "Couldn't create the company. Try again.";
         setError(errMsg);
-        addToast({ variant: 'destructive', title: 'Failed to save company', description: errMsg });
+        addToast({ variant: 'destructive', title: "Couldn't save the company.", description: errMsg });
       }
     }
   }

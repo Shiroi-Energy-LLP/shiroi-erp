@@ -109,7 +109,7 @@ export async function DocumentsTab({ projectId, leadId }: DocumentsTabProps) {
         <CardContent>
           {!docsResult.success && (
             <div className="text-xs text-red-600 mb-2">
-              Failed to load documents: {docsResult.error}
+              {docsResult.error}
             </div>
           )}
           <DocumentList documents={indexedDocuments} canDelete={canDeleteDocuments} />

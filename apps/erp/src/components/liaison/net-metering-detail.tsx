@@ -81,7 +81,7 @@ export function NetMeteringDetail({ projectId, application, ceigRequired }: NetM
     if (res.success) {
       router.refresh();
     } else {
-      setError(res.error ?? 'Failed to update');
+      setError(res.error ?? "Couldn't update the CEIG details. Try again.");
     }
   }
 
@@ -103,7 +103,7 @@ export function NetMeteringDetail({ projectId, application, ceigRequired }: NetM
     if (res.success) {
       router.refresh();
     } else {
-      setError(res.error ?? 'Failed to update');
+      setError(res.error ?? "Couldn't update the DISCOM application. Try again.");
     }
   }
 
@@ -124,7 +124,7 @@ export function NetMeteringDetail({ projectId, application, ceigRequired }: NetM
     if (res.success) {
       router.refresh();
     } else {
-      setError(res.error ?? 'Failed to update');
+      setError(res.error ?? "Couldn't update the net meter installation. Try again.");
     }
   }
 
@@ -139,7 +139,7 @@ export function NetMeteringDetail({ projectId, application, ceigRequired }: NetM
     if (res.success) {
       router.refresh();
     } else {
-      setError(res.error ?? 'Failed to record followup');
+      setError(res.error ?? "Couldn't record the follow-up. Try again.");
     }
   }
 

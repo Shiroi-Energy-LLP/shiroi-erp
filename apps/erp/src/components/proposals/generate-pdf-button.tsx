@@ -29,7 +29,7 @@ export function GeneratePDFButton({ proposalId }: GeneratePDFButtonProps) {
 
       const data: { error?: string; signedUrl?: string | null } = await res.json();
       if (!res.ok) {
-        setError(data.error ?? 'Failed to generate PDF');
+        setError(data.error ?? "Couldn't generate the proposal PDF. Try again.");
         return;
       }
 

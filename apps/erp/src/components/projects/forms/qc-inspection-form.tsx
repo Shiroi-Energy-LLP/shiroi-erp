@@ -147,7 +147,7 @@ export function QcInspectionForm({ projectId, systemType, projectInfo, existingD
       setShowForm(false);
       router.refresh();
     } else {
-      setError(res.error ?? 'Failed to submit QC inspection');
+      setError(res.error ?? "Couldn't submit the QC inspection. Try again.");
     }
   }
 

@@ -29,7 +29,7 @@ export function LeaveActionButtons({ requestId, mode }: LeaveActionButtonsProps)
     const result = await approveLeaveRequest(requestId);
     setLoading(null);
     if (!result.success) {
-      addToast({ variant: 'destructive', title: 'Failed to approve', description: result.error });
+      addToast({ variant: 'destructive', title: "Couldn't approve the leave request.", description: result.error });
       return;
     }
     addToast({ variant: 'success', title: 'Leave approved', description: 'Leave request has been approved and balance updated.' });
@@ -42,7 +42,7 @@ export function LeaveActionButtons({ requestId, mode }: LeaveActionButtonsProps)
     const result = await rejectLeaveRequest(requestId, rejectReason);
     setLoading(null);
     if (!result.success) {
-      addToast({ variant: 'destructive', title: 'Failed to reject', description: result.error });
+      addToast({ variant: 'destructive', title: "Couldn't reject the leave request.", description: result.error });
       return;
     }
     addToast({ variant: 'success', title: 'Leave rejected', description: 'Leave request has been rejected.' });
@@ -56,7 +56,7 @@ export function LeaveActionButtons({ requestId, mode }: LeaveActionButtonsProps)
     const result = await cancelLeaveRequest(requestId);
     setLoading(null);
     if (!result.success) {
-      addToast({ variant: 'destructive', title: 'Failed to cancel', description: result.error });
+      addToast({ variant: 'destructive', title: "Couldn't cancel the leave request.", description: result.error });
       return;
     }
     addToast({ variant: 'success', title: 'Leave cancelled', description: 'Leave request has been cancelled.' });

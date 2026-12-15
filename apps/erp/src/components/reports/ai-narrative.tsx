@@ -38,7 +38,7 @@ export function AINarrative({ reportId, projectId, existingNarrative, generatedA
       setNarrative(res.data.narrative);
       setLastGenerated(new Date().toISOString());
     } else {
-      setError(res.success ? 'Failed to generate narrative' : res.error);
+      setError(res.success ? "Couldn't generate the narrative. Try again." : res.error);
     }
   }
 

@@ -53,7 +53,7 @@ export function EditTaskDialog({ task, employees, projectLabel }: EditTaskDialog
       setOpen(false);
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to update task');
+      setError(result.error ?? "Couldn't update the task. Try again.");
     }
   }
 

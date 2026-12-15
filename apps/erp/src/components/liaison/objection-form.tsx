@@ -64,7 +64,7 @@ export function ObjectionForm({ projectId, netMeteringId }: ObjectionFormProps) 
       formRef.current?.reset();
       router.refresh();
     } else {
-      setError(res.error ?? 'Failed to record objection');
+      setError(res.error ?? "Couldn't record the objection. Try again.");
     }
   }
 

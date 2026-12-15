@@ -29,7 +29,7 @@ export function EndRoleButton({ roleId, roleTitle, companyName }: EndRoleButtonP
     const r = await endContactCompanyRole(roleId);
     setBusy(false);
     if (!r.success) {
-      alert(`Failed to end role: ${r.error}`);
+      alert(`Couldn't end the role: ${r.error}.`);
       return;
     }
     router.refresh();

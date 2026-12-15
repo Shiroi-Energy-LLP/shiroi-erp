@@ -51,7 +51,7 @@ export function DriveFolderButton({
     if (!result.success) {
       addToast({
         variant: 'destructive',
-        title: 'Failed to request Drive folder',
+        title: "Couldn't request the Drive folder.",
         description: result.error,
       });
       return;

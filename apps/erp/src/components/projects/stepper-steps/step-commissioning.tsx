@@ -29,8 +29,8 @@ export async function StepCommissioning({ projectId }: StepCommissioningProps) {
     return (
       <div className="flex flex-col items-center justify-center py-16">
         <Zap className="w-12 h-12 text-red-400 opacity-50 mb-3" />
-        <h3 className="text-sm font-semibold text-n-700 mb-1">Failed to Load</h3>
-        <p className="text-xs text-n-500">Could not load commissioning data. Please refresh the page.</p>
+        <h3 className="text-sm font-semibold text-n-700 mb-1">Couldn&apos;t load the commissioning details.</h3>
+        <p className="text-xs text-n-500">Refresh the page to try again.</p>
       </div>
     );
   }

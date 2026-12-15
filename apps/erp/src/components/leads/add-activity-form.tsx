@@ -76,8 +76,8 @@ export function AddActivityForm({ leadId }: AddActivityFormProps) {
       });
 
       if (!result.success) {
-        setError(`Failed to add activity: ${result.error}`);
-        addToast({ variant: 'destructive', title: 'Failed to add activity', description: result.error });
+        setError(`Couldn't add the activity: ${result.error}.`);
+        addToast({ variant: 'destructive', title: "Couldn't add the activity.", description: result.error });
         return;
       }
 

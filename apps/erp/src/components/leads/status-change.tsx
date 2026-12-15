@@ -102,7 +102,7 @@ export function StatusChange({ leadId, currentStatus, currentExpectedCloseDate }
 
     if (updateError) {
       console.error(`${op} Update failed:`, { code: updateError.code, message: updateError.message, leadId });
-      setError(`Failed to update status: ${updateError.message}`);
+      setError(`Couldn't update the lead status: ${updateError.message}.`);
       return;
     }
 
