@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { Button, Card, CardContent, CardHeader, CardTitle, Select, Badge } from '@repo/ui';
+import { Button, Card, CardContent, CardHeader, CardTitle, Select, Badge, useConfirm } from '@repo/ui';
 import { Handshake, X } from 'lucide-react';
 import { assignPartnerToLead, unassignPartnerFromLead } from '@/lib/partners-actions';
 import { formatINR } from '@repo/ui/formatters';
@@ -57,6 +57,7 @@ export function ConsultantPicker({
   const [isPending, startTransition] = React.useTransition();
   const [selectedPartnerId, setSelectedPartnerId] = React.useState<string>('');
   const [error, setError] = React.useState<string | null>(null);
+  const confirm = useConfirm();
 
   function handleAssign() {
     if (!selectedPartnerId) {
@@ -74,11 +75,15 @@ export function ConsultantPicker({
     });
   }
 
-  function handleUnassign() {
+  async function handleUnassign() {
     if (
-      !confirm(
-        'Unassign this consultant? The locked commission amount will be cleared. You can reassign a different partner.',
-      )
+      !(await confirm({
+        title: 'Unassign this consultant?',
+        description:
+          'The locked commission amount is cleared. You can assign a different partner afterwards.',
+        confirmLabel: 'Unassign consultant',
+        destructive: true,
+      }))
     )
       return;
     setError(null);

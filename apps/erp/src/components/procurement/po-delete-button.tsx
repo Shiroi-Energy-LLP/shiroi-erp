@@ -1,17 +1,25 @@
 'use client';
 
 import * as React from 'react';
-import { Button } from '@repo/ui';
+import { Button, useConfirm } from '@repo/ui';
 import { Trash2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { deletePoSoft } from '@/lib/po-actions';
 
 export function PoDeleteButton({ poId }: { poId: string }) {
   const [loading, setLoading] = React.useState(false);
+  const confirm = useConfirm();
   const router = useRouter();
 
   async function handleDelete() {
-    if (!window.confirm('Cancel this purchase order? This action cannot be undone.')) return;
+    const ok = await confirm({
+      title: 'Cancel this purchase order?',
+      description: 'The purchase order is cancelled. This cannot be undone.',
+      confirmLabel: 'Cancel order',
+      cancelLabel: 'Keep order',
+      destructive: true,
+    });
+    if (!ok) return;
     setLoading(true);
     try {
       const result = await deletePoSoft(poId);

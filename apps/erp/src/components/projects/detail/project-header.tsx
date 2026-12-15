@@ -3,6 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { useConfirm } from '@repo/ui';
 import { setProjectStatus } from '@/lib/project-detail-actions';
 import { PROJECT_STATUS_LABELS } from '@/components/projects/project-status-badge';
 import { formatINR } from '@repo/ui/formatters';
@@ -52,14 +53,17 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
   const router = useRouter();
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const confirm = useConfirm();
 
   async function handleStatusChange(e: React.ChangeEvent<HTMLSelectElement>) {
     const newStatus = e.target.value as ProjectStatus;
     if (newStatus === project.status) return;
 
-    const ok = window.confirm(
-      `Change status to "${PROJECT_STATUS_LABELS[newStatus]}"?`,
-    );
+    const ok = await confirm({
+      title: 'Change the project status?',
+      description: `This project will move to "${PROJECT_STATUS_LABELS[newStatus]}". You can change it again afterwards.`,
+      confirmLabel: 'Change status',
+    });
     if (!ok) {
       // Reset the select by forcing re-render — parent will pass old value back
       router.refresh();

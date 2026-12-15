@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { Button } from '@repo/ui';
+import { Button, useConfirm } from '@repo/ui';
 import { Trash2 } from 'lucide-react';
 import { deleteServiceTicket } from '@/lib/service-ticket-actions';
 
@@ -14,10 +14,17 @@ interface DeleteTicketButtonProps {
 export function DeleteTicketButton({ ticketId, ticketTitle }: DeleteTicketButtonProps) {
   const router = useRouter();
   const [deleting, setDeleting] = React.useState(false);
+  const confirm = useConfirm();
 
   async function handleDelete() {
     const label = ticketTitle ? `"${ticketTitle}"` : 'this ticket';
-    if (!confirm(`Delete ${label}? This permanently removes the ticket, its timeline, and attachments. This cannot be undone.`)) return;
+    const ok = await confirm({
+      title: `Delete ${label}?`,
+      description: 'This permanently removes the ticket, its timeline and its attachments. This cannot be undone.',
+      confirmLabel: 'Delete ticket',
+      destructive: true,
+    });
+    if (!ok) return;
     setDeleting(true);
     const result = await deleteServiceTicket(ticketId);
     setDeleting(false);

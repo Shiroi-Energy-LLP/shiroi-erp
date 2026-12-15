@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { Button } from '@repo/ui';
+import { Button, useConfirm } from '@repo/ui';
 import { createProjectFromLead } from '@/lib/create-project-from-lead-actions';
 
 /**
@@ -19,13 +19,17 @@ export function CreateProjectFromLeadButton({ leadId }: { leadId: string }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const confirm = useConfirm();
 
-  function handleClick() {
+  async function handleClick() {
     setError(null);
     if (
-      !window.confirm(
-        'Create a project for this lead? It will be assigned to the current default PM (Manivel).',
-      )
+      !(await confirm({
+        title: 'Create a project for this lead?',
+        description:
+          'A new project is created from this lead and assigned to the current default PM (Manivel).',
+        confirmLabel: 'Create project',
+      }))
     ) {
       return;
     }

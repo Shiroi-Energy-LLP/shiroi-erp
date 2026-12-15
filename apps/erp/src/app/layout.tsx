@@ -1,6 +1,6 @@
 import './globals.css';
 import { Archivo, IBM_Plex_Sans, Rajdhani } from 'next/font/google';
-import { ToastProvider } from '@repo/ui';
+import { ConfirmProvider, ToastProvider } from '@repo/ui';
 
 const archivo = Archivo({
   subsets: ['latin'],
@@ -36,7 +36,9 @@ export default function RootLayout({
         className={`${archivo.variable} ${ibmPlexSans.variable} ${rajdhani.variable} font-sans antialiased`}
         suppressHydrationWarning
       >
-        <ToastProvider>{children}</ToastProvider>
+        <ToastProvider>
+          <ConfirmProvider>{children}</ConfirmProvider>
+        </ToastProvider>
       </body>
     </html>
   );

@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { Button, Input, Select } from '@repo/ui';
+import { Button, Input, Select, useConfirm } from '@repo/ui';
 import { Plus, Trash2, Save, X, Pencil, History } from 'lucide-react';
 import { addBomLine, deleteBomLine, lockBoi, unlockBoi, addBoqItem, deleteBoqItem, submitBoiVersion, approveBoiVersion, lockBoiVersion, unlockBoiVersion, createBoiVersion, updateBoiItem, getBoiItemHistory } from '@/lib/project-step-actions';
 import { Lock, Unlock, Send, CheckCircle, PlusCircle } from 'lucide-react';
@@ -206,9 +206,16 @@ export function BomInlineAddRow({
 export function BomDeleteButton({ projectId, lineId, label }: { projectId: string; lineId: string; label: string }) {
   const router = useRouter();
   const [deleting, setDeleting] = React.useState(false);
+  const confirm = useConfirm();
 
   async function handleDelete() {
-    if (!confirm(`Delete "${label}"?`)) return;
+    const ok = await confirm({
+      title: `Delete "${label}" from the BOM?`,
+      description: 'The line is removed from the bill of materials. This cannot be undone.',
+      confirmLabel: 'Delete line',
+      destructive: true,
+    });
+    if (!ok) return;
     setDeleting(true);
     const result = await deleteBomLine({ projectId, lineId });
     setDeleting(false);
@@ -236,10 +243,16 @@ export function BoiLockButton({ projectId, isLocked }: { projectId: string; isLo
   const router = useRouter();
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const confirm = useConfirm();
 
   async function handleToggle() {
     if (isLocked) {
-      if (!confirm('Unlock BOI for editing? This will allow changes to the item list.')) return;
+      const ok = await confirm({
+        title: 'Unlock the BOI for editing?',
+        description: 'The item list can be changed again.',
+        confirmLabel: 'Unlock BOI',
+      });
+      if (!ok) return;
       setLoading(true);
       setError(null);
       const result = await unlockBoi({ projectId });
@@ -247,7 +260,12 @@ export function BoiLockButton({ projectId, isLocked }: { projectId: string; isLo
       if (result.success) router.refresh();
       else setError(result.error ?? 'Failed to unlock');
     } else {
-      if (!confirm('Submit and lock BOI? Items will not be editable after submission.')) return;
+      const ok = await confirm({
+        title: 'Submit and lock the BOI?',
+        description: 'Items can’t be edited after it is submitted.',
+        confirmLabel: 'Submit and lock',
+      });
+      if (!ok) return;
       setLoading(true);
       setError(null);
       const result = await lockBoi({ projectId });
@@ -437,9 +455,16 @@ export function BoiInlineAddRow({
 export function BoiDeleteButton({ projectId, itemId, label }: { projectId: string; itemId: string; label: string }) {
   const router = useRouter();
   const [deleting, setDeleting] = React.useState(false);
+  const confirm = useConfirm();
 
   async function handleDelete() {
-    if (!confirm(`Delete "${label}"?`)) return;
+    const ok = await confirm({
+      title: `Delete "${label}" from the BOI?`,
+      description: 'The item is removed from this project. This cannot be undone.',
+      confirmLabel: 'Delete item',
+      destructive: true,
+    });
+    if (!ok) return;
     setDeleting(true);
     const result = await deleteBoqItem({ projectId, itemId });
     setDeleting(false);
@@ -465,9 +490,15 @@ export function BoiSubmitButton({ projectId, boiId }: { projectId: string; boiId
   const router = useRouter();
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const confirm = useConfirm();
 
   async function handleSubmit() {
-    if (!confirm('Submit this BOI for PM review? Items will not be editable until approved.')) return;
+    const ok = await confirm({
+      title: 'Submit this BOI for PM review?',
+      description: 'Items can’t be edited until the PM approves it.',
+      confirmLabel: 'Submit for review',
+    });
+    if (!ok) return;
     setLoading(true);
     setError(null);
     const result = await submitBoiVersion({ projectId, boiId });
@@ -491,9 +522,15 @@ export function BoiApproveButton({ projectId, boiId }: { projectId: string; boiI
   const router = useRouter();
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const confirm = useConfirm();
 
   async function handleApprove() {
-    if (!confirm('Approve this BOI? It will become available in the BOQ module.')) return;
+    const ok = await confirm({
+      title: 'Approve this BOI?',
+      description: 'It becomes available in the BOQ module.',
+      confirmLabel: 'Approve BOI',
+    });
+    if (!ok) return;
     setLoading(true);
     setError(null);
     const result = await approveBoiVersion({ projectId, boiId });
@@ -517,10 +554,16 @@ export function BoiLockVersionButton({ projectId, boiId, isLocked }: { projectId
   const router = useRouter();
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const confirm = useConfirm();
 
   async function handleToggle() {
     if (isLocked) {
-      if (!confirm('Unlock this BOI for corrections? It will revert to approved status.')) return;
+      const ok = await confirm({
+        title: 'Unlock this BOI for corrections?',
+        description: 'It goes back to approved status so corrections can be made.',
+        confirmLabel: 'Unlock BOI',
+      });
+      if (!ok) return;
       setLoading(true);
       setError(null);
       const result = await unlockBoiVersion({ projectId, boiId });
@@ -528,7 +571,12 @@ export function BoiLockVersionButton({ projectId, boiId, isLocked }: { projectId
       if (result.success) router.refresh();
       else setError(result.error ?? 'Failed to unlock');
     } else {
-      if (!confirm('Lock this BOI? No further edits will be allowed.')) return;
+      const ok = await confirm({
+        title: 'Lock this BOI?',
+        description: 'No further edits will be allowed.',
+        confirmLabel: 'Lock BOI',
+      });
+      if (!ok) return;
       setLoading(true);
       setError(null);
       const result = await lockBoiVersion({ projectId, boiId });

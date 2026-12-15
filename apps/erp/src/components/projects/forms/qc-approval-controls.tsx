@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { Button } from '@repo/ui';
+import { Button, useConfirm } from '@repo/ui';
 import { Check, RotateCcw, FileText } from 'lucide-react';
 import { approveQcInspection, requestQcRework } from '@/lib/project-step-actions';
 
@@ -18,9 +18,16 @@ export function QcApprovalControls({
   const router = useRouter();
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const confirm = useConfirm();
 
   async function handleApprove() {
-    if (!confirm('Approve this QC inspection?\nThis will lock the checklist and generate a PDF report.'))
+    if (
+      !(await confirm({
+        title: 'Approve this QC inspection?',
+        description: 'The checklist is locked and a PDF report is generated.',
+        confirmLabel: 'Approve inspection',
+      }))
+    )
       return;
     setLoading(true);
     setError(null);
@@ -31,7 +38,14 @@ export function QcApprovalControls({
   }
 
   async function handleRework() {
-    if (!confirm('Request rework?\nThe inspector will need to redo the QC inspection.')) return;
+    if (
+      !(await confirm({
+        title: 'Request rework on this QC inspection?',
+        description: 'The inspector will need to redo the QC inspection.',
+        confirmLabel: 'Request rework',
+      }))
+    )
+      return;
     setLoading(true);
     setError(null);
     const result = await requestQcRework({ projectId, inspectionId });

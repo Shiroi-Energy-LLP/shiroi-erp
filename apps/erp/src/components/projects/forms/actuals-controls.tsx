@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { Button, Input } from '@repo/ui';
+import { Button, Input, useConfirm } from '@repo/ui';
 import { Lock, Unlock, Check } from 'lucide-react';
 import { lockProjectActuals, unlockProjectActuals, updateBoqItemQuantity } from '@/lib/project-step-actions';
 
@@ -22,10 +22,16 @@ export function ActualsLockButton({
   const router = useRouter();
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const confirm = useConfirm();
 
   async function handleToggle() {
     if (isLocked) {
-      if (!confirm('Unlock project actuals? This will allow editing BOQ quantities and site expenses.')) return;
+      const ok = await confirm({
+        title: 'Unlock the project actuals?',
+        description: 'BOQ quantities and site expenses can be edited again. You can lock them again afterwards.',
+        confirmLabel: 'Unlock actuals',
+      });
+      if (!ok) return;
       setLoading(true);
       setError(null);
       const result = await unlockProjectActuals({ projectId });
@@ -36,11 +42,13 @@ export function ActualsLockButton({
         setError(result.error ?? 'Failed to unlock');
       }
     } else {
-      if (!confirm(
-        'Lock project actuals?\n\n' +
-        'This will make BOI, BOQ, and Actuals read-only.\n' +
-        'Only the Project Manager can unlock later if corrections are needed.'
-      )) return;
+      const ok = await confirm({
+        title: 'Lock the project actuals?',
+        description:
+          'The BOI, BOQ and actuals become read-only. Only the Project Manager can unlock them later if corrections are needed.',
+        confirmLabel: 'Lock actuals',
+      });
+      if (!ok) return;
       setLoading(true);
       setError(null);
       const result = await lockProjectActuals({ projectId });

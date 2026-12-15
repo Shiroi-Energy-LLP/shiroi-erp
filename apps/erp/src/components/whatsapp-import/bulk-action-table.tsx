@@ -11,7 +11,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Button } from '@repo/ui';
+import { Button, useConfirm } from '@repo/ui';
 import { Check, X } from 'lucide-react';
 import { batchApproveQueueItems, batchRejectQueueItems } from '@/lib/whatsapp-import-actions';
 import { WHATSAPP_PROFILE_LABELS as PROFILE_LABELS } from '@/lib/label-constants';
@@ -81,6 +81,7 @@ export function BulkActionTable({ items, status }: BulkActionTableProps) {
   const [selected, setSelected] = React.useState<Set<string>>(new Set());
   const [busy, setBusy] = React.useState<null | 'approve' | 'reject'>(null);
   const [message, setMessage] = React.useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+  const confirm = useConfirm();
 
   // Only pending items are eligible for bulk approve/reject.
   const canBulkAct = status === 'pending';
@@ -114,7 +115,12 @@ export function BulkActionTable({ items, status }: BulkActionTableProps) {
 
   async function handleApprove() {
     if (selectedCount === 0) return;
-    if (!confirm(`Approve ${selectedCount} item${selectedCount === 1 ? '' : 's'}?`)) return;
+    const ok = await confirm({
+      title: `Approve ${selectedCount} item${selectedCount === 1 ? '' : 's'}?`,
+      description: 'The selected items in the review queue are approved and applied to the ERP.',
+      confirmLabel: 'Approve',
+    });
+    if (!ok) return;
 
     setBusy('approve');
     setMessage(null);

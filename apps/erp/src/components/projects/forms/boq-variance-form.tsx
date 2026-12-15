@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { Button, Input, Select } from '@repo/ui';
+import { Button, Input, Select, useConfirm } from '@repo/ui';
 import { formatINR } from '@repo/ui/formatters';
 import { RefreshCw, Save, Plus, X, Trash2, Check, Send, Pencil } from 'lucide-react';
 import { seedBoqFromBom, updateCostVariance, updateBoqItemStatus, updateBoqItem, addBoqItem, deleteBoqItem, completeBoq, updateProjectCostManual, sendBoqToPurchase, applyPriceBookRates, updateEstimatedSiteExpenses } from '@/lib/project-step-actions';
@@ -350,9 +350,16 @@ export function BoqAddItemRow({
 export function BoqDeleteButton({ projectId, itemId, label }: { projectId: string; itemId: string; label: string }) {
   const router = useRouter();
   const [deleting, setDeleting] = React.useState(false);
+  const confirm = useConfirm();
 
   async function handleDelete() {
-    if (!confirm(`Delete "${label}"?`)) return;
+    const ok = await confirm({
+      title: `Delete "${label}" from the BOQ?`,
+      description: 'The item is removed from this project’s BOQ. This cannot be undone.',
+      confirmLabel: 'Delete item',
+      destructive: true,
+    });
+    if (!ok) return;
     setDeleting(true);
     const result = await deleteBoqItem({ projectId, itemId });
     setDeleting(false);
@@ -377,10 +384,16 @@ export function BoqDeleteButton({ projectId, itemId, label }: { projectId: strin
 export function BoqCompleteButton({ projectId, isCompleted }: { projectId: string; isCompleted: boolean }) {
   const router = useRouter();
   const [loading, setLoading] = React.useState(false);
+  const confirm = useConfirm();
 
   async function handleComplete() {
     if (isCompleted) return;
-    if (!confirm('Mark BOQ Budget Analysis as completed?')) return;
+    const ok = await confirm({
+      title: 'Mark the BOQ budget analysis as completed?',
+      description: 'The BOQ budget analysis for this project is recorded as completed.',
+      confirmLabel: 'Mark as completed',
+    });
+    if (!ok) return;
     setLoading(true);
     const result = await completeBoq({ projectId });
     setLoading(false);
@@ -568,11 +581,17 @@ export function SendToPurchaseButton({ projectId, yetToFinalizeCount }: { projec
   const router = useRouter();
   const [loading, setLoading] = React.useState(false);
   const [result, setResult] = React.useState<{ count: number } | null>(null);
+  const confirm = useConfirm();
 
   if (yetToFinalizeCount === 0) return null;
 
   async function handleSend() {
-    if (!confirm(`Send ${yetToFinalizeCount} item(s) to purchase team? Their status will change to "Yet to Place".`)) return;
+    const ok = await confirm({
+      title: `Send ${yetToFinalizeCount} item(s) to the purchase team?`,
+      description: 'Their status will change to "Yet to Place" so the purchase team can order them.',
+      confirmLabel: 'Send to purchase',
+    });
+    if (!ok) return;
     setLoading(true);
     const res = await sendBoqToPurchase({ projectId });
     setLoading(false);
@@ -599,11 +618,17 @@ export function ApplyPriceBookButton({ projectId, zeroPriceCount }: { projectId:
   const router = useRouter();
   const [loading, setLoading] = React.useState(false);
   const [result, setResult] = React.useState<string | null>(null);
+  const confirm = useConfirm();
 
   if (zeroPriceCount === 0) return null;
 
   async function handleApply() {
-    if (!confirm(`Apply Price Book rates to ${zeroPriceCount} item(s) without pricing?`)) return;
+    const ok = await confirm({
+      title: `Apply Price Book rates to ${zeroPriceCount} item(s)?`,
+      description: 'Items that have no price yet will take their rate from the Price Book.',
+      confirmLabel: 'Apply rates',
+    });
+    if (!ok) return;
     setLoading(true);
     const res = await applyPriceBookRates({ projectId });
     setLoading(false);

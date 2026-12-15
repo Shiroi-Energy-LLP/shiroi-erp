@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { Button, Input, Select } from '@repo/ui';
+import { Button, Input, Select, useConfirm } from '@repo/ui';
 import { Pencil, Trash2, Plus } from 'lucide-react';
 import { ActivityFormDialog } from './activity-form-dialog';
 import { deleteProjectActivity } from '@/lib/project-activities-actions';
@@ -20,9 +20,18 @@ function formatDay(iso: string): string {
 function DeleteActivityButton({ projectId, activityId }: { projectId: string | null; activityId: string }) {
   const router = useRouter();
   const [deleting, setDeleting] = React.useState(false);
+  const confirm = useConfirm();
 
   async function handleDelete() {
-    if (!confirm('Delete this activity?')) return;
+    if (
+      !(await confirm({
+        title: 'Delete this activity?',
+        description: 'The activity is removed from this project’s log.',
+        confirmLabel: 'Delete activity',
+        destructive: true,
+      }))
+    )
+      return;
     setDeleting(true);
     const result = await deleteProjectActivity({ activityId, projectId: projectId ?? undefined });
     setDeleting(false);

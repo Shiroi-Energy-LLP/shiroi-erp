@@ -16,7 +16,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { Button, Input, Card, CardHeader, CardTitle, CardContent, Badge } from '@repo/ui';
+import { Button, Input, Card, CardHeader, CardTitle, CardContent, Badge, useConfirm } from '@repo/ui';
 import { Plus, Trash2, AlertTriangle, Search } from 'lucide-react';
 import {
   addBomLineFromPriceBook,
@@ -67,6 +67,7 @@ export function BomPicker({
   const [selectedPriceBookId, setSelectedPriceBookId] = React.useState<string | null>(null);
   const [quantity, setQuantity] = React.useState<number>(1);
   const [error, setError] = React.useState<string | null>(null);
+  const confirm = useConfirm();
 
   // Filter price book options by search query
   const filteredOptions = React.useMemo(() => {
@@ -107,7 +108,15 @@ export function BomPicker({
   }
 
   async function handleRemove(lineId: string) {
-    if (!confirm('Remove this line from the BOM?')) return;
+    if (
+      !(await confirm({
+        title: 'Remove this line from the BOM?',
+        description: 'The item is taken off this proposal’s bill of materials. You can add it again later.',
+        confirmLabel: 'Remove line',
+        destructive: true,
+      }))
+    )
+      return;
     startTransition(async () => {
       const result = await removeBomLine(lineId);
       if (!result.success) {

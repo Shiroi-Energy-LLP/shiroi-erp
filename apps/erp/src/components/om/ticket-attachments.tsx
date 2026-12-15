@@ -6,6 +6,7 @@ import { createClient } from '@repo/supabase/client';
 import { Upload, X, Loader2 } from 'lucide-react';
 import { addTicketAttachment, removeTicketAttachment } from '@/lib/service-ticket-actions';
 import { AttachmentLink } from '@/components/om/attachment-link';
+import { useConfirm } from '@repo/ui';
 
 interface TicketAttachmentsProps {
   ticketId: string;
@@ -17,6 +18,7 @@ export function TicketAttachments({ ticketId, paths, names }: TicketAttachmentsP
   const router = useRouter();
   const [uploading, setUploading] = React.useState(false);
   const [removing, setRemoving] = React.useState<string | null>(null);
+  const confirm = useConfirm();
   const [error, setError] = React.useState<string | null>(null);
 
   async function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
@@ -47,7 +49,13 @@ export function TicketAttachments({ ticketId, paths, names }: TicketAttachmentsP
   }
 
   async function handleRemove(path: string) {
-    if (!confirm('Remove this document?')) return;
+    const ok = await confirm({
+      title: 'Remove this document from the ticket?',
+      description: 'The document is no longer attached to this ticket.',
+      confirmLabel: 'Remove document',
+      destructive: true,
+    });
+    if (!ok) return;
     setRemoving(path);
     const result = await removeTicketAttachment({ ticketId, path });
     setRemoving(null);

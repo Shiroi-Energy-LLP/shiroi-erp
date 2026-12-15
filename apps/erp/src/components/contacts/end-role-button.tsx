@@ -8,7 +8,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { Button } from '@repo/ui';
+import { Button, useConfirm } from '@repo/ui';
 import { LogOut } from 'lucide-react';
 import { endContactCompanyRole } from '@/lib/contacts-actions';
 
@@ -21,10 +21,16 @@ interface EndRoleButtonProps {
 export function EndRoleButton({ roleId, roleTitle, companyName }: EndRoleButtonProps) {
   const router = useRouter();
   const [busy, setBusy] = React.useState(false);
+  const confirm = useConfirm();
 
   async function handle() {
     if (busy) return;
-    if (!confirm(`End "${roleTitle}" at ${companyName}? This sets the end date to today.`)) return;
+    const ok = await confirm({
+      title: `End the role "${roleTitle}" at ${companyName}?`,
+      description: 'The role’s end date is set to today. The role stays on record.',
+      confirmLabel: 'End role',
+    });
+    if (!ok) return;
     setBusy(true);
     const r = await endContactCompanyRole(roleId);
     setBusy(false);

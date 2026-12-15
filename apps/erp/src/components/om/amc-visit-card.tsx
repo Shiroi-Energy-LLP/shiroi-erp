@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { Badge, Button, Input, Label, Select } from '@repo/ui';
+import { Badge, Button, Input, Label, Select, useConfirm } from '@repo/ui';
 import {
   ChevronDown, ChevronRight, Upload, Loader2, Trash2, Download,
 } from 'lucide-react';
@@ -129,9 +129,16 @@ export function AmcVisitCard({ visit, contractId, employees, events, canDelete }
 function DeleteVisitButton({ visitId, visitNumber }: { visitId: string; visitNumber: number }) {
   const router = useRouter();
   const [deleting, setDeleting] = React.useState(false);
+  const confirm = useConfirm();
 
   async function handleDelete() {
-    if (!confirm(`Delete Visit ${visitNumber}? Its work activity is removed too. Uploaded reports stay in storage.`)) return;
+    const ok = await confirm({
+      title: `Delete visit ${visitNumber}?`,
+      description: 'Its work activity is removed too. Uploaded reports stay in storage.',
+      confirmLabel: 'Delete visit',
+      destructive: true,
+    });
+    if (!ok) return;
     setDeleting(true);
     const result = await deleteAmcVisit(visitId);
     setDeleting(false);
