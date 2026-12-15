@@ -114,7 +114,7 @@ export default async function SalesTeamTasksPage({ searchParams }: SalesTasksPag
 
       {errorMsg && (
         <div className="rounded-md bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-800">
-          Failed to load tasks: {errorMsg}
+          {errorMsg}
         </div>
       )}
 
