@@ -72,7 +72,7 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
     setBusy(false);
 
     if (!res.success) {
-      setError(res.error ?? 'Failed to update');
+      setError(res.error ?? "Couldn't change the project status. Try again.");
       router.refresh();
       return;
     }

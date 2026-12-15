@@ -67,7 +67,7 @@ export async function getSalesTeamTasks(opts: {
 
   if (error) {
     console.error(`${op} Query failed`, { code: error.code, message: error.message, timestamp: new Date().toISOString() });
-    return err(`Failed to load sales team tasks: ${error.message}`, error.code);
+    return err(`Couldn't load the sales team's tasks: ${error.message}.`, error.code);
   }
 
   const tasks = data ?? [];

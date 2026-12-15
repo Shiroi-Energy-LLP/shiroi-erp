@@ -43,7 +43,7 @@ export function DeliveryChallanForm({ projectId, vendors }: DeliveryChallanFormP
       setShowForm(false);
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to create delivery challan');
+      setError(result.error ?? "Couldn't create the delivery challan. Try again.");
     }
   }
 

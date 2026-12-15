@@ -27,7 +27,7 @@ export function QcApprovalControls({
     const result = await approveQcInspection({ projectId, inspectionId });
     setLoading(false);
     if (result.success) router.refresh();
-    else setError(result.error ?? 'Failed to approve');
+    else setError(result.error ?? "Couldn't approve the QC inspection. Try again.");
   }
 
   async function handleRework() {
@@ -37,7 +37,7 @@ export function QcApprovalControls({
     const result = await requestQcRework({ projectId, inspectionId });
     setLoading(false);
     if (result.success) router.refresh();
-    else setError(result.error ?? 'Failed to request rework');
+    else setError(result.error ?? "Couldn't send the QC inspection back for rework. Try again.");
   }
 
   return (
@@ -90,7 +90,7 @@ export function QcPdfDownloadButton({
       a.click();
       URL.revokeObjectURL(url);
     } catch {
-      alert('Failed to download QC report PDF.');
+      alert("Couldn't download the QC report PDF. Try again.");
     } finally {
       setDownloading(false);
     }

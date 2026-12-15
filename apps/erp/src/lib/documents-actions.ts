@@ -301,7 +301,7 @@ export async function requestDriveFolderForLead(
       message: leadErr.message,
       timestamp: new Date().toISOString(),
     });
-    return err(`Failed to load lead: ${leadErr.message}`, leadErr.code);
+    return err(`Couldn't load the lead: ${leadErr.message}.`, leadErr.code);
   }
   if (!lead) return err('Lead not found');
 

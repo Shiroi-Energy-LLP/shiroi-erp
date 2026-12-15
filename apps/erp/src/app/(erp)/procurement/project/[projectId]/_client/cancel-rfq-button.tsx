@@ -44,7 +44,7 @@ export function CancelRfqButton({ rfqId, rfqNumber, status }: CancelRfqButtonPro
     const result = await cancelRfq(rfqId, reason.trim());
     setSaving(false);
     if (!result.success) {
-      setError(result.error ?? 'Failed to cancel RFQ');
+      setError(result.error ?? "Couldn't cancel the RFQ. Try again.");
       return;
     }
     setOpen(false);

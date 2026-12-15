@@ -117,7 +117,7 @@ export function CreateDcDialog({ projectId, readyItems, siteAddress }: CreateDcD
       setNotes('');
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to create delivery challan');
+      setError(result.error ?? "Couldn't create the delivery challan. Try again.");
     }
   }
 

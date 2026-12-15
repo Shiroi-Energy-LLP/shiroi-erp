@@ -19,8 +19,8 @@ export function DcDownloadButton({ projectId, dcId, dcLabel }: { projectId: stri
       });
 
       if (!res.ok) {
-        const err = await res.json().catch(() => ({ error: 'Download failed' }));
-        alert(err.error || 'Failed to download DC PDF');
+        const err = await res.json().catch(() => ({ error: "Couldn't download the delivery challan PDF. Try again." }));
+        alert(err.error || "Couldn't download the delivery challan PDF. Try again.");
         return;
       }
 
@@ -35,7 +35,7 @@ export function DcDownloadButton({ projectId, dcId, dcLabel }: { projectId: stri
       URL.revokeObjectURL(url);
     } catch (err) {
       console.error('[DcDownloadButton] Download failed:', err);
-      alert('Failed to download PDF');
+      alert("Couldn't download the delivery challan PDF. Check your connection and try again.");
     } finally {
       setLoading(false);
     }
@@ -72,7 +72,7 @@ export function DcSubmitButton({ projectId, challanId }: { projectId: string; ch
     if (result.success) {
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to submit');
+      setError(result.error ?? "Couldn't submit the delivery challan. Try again.");
     }
   }
 

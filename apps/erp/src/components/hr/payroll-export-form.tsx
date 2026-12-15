@@ -50,7 +50,7 @@ export function PayrollExportForm({ defaultYear, defaultMonth }: PayrollExportFo
 
       if (!response.ok) {
         const body = await response.json().catch(() => ({ error: 'Unknown error' }));
-        setError(body.error ?? `Failed to generate CSV (${response.status})`);
+        setError(body.error ?? `Couldn't generate the payroll CSV (status ${response.status}). Try again.`);
         return;
       }
 

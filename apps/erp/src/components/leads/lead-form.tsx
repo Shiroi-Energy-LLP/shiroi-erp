@@ -135,9 +135,9 @@ export function LeadForm({ partners = [], companies = [] }: LeadFormProps) {
       console.error(`${op} Insert failed:`, { code: insertError.code, message: insertError.message });
       const errMsg = insertError.code === '23505' && insertError.message.includes('phone')
         ? 'A lead with this phone number already exists.'
-        : `Failed to create lead: ${insertError.message}`;
+        : `Couldn't create the lead: ${insertError.message}.`;
       setError(errMsg);
-      addToast({ variant: 'destructive', title: 'Failed to create lead', description: errMsg });
+      addToast({ variant: 'destructive', title: "Couldn't create the lead.", description: errMsg });
       setIsSubmitting(false);
       return;
     }

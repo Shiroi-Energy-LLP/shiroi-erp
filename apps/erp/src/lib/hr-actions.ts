@@ -103,7 +103,7 @@ export async function rejectLeaveRequest(
 
   if (updateError) {
     console.error(`${op} Update failed:`, { code: updateError.code, message: updateError.message });
-    return err(`Failed to reject leave request: ${updateError.message}`);
+    return err(`Couldn't reject the leave request: ${updateError.message}.`);
   }
 
   revalidatePath('/hr/leave');
@@ -168,7 +168,7 @@ export async function cancelLeaveRequest(
 
   if (updateError) {
     console.error(`${op} Update failed:`, { code: updateError.code, message: updateError.message });
-    return err(`Failed to cancel leave request: ${updateError.message}`);
+    return err(`Couldn't cancel the leave request: ${updateError.message}.`);
   }
 
   revalidatePath('/hr/leave');
@@ -330,7 +330,7 @@ export async function markAttendance(
 
   if (upsertError) {
     console.error(`${op} Upsert failed:`, { code: upsertError.code, message: upsertError.message });
-    return err(`Failed to mark attendance: ${upsertError.message}`);
+    return err(`Couldn't mark attendance: ${upsertError.message}.`);
   }
 
   revalidatePath('/hr/attendance');
@@ -389,7 +389,7 @@ export async function bulkMarkAttendance(
 
   if (upsertError) {
     console.error(`${op} Upsert failed:`, { code: upsertError.code, message: upsertError.message });
-    return err(`Failed to bulk-mark attendance: ${upsertError.message}`);
+    return err(`Couldn't mark attendance for the selected employees: ${upsertError.message}.`);
   }
 
   const marked = upserted?.length ?? 0;
@@ -450,7 +450,7 @@ export async function updateEmployeeProfile(
 
   if (updateError) {
     console.error(`${op} Update failed:`, { code: updateError.code, message: updateError.message });
-    return err(`Failed to update employee profile: ${updateError.message}`);
+    return err(`Couldn't update the employee profile: ${updateError.message}.`);
   }
 
   revalidatePath(`/hr/${employeeId}`);
@@ -498,7 +498,7 @@ export async function updateEmployeeSensitiveFields(
   if (updateError) {
     // Do NOT log error data — it may echo the row values back
     console.error(`${op} Update failed:`, { code: updateError.code, message: updateError.message });
-    return err(`Failed to update employee sensitive fields: ${updateError.message}`);
+    return err(`Couldn't update the employee's confidential details: ${updateError.message}.`);
   }
 
   revalidatePath(`/hr/${employeeId}`);
@@ -541,6 +541,6 @@ export async function fetchAttendanceForExport(
     );
   } catch (e) {
     console.error(`${op} Failed:`, { error: e instanceof Error ? e.message : String(e), timestamp: new Date().toISOString() });
-    return err(e instanceof Error ? e.message : 'Failed to fetch attendance data');
+    return err(e instanceof Error ? e.message : "Couldn't load the attendance data. Try again.");
   }
 }

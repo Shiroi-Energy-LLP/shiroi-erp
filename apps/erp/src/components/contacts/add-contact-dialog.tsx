@@ -54,7 +54,7 @@ export function AddContactDialog({ entityType, entityId, open, onOpenChange }: A
       onOpenChange(false);
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to link contact');
+      setError(result.error ?? "Couldn't link the contact. Try again.");
     }
   }
 
@@ -77,7 +77,7 @@ export function AddContactDialog({ entityType, entityId, open, onOpenChange }: A
 
     if (!createResult.success) {
       setLoading(false);
-      setError(createResult.error ?? 'Failed to create contact');
+      setError(createResult.error ?? "Couldn't create the contact. Try again.");
       return;
     }
 

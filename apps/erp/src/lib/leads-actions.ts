@@ -344,7 +344,7 @@ export async function mergeLeads(
       .eq('id', primaryId);
     if (updateError) {
       console.error(`${op} Update primary failed:`, { code: updateError.code, message: updateError.message });
-      return err(`Failed to update primary lead: ${updateError.message}`, updateError.code);
+      return err(`Couldn't update the lead being kept: ${updateError.message}.`, updateError.code);
     }
   }
 
@@ -355,7 +355,7 @@ export async function mergeLeads(
 
   if (activityError) {
     console.error(`${op} Transfer activities failed:`, { code: activityError.code, message: activityError.message });
-    return err(`Failed to transfer activities: ${activityError.message}`, activityError.code);
+    return err(`Couldn't move the activities to the lead being kept: ${activityError.message}.`, activityError.code);
   }
 
   const { error: proposalError } = await supabase
@@ -365,7 +365,7 @@ export async function mergeLeads(
 
   if (proposalError) {
     console.error(`${op} Transfer proposals failed:`, { code: proposalError.code, message: proposalError.message });
-    return err(`Failed to transfer proposals: ${proposalError.message}`, proposalError.code);
+    return err(`Couldn't move the proposals to the lead being kept: ${proposalError.message}.`, proposalError.code);
   }
 
   const { error: deleteError } = await supabase
@@ -379,7 +379,7 @@ export async function mergeLeads(
 
   if (deleteError) {
     console.error(`${op} Delete secondary failed:`, { code: deleteError.code, message: deleteError.message });
-    return err(`Failed to delete secondary lead: ${deleteError.message}`, deleteError.code);
+    return err(`Couldn't delete the duplicate lead: ${deleteError.message}.`, deleteError.code);
   }
 
   revalidatePath('/leads');

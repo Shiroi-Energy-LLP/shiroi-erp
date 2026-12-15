@@ -59,7 +59,7 @@ export function CreateTaskDialog({ employees }: CreateTaskDialogProps) {
       setMilestones([]);
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to create task');
+      setError(result.error ?? "Couldn't create the task. Try again.");
     }
   }
 

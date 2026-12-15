@@ -70,7 +70,7 @@ export function CreateTicketDialog({ employees, projects }: CreateTicketDialogPr
       setOpen(false);
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to create ticket');
+      setError(result.error ?? "Couldn't create the service ticket. Try again.");
     }
   }
 

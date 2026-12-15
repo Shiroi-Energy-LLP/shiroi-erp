@@ -87,7 +87,7 @@ export function EditPriceBookItemDialog({ item, categories, units, canManageList
       setNewCategoryLabel('');
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to add category');
+      setError(result.error ?? "Couldn't add the category. Try again.");
     }
   }
 
@@ -113,7 +113,7 @@ export function EditPriceBookItemDialog({ item, categories, units, canManageList
       setNewUnitValue('');
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to add unit');
+      setError(result.error ?? "Couldn't add the unit. Try again.");
     }
   }
 
@@ -150,7 +150,7 @@ export function EditPriceBookItemDialog({ item, categories, units, canManageList
       setOpen(false);
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to update item');
+      setError(result.error ?? "Couldn't update the price book item. Try again.");
     }
   }
 

@@ -72,7 +72,7 @@ export function ExcelQuoteUploadDialog({
         setWarnings(parsed.warnings);
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Failed to parse file');
+      setError(e instanceof Error ? e.message : "Couldn't read the file. Check that it is a valid Excel file and try again.");
     }
     setParsing(false);
   }

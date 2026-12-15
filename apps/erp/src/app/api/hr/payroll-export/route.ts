@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
 
     const employees = await getPayrollData(year, month);
     if (!employees) {
-      return NextResponse.json({ error: 'Failed to fetch payroll data' }, { status: 500 });
+      return NextResponse.json({ error: "Couldn't load the payroll data. Try again." }, { status: 500 });
     }
 
     if (employees.length === 0) {

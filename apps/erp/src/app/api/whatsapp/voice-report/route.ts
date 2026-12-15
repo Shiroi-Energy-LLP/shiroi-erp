@@ -521,7 +521,7 @@ async function handleConfirmYes(
     return NextResponse.json(
       {
         reply_text:
-          '❌ Failed to save report. Please check erp.shiroienergy.com or try again.',
+          "❌ Couldn't save the site report. Check erp.shiroienergy.com or send the voice note again.",
       },
       { status: 200 },
     );

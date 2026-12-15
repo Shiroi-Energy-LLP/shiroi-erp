@@ -45,7 +45,7 @@ export async function getActivePriceBookItems(category?: string): Promise<PriceB
   const { data, error } = await query;
   if (error) {
     console.error(`${op} Query failed:`, { code: error.code, message: error.message });
-    throw new Error(`Failed to fetch price book: ${error.message}`);
+    throw new Error(`Couldn't load the price book: ${error.message}.`);
   }
 
   return (data ?? []) as PriceBookItem[];
@@ -95,7 +95,7 @@ export async function getCorrectionFactors(
 
   if (error) {
     console.error(`${op} Query failed:`, { code: error.code, message: error.message });
-    throw new Error(`Failed to fetch correction factors: ${error.message}`);
+    throw new Error(`Couldn't load the price correction factors: ${error.message}.`);
   }
 
   // Return most-specific match per category:

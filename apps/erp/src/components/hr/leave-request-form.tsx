@@ -108,8 +108,8 @@ export function LeaveRequestForm({ employeeId }: LeaveRequestFormProps) {
 
       if (insertError) {
         console.error(`${op} Insert failed:`, { code: insertError.code, message: insertError.message });
-        setError(`Failed to submit leave request: ${insertError.message}`);
-        addToast({ variant: 'destructive', title: 'Failed to submit leave request', description: insertError.message });
+        setError(`Couldn't submit the leave request: ${insertError.message}.`);
+        addToast({ variant: 'destructive', title: "Couldn't submit the leave request.", description: insertError.message });
         return;
       }
 
@@ -135,7 +135,7 @@ export function LeaveRequestForm({ employeeId }: LeaveRequestFormProps) {
         timestamp: new Date().toISOString(),
       });
       setError('An unexpected error occurred.');
-      addToast({ variant: 'destructive', title: 'Failed to submit leave request', description: err instanceof Error ? err.message : 'An unexpected error occurred.' });
+      addToast({ variant: 'destructive', title: "Couldn't submit the leave request.", description: err instanceof Error ? err.message : 'An unexpected error occurred.' });
     } finally {
       setIsSubmitting(false);
     }

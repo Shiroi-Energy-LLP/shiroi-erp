@@ -43,7 +43,7 @@ export function LeadNameEditDialog({ leadId, currentName }: LeadNameEditDialogPr
       const result = await renameLead(leadId, trimmed);
       if (!result.success) {
         console.error(`${op} failed`, { error: result.error, leadId });
-        addToast({ variant: 'destructive', title: 'Failed to rename lead', description: result.error });
+        addToast({ variant: 'destructive', title: "Couldn't rename the lead.", description: result.error });
       } else {
         addToast({ variant: 'success', title: 'Lead name updated' });
         setOpen(false);

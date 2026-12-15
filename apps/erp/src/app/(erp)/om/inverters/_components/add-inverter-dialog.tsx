@@ -63,7 +63,7 @@ export function AddInverterDialog({ monitoringCredentials }: AddInverterDialogPr
         setProjectsLoading(true);
         listProjectsForInverterDialog()
           .then(setProjects)
-          .catch(() => setError('Failed to load projects. Close and reopen to retry.'))
+          .catch(() => setError("Couldn't load the projects. Close this window and open it again to retry."))
           .finally(() => setProjectsLoading(false));
       }
     } else {

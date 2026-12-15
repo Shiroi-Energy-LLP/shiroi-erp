@@ -76,7 +76,7 @@ export async function createRfqWithInvitations(input: {
 
     if (boqError || !boqItems || boqItems.length === 0) {
       console.error(`${op} BOQ fetch failed`, { code: boqError?.code, message: boqError?.message });
-      return err(boqError?.message ?? 'Failed to fetch BOQ items');
+      return err(boqError?.message ?? "Couldn't load the BOQ items. Try again.");
     }
 
     // Insert RFQ header
@@ -96,7 +96,7 @@ export async function createRfqWithInvitations(input: {
 
     if (rfqError || !rfq) {
       console.error(`${op} RFQ insert failed`, { code: rfqError?.code, message: rfqError?.message });
-      return err(rfqError?.message ?? 'Failed to create RFQ');
+      return err(rfqError?.message ?? "Couldn't create the RFQ. Try again.");
     }
 
     // Insert rfq_items (one per BOQ item — snapshot)

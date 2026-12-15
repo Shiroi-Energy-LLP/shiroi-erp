@@ -65,7 +65,7 @@ export function CreateVendorAdHocDialog({
     setSubmitting(false);
 
     if (!res.success) {
-      setError(res.error ?? 'Failed to create vendor');
+      setError(res.error ?? "Couldn't create the vendor. Try again.");
       return;
     }
     onCreated(res.data.vendorId);

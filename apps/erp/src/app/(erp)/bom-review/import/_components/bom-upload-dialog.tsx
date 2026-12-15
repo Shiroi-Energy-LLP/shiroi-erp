@@ -45,7 +45,7 @@ export function BomUploadDialog() {
       setWarnings(parsed.warnings);
       if (parsed.sheets.length === 0) setError('No parseable BOM sheets found in this workbook.');
     } catch (e2) {
-      setError(e2 instanceof Error ? e2.message : 'Failed to parse file');
+      setError(e2 instanceof Error ? e2.message : "Couldn't read the file. Check that it is a valid Excel file and try again.");
     }
     setParsing(false);
   }

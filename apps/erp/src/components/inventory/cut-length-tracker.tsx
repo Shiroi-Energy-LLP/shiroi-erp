@@ -71,7 +71,7 @@ export function CutLengthTracker({ piece }: CutLengthTrackerProps) {
       setSuccess('Length updated successfully');
       router.refresh();
     } else {
-      setError(res.error ?? 'Failed to update');
+      setError(res.error ?? "Couldn't update the length. Try again.");
     }
   }
 
@@ -95,7 +95,7 @@ export function CutLengthTracker({ piece }: CutLengthTrackerProps) {
       setSuccess('Location updated');
       router.refresh();
     } else {
-      setError(res.error ?? 'Failed to update location');
+      setError(res.error ?? "Couldn't update the location. Try again.");
     }
   }
 
@@ -110,7 +110,7 @@ export function CutLengthTracker({ piece }: CutLengthTrackerProps) {
     if (res.success) {
       router.refresh();
     } else {
-      setError(res.error ?? 'Failed to scrap piece');
+      setError(res.error ?? "Couldn't scrap the piece. Try again.");
     }
   }
 

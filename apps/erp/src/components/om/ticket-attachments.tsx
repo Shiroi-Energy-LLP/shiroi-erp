@@ -42,7 +42,7 @@ export function TicketAttachments({ ticketId, paths, names }: TicketAttachmentsP
     if (result.success) {
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to record attachment');
+      setError(result.error ?? "Couldn't save the attachment. Try again.");
     }
   }
 
@@ -54,7 +54,7 @@ export function TicketAttachments({ ticketId, paths, names }: TicketAttachmentsP
     if (result.success) {
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to remove');
+      setError(result.error ?? "Couldn't remove the attachment. Try again.");
     }
   }
 

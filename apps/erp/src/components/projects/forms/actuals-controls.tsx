@@ -33,7 +33,7 @@ export function ActualsLockButton({
       if (result.success) {
         router.refresh();
       } else {
-        setError(result.error ?? 'Failed to unlock');
+        setError(result.error ?? "Couldn't unlock the project actuals. Try again.");
       }
     } else {
       if (!confirm(
@@ -48,7 +48,7 @@ export function ActualsLockButton({
       if (result.success) {
         router.refresh();
       } else {
-        setError(result.error ?? 'Failed to lock');
+        setError(result.error ?? "Couldn't lock the project actuals. Try again.");
       }
     }
   }

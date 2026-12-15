@@ -42,7 +42,7 @@ export function ReferrerChangeDialog({
       const result = await setLeadReferrer(leadId, selected);
       if (!result.success) {
         console.error(`${op} failed`, { error: result.error, leadId });
-        addToast({ variant: 'destructive', title: 'Failed to update referrer', description: result.error });
+        addToast({ variant: 'destructive', title: "Couldn't update the referrer.", description: result.error });
       } else {
         addToast({ variant: 'success', title: 'Referrer updated' });
         setOpen(false);

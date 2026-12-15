@@ -39,7 +39,7 @@ export function CatalogAdmin({ categories, units }: CatalogAdminProps) {
       setCatLabel('');
       router.refresh();
     } else {
-      setCatError(result.error ?? 'Failed to add category');
+      setCatError(result.error ?? "Couldn't add the category. Try again.");
     }
   }
 
@@ -60,7 +60,7 @@ export function CatalogAdmin({ categories, units }: CatalogAdminProps) {
       setUnitValue('');
       router.refresh();
     } else {
-      setUnitError(result.error ?? 'Failed to add unit');
+      setUnitError(result.error ?? "Couldn't add the unit. Try again.");
     }
   }
 

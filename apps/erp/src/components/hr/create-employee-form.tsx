@@ -75,7 +75,7 @@ export function CreateEmployeeForm() {
     } else {
       const errMsg = res.error ?? 'Unknown error';
       setError(errMsg);
-      addToast({ variant: 'destructive', title: 'Failed to create employee', description: errMsg });
+      addToast({ variant: 'destructive', title: "Couldn't create the employee.", description: errMsg });
     }
   }
 

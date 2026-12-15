@@ -54,7 +54,7 @@ export function QuickAddMyTask({ employees, currentUserId }: QuickAddMyTaskProps
         setTimeout(() => setMessage(null), 2000);
         router.refresh();
       } else {
-        setMessage({ type: 'error', text: result.error ?? 'Failed to add task' });
+        setMessage({ type: 'error', text: result.error ?? "Couldn't add the task. Try again." });
       }
     });
   }

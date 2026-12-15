@@ -152,7 +152,7 @@ export async function createServiceTicket(input: {
 
   if (error || !data) {
     console.error(`${op} Failed:`, { code: error?.code, message: error?.message });
-    return err(error?.message ?? 'Failed to create ticket', error?.code);
+    return err(error?.message ?? "Couldn't create the service ticket. Try again.", error?.code);
   }
 
   await logSystemEvent(supabase, data.id, 'Ticket created', employee.id);

@@ -59,8 +59,8 @@ export default async function ProcurementProjectPage({ params, searchParams }: P
     return (
       <div className="flex flex-col items-center justify-center py-16">
         <ShoppingCart className="w-10 h-10 text-red-400 mb-3" />
-        <h3 className="text-sm font-bold text-n-700">Failed to Load</h3>
-        <p className="text-xs text-n-500">Could not load purchase data for this project.</p>
+        <h3 className="text-sm font-bold text-n-700">Couldn&apos;t load the purchase details.</h3>
+        <p className="text-xs text-n-500">Refresh the page to try again.</p>
       </div>
     );
   }

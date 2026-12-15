@@ -132,6 +132,6 @@ export async function submitReportAction(
       stack: e instanceof Error ? e.stack : undefined,
       timestamp: new Date().toISOString(),
     });
-    return err(e instanceof Error ? e.message : 'Failed to submit report.', 'REPORT_FAILED');
+    return err(e instanceof Error ? e.message : "Couldn't submit the report. Try again.", 'REPORT_FAILED');
   }
 }

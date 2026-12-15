@@ -160,7 +160,7 @@ export function CommissioningForm({ projectId, defaults, existingReport, startOp
       setShowForm(false);
       router.refresh();
     } else {
-      setError(result.error ?? `Failed to ${isEdit ? 'update' : 'create'} commissioning report`);
+      setError(result.error ?? `Couldn't ${isEdit ? 'update' : 'create'} the commissioning report. Try again.`);
     }
   }
 

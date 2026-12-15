@@ -21,7 +21,7 @@ export function MarkFollowupCompleteButton({ taskId }: { taskId: string }) {
     startTransition(async () => {
       const result = await toggleTaskStatus(taskId, true);
       if (!result.success) {
-        alert(`Failed to mark complete: ${result.error}`);
+        alert(`Couldn't mark the follow-up complete: ${result.error}.`);
         return;
       }
       router.refresh();

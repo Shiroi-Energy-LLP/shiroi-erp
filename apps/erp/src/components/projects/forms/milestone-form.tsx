@@ -26,7 +26,7 @@ export function MilestoneSeedButton({ projectId }: MilestoneSeedButtonProps) {
     if (result.success) {
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to seed milestones');
+      setError(result.error ?? "Couldn't set up the milestones. Try again.");
     }
   }
 
@@ -175,7 +175,7 @@ export function QuickTaskForm({ projectId, milestones, employees }: QuickTaskFor
       setOpen(false);
       router.refresh();
     } else {
-      setError(result.error ?? 'Failed to create task');
+      setError(result.error ?? "Couldn't create the task. Try again.");
     }
   }
 

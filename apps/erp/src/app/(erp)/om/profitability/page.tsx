@@ -33,7 +33,7 @@ export default async function OmProfitabilityPage({
   if (!result.ok) {
     return (
       <div className="p-6">
-        <p className="text-destructive">Failed to load O&M profitability data: {result.error}</p>
+        <p className="text-destructive">Couldn&apos;t load the O&M profitability data: {result.error}.</p>
       </div>
     );
   }

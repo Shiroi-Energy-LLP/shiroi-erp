@@ -99,7 +99,7 @@ export default async function FilesTab({ params }: FilesTabProps) {
           <DocumentDropZone entityType="lead" entityId={id} />
           {!docsResult.success && (
             <div className="text-xs text-red-600 mb-2">
-              Failed to load documents: {docsResult.error}
+              {docsResult.error}
             </div>
           )}
           <DocumentList documents={documents} />

@@ -55,7 +55,7 @@ export function AttendanceCell({ employeeId, date, currentStatus, isHR }: Attend
     const result = await markAttendance({ employeeId, date, status: selected as AttendanceStatus });
     setLoading(false);
     if (!result.success) {
-      addToast({ variant: 'destructive', title: 'Failed to mark attendance', description: result.error });
+      addToast({ variant: 'destructive', title: "Couldn't mark attendance.", description: result.error });
       return;
     }
     addToast({ variant: 'success', title: 'Attendance marked' });
@@ -139,7 +139,7 @@ export function BulkMarkForm({ employeeIds, date }: BulkMarkFormProps) {
     const result = await bulkMarkAttendance(date, employeeIds, status as AttendanceStatus);
     setLoading(false);
     if (!result.success) {
-      addToast({ variant: 'destructive', title: 'Failed to bulk-mark', description: result.error });
+      addToast({ variant: 'destructive', title: "Couldn't mark attendance for the selected employees.", description: result.error });
       return;
     }
     addToast({

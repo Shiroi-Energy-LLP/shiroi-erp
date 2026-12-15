@@ -103,7 +103,7 @@ export function CreatePODialog({ projects, vendors }: CreatePODialogProps) {
         setOpen(false);
         resetForm();
       } else {
-        setError(result.error ?? 'Failed to create PO');
+        setError(result.error ?? "Couldn't create the purchase order. Try again.");
       }
     });
   };

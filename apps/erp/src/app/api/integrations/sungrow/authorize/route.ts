@@ -71,7 +71,7 @@ export async function GET(_request: NextRequest) {
       userId: profile.id,
       timestamp: new Date().toISOString(),
     });
-    return NextResponse.json({ error: 'Failed to initiate authorization' }, { status: 500 });
+    return NextResponse.json({ error: "Couldn't start the Sungrow connection. Try again." }, { status: 500 });
   }
 
   // ── Build authorization URL ──────────────────────────────────────────
