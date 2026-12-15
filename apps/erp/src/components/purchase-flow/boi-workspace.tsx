@@ -31,7 +31,7 @@
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
 import { PackagePlus, Plus } from 'lucide-react';
-import { Button, Input, Select, cn, formatINR, useToast } from '@repo/ui';
+import { Button, Input, Select, cn, formatINR, useToast, useConfirm } from '@repo/ui';
 import type { Database } from '@repo/types/database';
 import { ListPageShell } from '@/components/list-page-shell';
 import {
@@ -250,6 +250,7 @@ export function BoiWorkspace({
   const [editRow, setEditRow] = React.useState<BoiLineRow | null>(null);
   const [bulkAddOpen, setBulkAddOpen] = React.useState(false);
   const [createPoOpen, setCreatePoOpen] = React.useState(false);
+  const confirm = useConfirm();
 
   // Selected rows in visible order — the create-PO modal's working set.
   const selectedRows = React.useMemo(
@@ -279,7 +280,13 @@ export function BoiWorkspace({
   }
 
   async function handleDeleteRow(row: BoiLineRow) {
-    if (!window.confirm(`Delete "${row.item_description}"?`)) return;
+    const ok = await confirm({
+      title: `Delete "${row.item_description}"?`,
+      description: 'The item is removed from the BOI.',
+      confirmLabel: 'Delete item',
+      destructive: true,
+    });
+    if (!ok) return;
     const result = await deleteBoiLines([row.id]);
     if (result.success) {
       setLines((prev) => prev.filter((l) => l.id !== row.id));
@@ -299,7 +306,12 @@ export function BoiWorkspace({
   async function handleBulkStatus(status: BoiStatus) {
     const ids = [...selected];
     if (ids.length === 0) return;
-    if (!window.confirm(`Change status of ${ids.length} item(s) to ${BOI_STATUS_LABELS[status]}?`)) return;
+    const ok = await confirm({
+      title: `Change the status of ${ids.length} item(s)?`,
+      description: `The selected items will be set to ${BOI_STATUS_LABELS[status]}.`,
+      confirmLabel: 'Change status',
+    });
+    if (!ok) return;
     setBulkBusy(true);
     const result = await bulkUpdateBoiStatus(ids, status);
     setBulkBusy(false);
@@ -340,7 +352,13 @@ export function BoiWorkspace({
   async function handleBulkDelete() {
     const ids = [...selected];
     if (ids.length === 0) return;
-    if (!window.confirm(`Delete ${ids.length} selected item(s)? This cannot be undone.`)) return;
+    const ok = await confirm({
+      title: `Delete ${ids.length} selected item(s)?`,
+      description: 'The selected items are removed from the BOI. This cannot be undone.',
+      confirmLabel: 'Delete items',
+      destructive: true,
+    });
+    if (!ok) return;
     setBulkBusy(true);
     const result = await deleteBoiLines(ids);
     setBulkBusy(false);

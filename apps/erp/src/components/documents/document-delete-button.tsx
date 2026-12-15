@@ -5,14 +5,15 @@
  * `softDeleteDocument` server action (documents-actions.ts).
  *
  * Role gating happens at the call site — the parent decides whether to render
- * this button. Confirms with a native browser dialog (matches the pattern
- * used by `delete-expense-button.tsx` and `project-files` row delete).
+ * this button. Confirms with the in-app `useConfirm()` dialog (matches the
+ * pattern used by `delete-expense-button.tsx` and `project-files` row delete).
  */
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
 import { Trash2 } from 'lucide-react';
 import { softDeleteDocument } from '@/lib/documents-actions';
+import { useConfirm } from '@repo/ui';
 
 interface DocumentDeleteButtonProps {
   documentId: string;
@@ -22,10 +23,17 @@ interface DocumentDeleteButtonProps {
 export function DocumentDeleteButton({ documentId, documentName }: DocumentDeleteButtonProps) {
   const router = useRouter();
   const [busy, setBusy] = React.useState(false);
+  const confirm = useConfirm();
 
   async function handle() {
     if (busy) return;
-    if (!confirm(`Delete "${documentName}"? It will be hidden from the list but kept in storage.`)) return;
+    const ok = await confirm({
+      title: `Delete "${documentName}"?`,
+      description: 'It will be hidden from the list but kept in storage.',
+      confirmLabel: 'Delete document',
+      destructive: true,
+    });
+    if (!ok) return;
     setBusy(true);
     const r = await softDeleteDocument(documentId);
     setBusy(false);

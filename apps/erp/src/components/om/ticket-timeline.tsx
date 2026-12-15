@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@repo/supabase/client';
-import { Button } from '@repo/ui';
+import { Button, useConfirm } from '@repo/ui';
 import { Paperclip, Loader2, Trash2, Settings2, MessageSquare, X } from 'lucide-react';
 import { addTicketEvent, deleteTicketEvent, type TicketEventRow } from '@/lib/service-ticket-actions';
 import { AttachmentLink } from '@/components/om/attachment-link';
@@ -29,6 +29,7 @@ export function TicketTimeline({ ticketId, events }: TicketTimelineProps) {
   const [saving, setSaving] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [deletingId, setDeletingId] = React.useState<string | null>(null);
+  const confirm = useConfirm();
 
   async function handleAdd(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -67,7 +68,13 @@ export function TicketTimeline({ ticketId, events }: TicketTimelineProps) {
   }
 
   async function handleDelete(eventId: string) {
-    if (!confirm('Delete this update?')) return;
+    const ok = await confirm({
+      title: 'Delete this update?',
+      description: 'The update is removed from this ticket’s timeline.',
+      confirmLabel: 'Delete update',
+      destructive: true,
+    });
+    if (!ok) return;
     setDeletingId(eventId);
     const result = await deleteTicketEvent(eventId, ticketId);
     setDeletingId(null);

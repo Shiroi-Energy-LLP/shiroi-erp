@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { Button, Badge } from '@repo/ui';
+import { Button, Badge, useConfirm } from '@repo/ui';
 import { Check, Package, ArrowUpDown } from 'lucide-react';
 import { formatINR } from '@repo/ui/formatters';
 import {
@@ -56,6 +56,7 @@ export function VendorAssignmentTable({
   const [bulkVendor, setBulkVendor] = React.useState('');
   const [creatingPOs, setCreatingPOs] = React.useState(false);
   const [message, setMessage] = React.useState<string | null>(null);
+  const confirm = useConfirm();
 
   const assignableItems = items.filter((i) => i.procurement_status === 'yet_to_place');
   const assignedWithVendor = items.filter(
@@ -109,7 +110,12 @@ export function VendorAssignmentTable({
       setMessage('No items with vendor assignments to create POs from');
       return;
     }
-    if (!confirm(`Create Purchase Orders for ${itemsToProcess.length} items grouped by vendor?`)) return;
+    const ok = await confirm({
+      title: `Create purchase orders for ${itemsToProcess.length} items?`,
+      description: 'One purchase order is created for each vendor, grouping the items assigned to them.',
+      confirmLabel: 'Create purchase orders',
+    });
+    if (!ok) return;
     setCreatingPOs(true);
     setMessage(null);
     const result = await createPOsFromAssignedItems({ projectId, boqItemIds: itemsToProcess });
@@ -125,7 +131,12 @@ export function VendorAssignmentTable({
   async function handleMarkReceived() {
     const toMark = orderedItems.map((i) => i.id);
     if (toMark.length === 0) return;
-    if (!confirm(`Mark ${toMark.length} items as Received?`)) return;
+    const ok = await confirm({
+      title: `Mark ${toMark.length} items as received?`,
+      description: 'All ordered items on this list will be marked as Received.',
+      confirmLabel: 'Mark as received',
+    });
+    if (!ok) return;
     setSaving(true);
     const result = await markItemsReceived({ boqItemIds: toMark, projectId });
     setSaving(false);
@@ -136,7 +147,12 @@ export function VendorAssignmentTable({
   async function handleReadyToDispatch() {
     const toMark = items.filter((i) => i.procurement_status === 'received').map((i) => i.id);
     if (toMark.length === 0) return;
-    if (!confirm(`Mark ${toMark.length} items as Ready to Dispatch?`)) return;
+    const ok = await confirm({
+      title: `Mark ${toMark.length} items as ready to dispatch?`,
+      description: 'All received items on this list will be marked as Ready to Dispatch.',
+      confirmLabel: 'Mark ready to dispatch',
+    });
+    if (!ok) return;
     setSaving(true);
     const result = await markItemsReadyToDispatch({ boqItemIds: toMark, projectId });
     setSaving(false);

@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { Button } from '@repo/ui';
+import { Button, useConfirm } from '@repo/ui';
 import { Trash2 } from 'lucide-react';
 import { deletePriceBookItem } from '@/lib/price-book-actions';
 
@@ -14,9 +14,16 @@ interface DeletePriceBookItemButtonProps {
 export function DeletePriceBookItemButton({ id, itemDescription }: DeletePriceBookItemButtonProps) {
   const router = useRouter();
   const [deleting, setDeleting] = React.useState(false);
+  const confirm = useConfirm();
 
   async function handleDelete() {
-    if (!confirm(`Delete "${itemDescription}" from the Price Book?`)) return;
+    const ok = await confirm({
+      title: `Delete "${itemDescription}" from the Price Book?`,
+      description: 'The item is removed from the Price Book list.',
+      confirmLabel: 'Delete item',
+      destructive: true,
+    });
+    if (!ok) return;
     setDeleting(true);
     const result = await deletePriceBookItem(id);
     setDeleting(false);

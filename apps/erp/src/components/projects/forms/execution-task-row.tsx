@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { Button, Badge } from '@repo/ui';
+import { Button, Badge, useConfirm } from '@repo/ui';
 import { Pencil, Trash2, ChevronDown, ChevronUp, Plus } from 'lucide-react';
 import { updateTask, deleteTask, addWorkLog, getWorkLogs } from '@/lib/tasks-actions';
 import { TaskCompletionToggle } from '@/components/projects/forms/task-completion-toggle';
@@ -232,9 +232,18 @@ export function EditTaskButton({
 export function DeleteTaskButton({ taskId, projectId }: { taskId: string; projectId: string }) {
   const router = useRouter();
   const [deleting, setDeleting] = React.useState(false);
+  const confirm = useConfirm();
 
   async function handleDelete() {
-    if (!confirm('Delete this task? This action cannot be undone.')) return;
+    if (
+      !(await confirm({
+        title: 'Delete this task?',
+        description: 'The task is removed from this project. This cannot be undone.',
+        confirmLabel: 'Delete task',
+        destructive: true,
+      }))
+    )
+      return;
     setDeleting(true);
     await deleteTask(taskId);
     setDeleting(false);

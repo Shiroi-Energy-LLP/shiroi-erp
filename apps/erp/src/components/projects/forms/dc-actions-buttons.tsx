@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { Button, Badge } from '@repo/ui';
+import { Button, Badge, useConfirm } from '@repo/ui';
 import { Download, Send, ChevronDown, ChevronUp } from 'lucide-react';
 import { submitDeliveryChallan } from '@/lib/project-step-actions';
 
@@ -62,9 +62,15 @@ export function DcSubmitButton({ projectId, challanId }: { projectId: string; ch
   const router = useRouter();
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const confirm = useConfirm();
 
   async function handleSubmit() {
-    if (!confirm('Submit and finalize this Delivery Challan? Status will change to "Dispatched".')) return;
+    const ok = await confirm({
+      title: 'Submit and finalise this delivery challan?',
+      description: 'Its status will change to "Dispatched".',
+      confirmLabel: 'Submit challan',
+    });
+    if (!ok) return;
     setLoading(true);
     setError(null);
     const result = await submitDeliveryChallan({ projectId, challanId });

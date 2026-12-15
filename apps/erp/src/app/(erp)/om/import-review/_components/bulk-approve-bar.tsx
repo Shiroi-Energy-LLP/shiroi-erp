@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Button } from '@repo/ui';
+import { Button, useConfirm } from '@repo/ui';
 import { CheckCircle2, Loader2, X } from 'lucide-react';
 import { bulkApprovePendingImports } from '@/lib/import-review-actions';
 import { useRouter } from 'next/navigation';
@@ -16,11 +16,18 @@ export function BulkApproveBar({ selectedIds, onClear }: Props) {
   const [pending, setPending] = React.useState(false);
   const [result, setResult] = React.useState<{ approved: number; failed: number } | null>(null);
   const [errors, setErrors] = React.useState<Array<{ id: string; error: string }>>([]);
+  const confirm = useConfirm();
 
   if (selectedIds.length === 0 && result === null) return null;
 
   async function handleBulkApprove() {
-    if (!window.confirm(`Approve and import ${selectedIds.length} pending row${selectedIds.length === 1 ? '' : 's'}? This creates new project + inverter + credential rows for each.`)) return;
+    const rows = `${selectedIds.length} pending row${selectedIds.length === 1 ? '' : 's'}`;
+    const ok = await confirm({
+      title: `Approve and import ${rows}?`,
+      description: 'This creates a new project, inverter and credential record for each row.',
+      confirmLabel: 'Approve and import',
+    });
+    if (!ok) return;
     setPending(true);
     const res = await bulkApprovePendingImports(selectedIds);
     setPending(false);

@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { Button } from '@repo/ui';
+import { Button, useConfirm } from '@repo/ui';
 import { attemptWon, markWonSkipMargin } from '@/lib/closure-actions';
 
 /**
@@ -35,6 +35,7 @@ export function AttemptWonButton({
   const [isSkipPending, startSkipTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const confirm = useConfirm();
 
   function handleClick() {
     setError(null);
@@ -64,15 +65,15 @@ export function AttemptWonButton({
     });
   }
 
-  function handleSkipMargin() {
-    const confirmed = window.confirm(
-      'Mark Won (skip margin check)?\n\n' +
-        'This bypasses the gross-margin check entirely. Use only for data cleanup or ' +
-        'closures where BOM cost data is not tracked.\n\n' +
-        'The proposal-gate rule still applies — if this lead has no proposal and the ' +
-        'gate bypass is not enabled, the operation will fail.\n\n' +
-        'Continue?',
-    );
+  async function handleSkipMargin() {
+    const confirmed = await confirm({
+      title: 'Mark this lead as won without the margin check?',
+      description:
+        'This skips the gross-margin check entirely. Use it only for data cleanup or ' +
+        'closures where BOM cost data is not tracked. The proposal-gate rule still applies: ' +
+        'if this lead has no proposal and the gate bypass is not enabled, it will fail.',
+      confirmLabel: 'Mark as won',
+    });
     if (!confirmed) return;
 
     const reason = window.prompt('Reason for skipping margin check (optional):', '') ?? '';

@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { Button } from '@repo/ui';
+import { Button, useConfirm } from '@repo/ui';
 import { Paperclip, Loader2, Trash2, Settings2, MessageSquare, X } from 'lucide-react';
 import { addVisitEvent, deleteVisitEvent, type VisitEventRow } from '@/lib/amc-actions';
 import { uploadProjectFile } from '@/lib/storage-client';
@@ -33,6 +33,7 @@ export function AmcVisitTimeline({ visitId, events }: AmcVisitTimelineProps) {
   const [saving, setSaving] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [deletingId, setDeletingId] = React.useState<string | null>(null);
+  const confirm = useConfirm();
 
   async function handleAdd(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -68,7 +69,13 @@ export function AmcVisitTimeline({ visitId, events }: AmcVisitTimelineProps) {
   }
 
   async function handleDelete(eventId: string) {
-    if (!confirm('Delete this update?')) return;
+    const ok = await confirm({
+      title: 'Delete this update?',
+      description: 'The update is removed from this visit’s timeline.',
+      confirmLabel: 'Delete update',
+      destructive: true,
+    });
+    if (!ok) return;
     setDeletingId(eventId);
     const result = await deleteVisitEvent(eventId);
     setDeletingId(null);

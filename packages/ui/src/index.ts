@@ -9,6 +9,7 @@ export * from './components/table';
 export * from './components/checkbox';
 export * from './components/pagination';
 export * from './components/dialog';
+export * from './components/confirm-dialog';
 export * from './components/sheet';
 export * from './components/tooltip';
 export * from './components/dropdown-menu';

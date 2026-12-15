@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
+import { useConfirm } from '@repo/ui';
 import { DataTable } from '@/components/data-table';
 import { PROJECT_COLUMNS } from '@/components/data-table/column-config';
 import { updateCellValue, bulkUpdateField } from '@/lib/inline-edit-actions';
@@ -54,6 +55,7 @@ export function ProjectsTableWrapper({
   const [selectedIds, setSelectedIds] = React.useState<string[]>([]);
   const [bulkBusy, setBulkBusy] = React.useState(false);
   const [bulkError, setBulkError] = React.useState<string | null>(null);
+  const confirm = useConfirm();
 
   async function handleCellEdit(rowId: string, field: string, value: string | number | null) {
     return updateCellValue({ entityType: 'projects', rowId, field, value });
@@ -65,9 +67,12 @@ export function ProjectsTableWrapper({
     if (!newStatus || selectedIds.length === 0) return;
 
     const label = STATUS_OPTIONS.find((s) => s.value === newStatus)?.label ?? newStatus;
-    const ok = window.confirm(
-      `Change status of ${selectedIds.length} project${selectedIds.length > 1 ? 's' : ''} to "${label}"?`,
-    );
+    const count = `${selectedIds.length} project${selectedIds.length > 1 ? 's' : ''}`;
+    const ok = await confirm({
+      title: `Change the status of ${count}?`,
+      description: `The ${count} you selected will be set to "${label}". You can change it again afterwards.`,
+      confirmLabel: 'Change status',
+    });
     if (!ok) return;
 
     setBulkBusy(true);

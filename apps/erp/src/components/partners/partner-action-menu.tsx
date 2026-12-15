@@ -20,6 +20,7 @@ import {
   Label,
   Select,
   Checkbox,
+  useConfirm,
 } from '@repo/ui';
 import { Pencil, Power, PowerOff } from 'lucide-react';
 import {
@@ -73,11 +74,20 @@ export function PartnerActionMenu({ partner }: PartnerActionMenuProps) {
   const [editOpen, setEditOpen] = React.useState(false);
   const [toggling, setToggling] = React.useState(false);
   const [toggleError, setToggleError] = React.useState<string | null>(null);
+  const confirm = useConfirm();
 
   async function handleToggleActive() {
     const action = partner.is_active ? 'disable' : 'enable';
     const verb = partner.is_active ? 'Disable' : 'Enable';
-    if (!confirm(`${verb} partner "${partner.partner_name}"?`)) return;
+    const ok = await confirm({
+      title: `${verb} the partner "${partner.partner_name}"?`,
+      description: partner.is_active
+        ? 'The partner is marked inactive. You can enable them again later.'
+        : 'The partner is marked active again.',
+      confirmLabel: `${verb} partner`,
+      destructive: partner.is_active,
+    });
+    if (!ok) return;
 
     setToggling(true);
     setToggleError(null);

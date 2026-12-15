@@ -13,7 +13,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { Button } from '@repo/ui';
+import { Button, useConfirm } from '@repo/ui';
 import { Send, Zap, Package, Pencil, Check, X } from 'lucide-react';
 import { formatINR } from '@repo/ui/formatters';
 import type { Database } from '@repo/types/database';
@@ -75,6 +75,7 @@ export function BoqEditableTable({
   const [draft, setDraft] = React.useState<{ quantity: string; rate: string }>({ quantity: '', rate: '' });
   const [editSaving, setEditSaving] = React.useState(false);
   const [editError, setEditError] = React.useState<string | null>(null);
+  const confirm = useConfirm();
 
   const canEdit = EDITABLE_ROLES.includes(viewerRole);
   const assignable = items.filter((i) => i.procurement_status === 'yet_to_place');
@@ -121,7 +122,12 @@ export function BoqEditableTable({
       setMessage('Select at least one BOQ item first');
       return;
     }
-    if (!confirm(`Skip RFQ and create a Purchase Order for ${selected.size} items directly?`)) {
+    const ok = await confirm({
+      title: `Create a purchase order for ${selected.size} items without an RFQ?`,
+      description: 'This skips the RFQ step and creates the purchase order directly for the selected vendor.',
+      confirmLabel: 'Create purchase order',
+    });
+    if (!ok) {
       return;
     }
     setSaving(true);

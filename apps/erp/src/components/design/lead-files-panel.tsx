@@ -21,7 +21,7 @@
  */
 import * as React from 'react';
 import { createClient } from '@repo/supabase/client';
-import { Button, Select } from '@repo/ui';
+import { Button, Select, useConfirm } from '@repo/ui';
 import {
   Upload,
   PenTool,
@@ -57,6 +57,7 @@ export function LeadFilesPanel({ leadId, readOnly = false }: LeadFilesPanelProps
   const [loading, setLoading] = React.useState(true);
   const [uploading, setUploading] = React.useState(false);
   const [moving, setMoving] = React.useState(false);
+  const confirm = useConfirm();
   const [selectedCategory, setSelectedCategory] = React.useState('drawings');
   const [dragOverCategory, setDragOverCategory] = React.useState<string | null>(null);
 
@@ -158,7 +159,13 @@ export function LeadFilesPanel({ leadId, readOnly = false }: LeadFilesPanelProps
   }
 
   async function handleDelete(file: FileInfo) {
-    if (!confirm(`Delete "${file.name.replace(/^\d+_/, '')}"? This cannot be undone.`)) return;
+    const ok = await confirm({
+      title: `Delete "${file.name.replace(/^\d+_/, '')}"?`,
+      description: 'The file is permanently removed from storage. This cannot be undone.',
+      confirmLabel: 'Delete file',
+      destructive: true,
+    });
+    if (!ok) return;
     const supabase = createClient();
     const { error } = await supabase.storage
       .from(file.bucket)

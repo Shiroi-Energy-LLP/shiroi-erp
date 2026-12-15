@@ -15,7 +15,7 @@
  */
 import * as React from 'react';
 import { createClient } from '@repo/supabase/client';
-import { Card, CardHeader, CardTitle, CardContent, Button, Select } from '@repo/ui';
+import { Card, CardHeader, CardTitle, CardContent, Button, Select, useConfirm } from '@repo/ui';
 import { Upload, Camera, Users } from 'lucide-react';
 import { ImageViewer, type ViewableImage } from '@/components/ui/image-viewer';
 
@@ -48,6 +48,7 @@ export function ProjectFiles({
   const [files, setFiles] = React.useState<Record<string, FileInfo[]>>({});
   const [loading, setLoading] = React.useState(true);
   const [uploading, setUploading] = React.useState(false);
+  const confirm = useConfirm();
   const [moving, setMoving] = React.useState(false);
   const [selectedCategory, setSelectedCategory] = React.useState('general');
   const [dragOverCategory, setDragOverCategory] = React.useState<string | null>(null);
@@ -111,7 +112,15 @@ export function ProjectFiles({
   }
 
   async function handleDelete(file: FileInfo) {
-    if (!confirm(`Delete "${file.name.replace(/^\d+_/, '')}"? This cannot be undone.`)) return;
+    if (
+      !(await confirm({
+        title: `Delete "${file.name.replace(/^\d+_/, '')}"?`,
+        description: 'The file is permanently removed from storage. This cannot be undone.',
+        confirmLabel: 'Delete file',
+        destructive: true,
+      }))
+    )
+      return;
     const supabase = createClient();
     const { error } = await supabase.storage
       .from(file.bucket)

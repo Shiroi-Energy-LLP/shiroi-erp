@@ -2,16 +2,23 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { Button } from '@repo/ui';
+import { Button, useConfirm } from '@repo/ui';
 import { Trash2 } from 'lucide-react';
 import { deleteTask } from '@/lib/tasks-actions';
 
 export function DeleteTaskButton({ taskId, title }: { taskId: string; title: string }) {
   const router = useRouter();
   const [deleting, setDeleting] = React.useState(false);
+  const confirm = useConfirm();
 
   async function handleDelete() {
-    if (!confirm(`Delete task "${title}"?`)) return;
+    const ok = await confirm({
+      title: `Delete the task "${title}"?`,
+      description: 'The task is removed from the task list.',
+      confirmLabel: 'Delete task',
+      destructive: true,
+    });
+    if (!ok) return;
     setDeleting(true);
     const result = await deleteTask(taskId);
     setDeleting(false);
