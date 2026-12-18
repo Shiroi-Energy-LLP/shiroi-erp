@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { Activity, FileText, MoreHorizontal } from 'lucide-react';
+import { Activity, FileText, MoreHorizontal, PanelRightOpen } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,18 +12,7 @@ import {
 } from '@repo/ui';
 import type { CustomCellArgs } from '@/components/data-table/data-table';
 import { PROJECT_PHASES } from '@/lib/project-phases';
-
-/** Soft pill + dot colours per project status (list view). */
-const STATUS_PILL: Record<string, { pill: string; dot: string }> = {
-  order_received: { pill: 'bg-blue-50 text-blue-700', dot: 'bg-blue-600' },
-  yet_to_start: { pill: 'bg-n-100 text-n-700', dot: 'bg-n-500' },
-  in_progress: { pill: 'bg-amber-50 text-amber-800', dot: 'bg-amber-500' },
-  completed: { pill: 'bg-emerald-50 text-emerald-700', dot: 'bg-emerald-600' },
-  holding_shiroi: { pill: 'bg-orange-50 text-orange-700', dot: 'bg-orange-500' },
-  holding_client: { pill: 'bg-red-50 text-red-700', dot: 'bg-red-500' },
-  waiting_net_metering: { pill: 'bg-purple-50 text-purple-700', dot: 'bg-purple-600' },
-  meter_client_scope: { pill: 'bg-sky-50 text-sky-700', dot: 'bg-sky-600' },
-};
+import { PROJECT_STATUS_PILL } from '@/components/projects/project-status-constants';
 
 function sentenceCase(label: string): string {
   return label.charAt(0).toUpperCase() + label.slice(1).toLowerCase();
@@ -33,7 +22,15 @@ function sentenceCase(label: string): string {
  * Projects-list cell overrides for <DataTable customCell>. Returns undefined
  * for columns it doesn't handle so the generic renderer takes over.
  */
-export function renderProjectListCell({ row, col, editableProps }: CustomCellArgs): React.ReactNode | undefined {
+export interface ProjectListCellOptions {
+  /** Open the quick-view panel for a row. */
+  onPeek?: (id: string, preview: { client: string; projectName: string | null }) => void;
+}
+
+export function renderProjectListCell(
+  { row, col, editableProps }: CustomCellArgs,
+  options: ProjectListCellOptions = {},
+): React.ReactNode | undefined {
   const id = String(row.id ?? '');
   const base = `/projects/${id}`;
 
@@ -54,7 +51,7 @@ export function renderProjectListCell({ row, col, editableProps }: CustomCellArg
 
   if (col.key === 'status' && row.status) {
     const status = String(row.status);
-    const colors = STATUS_PILL[status] ?? { pill: 'bg-n-100 text-n-700', dot: 'bg-n-500' };
+    const colors = PROJECT_STATUS_PILL[status] ?? { pill: 'bg-n-100 text-n-700', dot: 'bg-n-500' };
     const label = col.options?.find((o) => o.value === status)?.label ?? status.replace(/_/g, ' ');
     return (
       <span {...editableProps}>
@@ -85,6 +82,22 @@ export function renderProjectListCell({ row, col, editableProps }: CustomCellArg
   if (col.key === 'actions') {
     return (
       <div className="flex items-center justify-end gap-3">
+        {options.onPeek && (
+          <button
+            type="button"
+            title="Quick view: 12 steps"
+            aria-label="Quick view"
+            onClick={() =>
+              options.onPeek?.(id, {
+                client: String(row.client_name ?? row.customer_name ?? '—'),
+                projectName: typeof row.project_name === 'string' && row.project_name.trim() ? row.project_name.trim() : null,
+              })
+            }
+            className="inline-flex items-center gap-1 rounded-md border border-n-200 px-2 py-1 text-xs font-medium text-n-700 hover:border-shiroi-gold hover:text-shiroi-gold-dark"
+          >
+            <PanelRightOpen className="h-3.5 w-3.5" aria-hidden /> Steps
+          </button>
+        )}
         <Link
           href={`${base}?tab=execution`}
           prefetch={false}

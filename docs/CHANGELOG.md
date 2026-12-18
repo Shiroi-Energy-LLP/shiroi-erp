@@ -10,6 +10,7 @@ Format: `[YYYY-MM-DD] <headline> → <migration(s) if any> · <spec if any> · <
 
 ## December 2026
 
+- **[2026-12-18]** feat(projects): Projects list quick view. A `Steps` button in each row's Actions opens a right-side panel over the list: client/project, code, kWp, city, status, steps ring (x/12), Open full project, and the 12 steps by phase (next highlighted; click opens that step). Checklist shared with the detail drawer. · projects
 - **[2026-12-18]** feat(projects): restyle to reference mocks. Detail header: system-type pill, icon meta row (client · kWp · ₹ · city), progress ring (steps x/12, opens drawer); phase cards with PHASE n eyebrow, icon, step list. List: one white frame with view tabs + search/status/year/Columns on one row, stacked Client / Project column, dot status pills, Actions (Activities · Documents · … menu). DataTable gains opt-in `inlineToolbar` + `customCell`. · projects
 - **[2026-12-18]** feat(projects): project detail nav → 4 phase cards (Pre-Construction / Implementation / Handover / Post-Care & Docs, each with x/y done) + active phase's step tabs; no horizontal scroll. New right-side `Steps x/12` drawer: 12-step checklist by phase, next step highlighted, "More" (Invoices/Progress/Materials/DC Certs/Performance). `?tab=` URLs unchanged. → module: projects
 - **[2026-12-18]** feat(projects): Projects list drops the status KPI card strip (total size + per-status counts) so more table rows fit on screen; the status summary query is no longer fetched · projects
