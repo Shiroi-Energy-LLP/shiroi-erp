@@ -28,7 +28,7 @@ import { DataReviewBanner } from '@/components/dashboard/data-review-banner';
 import {
   getExpectedOrders,
   getExpectedPayments,
-  splitWeekAndMonthOnly,
+  splitByWeek,
 } from '@/lib/dashboard-expected-queries';
 
 export async function FounderDashboard() {
@@ -45,9 +45,7 @@ export async function FounderDashboard() {
     cashSummary,
     amcSummary,
     syncHealth,
-    expectedOrdersWeek,
     expectedOrdersMonth,
-    expectedPaymentsWeek,
     expectedPaymentsMonth,
     pendingClosureCount,
   ] = await Promise.all([
@@ -59,23 +57,14 @@ export async function FounderDashboard() {
     getCachedCompanyCashSummary(),
     getCachedAmcMonthlySummary(),
     getZohoSyncHealth(),
-    getExpectedOrders(7),
     getExpectedOrders(30),
-    getExpectedPayments(7),
     getExpectedPayments(30),
     countPendingClosureApprovals(),
   ]);
 
-  const orders = splitWeekAndMonthOnly(
-    expectedOrdersWeek,
-    expectedOrdersMonth,
-    (r) => r.lead_id,
-  );
-  const payments = splitWeekAndMonthOnly(
-    expectedPaymentsWeek,
-    expectedPaymentsMonth,
-    (r) => `${r.project_id}::${r.milestone_order}`,
-  );
+  // One 30-day call each, split client-side (was 4 RPCs: 7-day + 30-day twice).
+  const orders = splitByWeek(expectedOrdersMonth);
+  const payments = splitByWeek(expectedPaymentsMonth);
   const payrollDays = daysUntilPayroll();
   const firstName = profile?.full_name?.split(' ')[0] ?? 'there';
 

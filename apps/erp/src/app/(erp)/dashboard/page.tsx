@@ -1,6 +1,5 @@
 import { getUserProfile } from '@/lib/auth';
 import { redirect } from 'next/navigation';
-import { WelcomePopup } from '@/components/welcome-popup';
 import { ProposalGateBanner } from '@/components/proposal-gate-banner';
 import { FounderDashboard } from './founder-dashboard';
 import { PMDashboard } from './pm-dashboard';
@@ -58,7 +57,6 @@ export default async function DashboardPage({
 
   return (
     <div className="space-y-4">
-      <WelcomePopup fullName={profile.full_name} />
       <ProposalGateBanner />
       {dashboard}
     </div>

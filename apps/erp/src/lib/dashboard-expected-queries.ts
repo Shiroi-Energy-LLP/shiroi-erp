@@ -72,14 +72,20 @@ export async function getExpectedPayments(windowDays: number): Promise<ExpectedP
   }));
 }
 
-export function splitWeekAndMonthOnly<T extends { lead_id?: string; project_id?: string; milestone_order?: number }>(
-  weekRows: T[],
+
+/**
+ * Splits ONE 30-day result set into "this week" (days_until <= 7) and the rest.
+ * Both RPCs window on `date BETWEEN CURRENT_DATE AND CURRENT_DATE + window_days`
+ * and return `days_until = date - CURRENT_DATE`, so the 7-day call is exactly
+ * this subset of the 30-day call. Use this instead of calling the RPC twice
+ * (perf: get_expected_payments is a heavy correlated query).
+ */
+export function splitByWeek<T extends { days_until: number }>(
   monthRows: T[],
-  keyFn: (row: T) => string,
+  weekDays = 7,
 ): { week: T[]; monthOnly: T[] } {
-  const weekKeys = new Set(weekRows.map(keyFn));
   return {
-    week: weekRows,
-    monthOnly: monthRows.filter((r) => !weekKeys.has(keyFn(r))),
+    week: monthRows.filter((r) => r.days_until <= weekDays),
+    monthOnly: monthRows.filter((r) => r.days_until > weekDays),
   };
 }

@@ -1,8 +1,9 @@
 import { Suspense } from 'react';
 import { redirect } from 'next/navigation';
-import { requireAuth, getUserProfile } from '@/lib/auth';
+import { requireAuth, getUserProfile, getLoginSessionId } from '@/lib/auth';
 import { Sidebar } from '@/components/sidebar';
 import { Topbar } from '@/components/topbar';
+import { WelcomePopup } from '@/components/welcome-popup';
 import { SkipToContent, LogoMark } from '@repo/ui';
 
 export default async function ERPLayout({
@@ -11,7 +12,7 @@ export default async function ERPLayout({
   children: React.ReactNode;
 }) {
   await requireAuth();
-  const profile = await getUserProfile();
+  const [profile, loginSessionId] = await Promise.all([getUserProfile(), getLoginSessionId()]);
 
   if (!profile) {
     redirect('/login');
@@ -20,6 +21,7 @@ export default async function ERPLayout({
   return (
     <div className="flex h-screen bg-n-050">
       <SkipToContent />
+      <WelcomePopup fullName={profile.full_name} sessionId={loginSessionId} />
       <Suspense fallback={<SidebarFallback />}>
         <Sidebar role={profile.role} />
       </Suspense>
