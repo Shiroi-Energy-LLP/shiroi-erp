@@ -46,9 +46,11 @@ interface ProjectHeaderProps {
     ceig_cleared: boolean;
     automation_paused: boolean;
   };
+  /** Extra controls rendered at the far right (e.g. the Steps drawer button). */
+  actions?: React.ReactNode;
 }
 
-export function ProjectHeader({ project }: ProjectHeaderProps) {
+export function ProjectHeader({ project, actions }: ProjectHeaderProps) {
   const router = useRouter();
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -136,6 +138,8 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
           <div className="text-2xl font-bold text-n-950">{project.completion_pct}%</div>
           <div className="text-xs text-n-500">Complete</div>
         </div>
+
+        {actions && <div className="border-l border-n-200 pl-3">{actions}</div>}
       </div>
     </div>
   );
