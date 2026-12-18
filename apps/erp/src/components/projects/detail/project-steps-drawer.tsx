@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { Check, ListChecks } from 'lucide-react';
+import { Check } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
@@ -20,13 +20,16 @@ import {
   findNextPendingStep,
 } from '@/lib/project-phases';
 
+const RING_R = 20;
+const RING_C = 2 * Math.PI * RING_R;
+
 interface ProjectStepsDrawerProps {
   projectId: string;
   completedStages: Record<string, boolean>;
 }
 
 /**
- * Right-side flyout with the full 12-step checklist grouped by phase.
+ * Right-side flyout (opened from the progress ring in the header) with the full 12-step checklist grouped by phase.
  * Slides over the page (doesn't push content) so the Details tab's
  * 3-column grid isn't squeezed on tablets. Clicking a step navigates
  * and closes the drawer.
@@ -47,10 +50,27 @@ export function ProjectStepsDrawer({ projectId, completedStages }: ProjectStepsD
       <SheetTrigger asChild>
         <button
           type="button"
-          className="inline-flex h-9 items-center gap-2 rounded-md border border-n-200 bg-white px-3 text-sm font-medium text-n-700 hover:bg-n-50 focus:outline-none focus:ring-2 focus:ring-shiroi-gold/30"
+          aria-label={`Workflow steps: ${done} of ${total} done. Open checklist`}
+          title="Open the 12-step checklist"
+          className="relative h-12 w-12 shrink-0 rounded-full focus:outline-none focus:ring-2 focus:ring-shiroi-gold/40 hover:opacity-90"
         >
-          <ListChecks className="h-4 w-4" />
-          Steps {done}/{total}
+          <svg viewBox="0 0 48 48" className="h-12 w-12 -rotate-90" aria-hidden>
+            <circle cx="24" cy="24" r={RING_R} fill="none" strokeWidth="5" className="stroke-n-150" />
+            <circle
+              cx="24"
+              cy="24"
+              r={RING_R}
+              fill="none"
+              strokeWidth="5"
+              strokeLinecap="round"
+              className="stroke-amber-600 transition-[stroke-dashoffset]"
+              strokeDasharray={RING_C}
+              strokeDashoffset={RING_C * (1 - done / total)}
+            />
+          </svg>
+          <span className="absolute inset-0 flex items-center justify-center text-xs font-bold text-n-800">
+            {done}/{total}
+          </span>
         </button>
       </SheetTrigger>
       <SheetContent side="right" className="flex flex-col p-0">

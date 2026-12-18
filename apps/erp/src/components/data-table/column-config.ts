@@ -20,14 +20,17 @@ export interface ColumnDef {
   wrap?: boolean;
   /** Field type for inline edit and filter operators.
    *  'fy' = fiscal-year dropdown (writes order_date); 'activities_link' = link to the
-   *  project's Execution → Activities tab. */
-  fieldType: 'text' | 'number' | 'date' | 'select' | 'badge' | 'currency' | 'phone' | 'email' | 'link' | 'fy' | 'activities_link';
+   *  project's Execution → Activities tab; 'custom' = rendered by the DataTable's
+   *  `customCell` prop (entity-specific cells such as the projects Actions column). */
+  fieldType: 'text' | 'number' | 'date' | 'select' | 'badge' | 'currency' | 'phone' | 'email' | 'link' | 'fy' | 'activities_link' | 'custom';
   /** Options for select-type fields */
   options?: { value: string; label: string }[];
   /** Format function name (handled in renderer) */
   format?: 'date' | 'datetime' | 'currency' | 'percentage' | 'phone';
   /** Is this a frozen/pinned column? */
   frozen?: boolean;
+  /** Header + cell alignment (default left). */
+  align?: 'left' | 'right';
 }
 
 export type EntityType = 'leads' | 'proposals' | 'projects' | 'contacts' | 'companies' | 'vendors' | 'purchase_orders' | 'bom_items';
@@ -131,9 +134,11 @@ export const PROPOSAL_COLUMNS: ColumnDef[] = [
 // ── Projects columns ──
 
 export const PROJECT_COLUMNS: ColumnDef[] = [
-  // Client Name = linked company, falling back to the customer name. It is the row link.
-  { key: 'client_name', label: 'Client Name', sortKey: 'customer_name', defaultVisible: true, sortable: true, editable: false, fieldType: 'text', frozen: true },
-  { key: 'project_name', label: 'Project Name', defaultVisible: true, sortable: false, editable: true, fieldType: 'text' },
+  // Client / Project = client name (bold, row link) with the project name beneath it.
+  { key: 'client_project', label: 'Client / Project', sortKey: 'customer_name', defaultVisible: true, sortable: true, editable: false, fieldType: 'custom', frozen: true },
+  // Client Name = linked company, falling back to the customer name. Also a row link.
+  { key: 'client_name', label: 'Client Name', sortKey: 'customer_name', defaultVisible: false, sortable: true, editable: false, fieldType: 'text' },
+  { key: 'project_name', label: 'Project Name', defaultVisible: false, sortable: false, editable: true, fieldType: 'text' },
   // Project # is the row link no longer; Client Name is. Hidden by default, plain code when toggled on.
   { key: 'project_number', label: 'Project #', sortKey: 'project_number', defaultVisible: false, sortable: true, editable: false, fieldType: 'text' },
   { key: 'customer_name', label: 'Customer', sortKey: 'customer_name', defaultVisible: false, sortable: true, editable: true, fieldType: 'link' },
@@ -151,9 +156,11 @@ export const PROJECT_COLUMNS: ColumnDef[] = [
       { value: 'waiting_net_metering', label: 'Waiting for Net Metering' },
       { value: 'meter_client_scope', label: 'Meter - Client Scope' },
     ] },
-  { key: 'notes', label: 'Notes', defaultVisible: true, sortable: false, editable: true, fieldType: 'text', wrap: true, width: '220px' },
-  { key: 'activities', label: 'Activities', defaultVisible: true, sortable: false, editable: false, fieldType: 'activities_link' },
+  { key: 'notes', label: 'Notes', defaultVisible: false, sortable: false, editable: true, fieldType: 'text', wrap: true, width: '220px' },
+  { key: 'activities', label: 'Activities', defaultVisible: false, sortable: false, editable: false, fieldType: 'activities_link' },
   { key: 'year', label: 'Year', sortKey: 'order_date', defaultVisible: true, sortable: true, editable: true, fieldType: 'fy' },
+  // Actions = Activities link + Documents shortcut + "…" quick-jump menu (projects-list-cells.tsx).
+  { key: 'actions', label: 'Actions', defaultVisible: true, sortable: false, editable: false, fieldType: 'custom', align: 'right' },
   // Expected Start / Expected Completion reuse the Timeline-box planned dates (mig 004a);
   // Next Follow-up (mig 212) trigger-syncs an open project_followup task to the PM.
   { key: 'planned_start_date', label: 'Expected Start', sortKey: 'planned_start_date', defaultVisible: false, sortable: true, editable: true, fieldType: 'date', format: 'date' },
@@ -294,12 +301,12 @@ export const ENTITY_COLUMNS: Record<EntityType, ColumnDef[]> = {
 
 /**
  * Projects saved views (table_views) may still list the old combined
- * `customer_project` column. Expand it in place to Client Name + Project Name.
+ * `customer_project` column. Map it in place to the stacked Client / Project column.
  */
 export function splitLegacyProjectColumns(columns: string[]): string[] {
   if (!columns.includes('customer_project')) return columns;
-  const rest = columns.filter((key) => key !== 'project_name' && key !== 'client_name');
-  return rest.flatMap((key) => (key === 'customer_project' ? ['client_name', 'project_name'] : [key]));
+  const rest = columns.filter((key) => key !== 'client_project');
+  return rest.map((key) => (key === 'customer_project' ? 'client_project' : key));
 }
 
 /** Get default visible columns for an entity */

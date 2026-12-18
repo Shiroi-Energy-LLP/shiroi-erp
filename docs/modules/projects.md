@@ -208,7 +208,8 @@ apps/erp/src/app/(erp)/projects/
 
 apps/erp/src/components/projects/
   detail/project-stepper.tsx    ← 4 phase cards + active phase's step tabs (model: lib/project-phases.ts)
-  detail/project-steps-drawer.tsx ← right flyout: 12-step checklist + "More" extra views
+  detail/project-steps-drawer.tsx ← right flyout (header progress ring): 12-step checklist + "More" extra views
+  projects-list-cells.tsx       ← list cell overrides (Client / Project, status pill, kWp, Actions) via DataTable customCell
   detail/project-header.tsx
   detail/{financial-box,system-config-box,customer-info-box,timeline-team-box}.tsx
   detail/documents-tab.tsx
