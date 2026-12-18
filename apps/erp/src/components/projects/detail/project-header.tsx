@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { setProjectStatus } from '@/lib/project-detail-actions';
 import { PROJECT_STATUS_LABELS } from '@/components/projects/project-status-badge';
 import { formatINR } from '@repo/ui/formatters';
+import { Building2, MapPin, Zap } from 'lucide-react';
 import type { Database } from '@repo/types/database';
 
 type ProjectStatus = Database['public']['Enums']['project_status'];
@@ -14,11 +15,26 @@ const STATUS_STYLES: Record<ProjectStatus, string> = {
   order_received: 'bg-blue-50 text-blue-700 border-blue-200',
   yet_to_start: 'bg-n-100 text-n-700 border-n-300',
   in_progress: 'bg-amber-50 text-amber-700 border-amber-200',
-  completed: 'bg-green-50 text-green-700 border-green-200',
+  completed: 'bg-emerald-50 text-emerald-700 border-emerald-300',
   holding_shiroi: 'bg-orange-50 text-orange-700 border-orange-200',
   holding_client: 'bg-red-50 text-red-700 border-red-200',
   waiting_net_metering: 'bg-purple-50 text-purple-700 border-purple-200',
   meter_client_scope: 'bg-sky-50 text-sky-700 border-sky-200',
+};
+
+const SYSTEM_TYPE_LABELS: Record<string, string> = {
+  on_grid: 'On-Grid Solar',
+  off_grid: 'Off-Grid Solar',
+  hybrid: 'Hybrid Solar',
+};
+
+const STATE_SHORT: Record<string, string> = {
+  'Tamil Nadu': 'TN',
+  Karnataka: 'KA',
+  Kerala: 'KL',
+  'Andhra Pradesh': 'AP',
+  Puducherry: 'PY',
+  Telangana: 'TS',
 };
 
 const STATUS_ORDER: ProjectStatus[] = [
@@ -45,6 +61,8 @@ interface ProjectHeaderProps {
     ceig_required: boolean;
     ceig_cleared: boolean;
     automation_paused: boolean;
+    site_city?: string | null;
+    site_state?: string | null;
   };
   /** Extra controls rendered at the far right (e.g. the Steps drawer button). */
   actions?: React.ReactNode;
@@ -81,30 +99,49 @@ export function ProjectHeader({ project, actions }: ProjectHeaderProps) {
     router.refresh();
   }
 
+  const typeLabel = SYSTEM_TYPE_LABELS[project.system_type] ?? project.system_type.replace(/_/g, ' ');
+  const location = [project.site_city, project.site_state ? (STATE_SHORT[project.site_state] ?? project.site_state) : null]
+    .filter(Boolean)
+    .join(', ');
+
   return (
-    <div className="flex items-center justify-between gap-4 flex-wrap">
-      <div className="space-y-1 min-w-0">
-        <div className="flex items-center gap-3">
-          <Link href="/projects" className="text-sm text-n-500 hover:text-shiroi-gold-dark">
+    <div className="flex items-start justify-between gap-4 flex-wrap border-b border-n-200 pb-4">
+      <div className="space-y-1.5 min-w-0">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <Link href="/projects" className="text-base text-n-500 hover:text-shiroi-gold-dark">
             Projects
           </Link>
           <span className="text-n-400">/</span>
-          <h1 className="text-2xl font-bold text-n-950 font-mono truncate">
-            {project.project_number}
-          </h1>
+          <h1 className="text-2xl font-bold text-n-950 truncate">{project.project_number}</h1>
+          <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
+            {typeLabel}
+          </span>
         </div>
-        <div className="flex items-center gap-3 flex-wrap">
-          <span className="text-sm text-n-600">{project.customer_name}</span>
-          <span className="text-sm text-n-500">
+        <div className="flex items-center gap-x-2.5 gap-y-1 flex-wrap text-sm text-n-700">
+          <span className="inline-flex items-center gap-1.5 font-medium text-n-900">
+            <Building2 className="h-4 w-4 text-n-500" aria-hidden />
+            {project.customer_name}
+          </span>
+          <Dot />
+          <span className="inline-flex items-center gap-1.5">
+            <Zap className="h-4 w-4 text-amber-500" aria-hidden />
             {project.system_size_kwp} kWp · {project.system_type.replace(/_/g, ' ')}
           </span>
-          <span className="text-sm font-mono text-n-600">
-            {formatINR(project.contracted_value)}
-          </span>
+          <Dot />
+          <span className="font-mono">{formatINR(project.contracted_value)}</span>
+          {location && (
+            <>
+              <Dot />
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="h-4 w-4 text-n-500" aria-hidden />
+                {location}
+              </span>
+            </>
+          )}
         </div>
       </div>
 
-      <div className="flex items-center gap-3 flex-wrap justify-end">
+      <div className="flex items-center gap-4 flex-wrap justify-end">
         {project.ceig_required && !project.ceig_cleared && (
           <div className="px-2.5 py-1 bg-[#FFF7ED] border border-[#9A3412] rounded-md text-xs text-[#9A3412] font-medium">
             CEIG Pending
@@ -117,13 +154,16 @@ export function ProjectHeader({ project, actions }: ProjectHeaderProps) {
         )}
 
         {/* Editable status dropdown */}
-        <div className="flex flex-col items-end gap-0.5">
-          <label className="text-xs uppercase tracking-wider text-n-500">Status</label>
+        <div className="flex flex-col items-end gap-1">
+          <label htmlFor="project-status" className="text-xs font-semibold uppercase tracking-wider text-n-500">
+            Status
+          </label>
           <select
+            id="project-status"
             value={project.status}
             disabled={busy}
             onChange={handleStatusChange}
-            className={`h-9 text-sm font-medium rounded-md border px-2.5 pr-8 focus:outline-none focus:ring-2 focus:ring-shiroi-gold/30 ${STATUS_STYLES[project.status]} disabled:opacity-60`}
+            className={`h-10 min-w-[11rem] text-sm font-semibold rounded-lg border px-3 pr-8 focus:outline-none focus:ring-2 focus:ring-shiroi-gold/30 ${STATUS_STYLES[project.status]} disabled:opacity-60`}
           >
             {STATUS_ORDER.map((s) => (
               <option key={s} value={s}>
@@ -134,13 +174,18 @@ export function ProjectHeader({ project, actions }: ProjectHeaderProps) {
           {error && <span className="text-xs text-red-600">{error}</span>}
         </div>
 
-        <div className="text-right border-l border-n-200 pl-3">
-          <div className="text-2xl font-bold text-n-950">{project.completion_pct}%</div>
-          <div className="text-xs text-n-500">Complete</div>
+        <div className="flex items-center gap-3 border-l border-n-200 pl-4">
+          {actions}
+          <div>
+            <div className="text-2xl font-bold leading-none text-n-950">{project.completion_pct}%</div>
+            <div className="mt-1 text-xs text-n-500">Complete</div>
+          </div>
         </div>
-
-        {actions && <div className="border-l border-n-200 pl-3">{actions}</div>}
       </div>
     </div>
   );
+}
+
+function Dot() {
+  return <span className="text-n-300" aria-hidden>•</span>;
 }

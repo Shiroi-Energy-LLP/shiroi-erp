@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { DataTable } from '@/components/data-table';
 import { PROJECT_COLUMNS } from '@/components/data-table/column-config';
 import { updateCellValue, bulkUpdateField } from '@/lib/inline-edit-actions';
+import { renderProjectListCell } from '@/components/projects/projects-list-cells';
 
 interface ProjectsTableWrapperProps {
   /** Filter bar JSX rendered from the server page (FilterBar + FilterSelect + SearchInput) */
@@ -88,86 +89,73 @@ export function ProjectsTableWrapper({
     router.refresh();
   }
 
-  return (
-    // Fill main's viewport height so the table scrolls inside its own frame
-    // (filter bar + column header stay fixed) instead of the whole page scrolling.
-    <div className="flex h-full min-h-0 flex-col">
-      {/*
-        Filter bar + (conditional) bulk action bar — the ONLY fixed band.
-        `-mt-4 lg:-mt-6` pulls it flush under the "Projects" topbar (merged white
-        header); `-mx-4 lg:-mx-6` spans the full content width. The KPIs, Views
-        and rows all scroll below it.
-      */}
-      <div className="shrink-0 -mx-4 -mt-4 lg:-mx-6 lg:-mt-6 border-b border-n-200 bg-white">
-        <div className="px-4 lg:px-6 py-3">{filterBar}</div>
-        {selectedIds.length > 0 && (
-          <div className="border-t border-n-200 px-4 lg:px-6 py-2 bg-shiroi-gold/5 flex items-center gap-3 flex-wrap">
-            <span className="text-xs text-shiroi-gold-dark font-semibold">
-              {selectedIds.length} selected
-            </span>
-            <div className="flex items-center gap-2">
-              <label className="text-xs text-n-600">Change status to:</label>
-              <select
-                disabled={bulkBusy}
-                defaultValue=""
-                onChange={handleBulkStatus}
-                className="h-7 text-xs border border-n-300 rounded px-2 bg-white hover:border-shiroi-gold focus:outline-none focus:ring-1 focus:ring-shiroi-gold disabled:opacity-50"
-              >
-                <option value="" disabled>
-                  {bulkBusy ? 'Updating…' : 'Pick a status'}
-                </option>
-                {STATUS_OPTIONS.map((s) => (
-                  <option key={s.value} value={s.value}>
-                    {s.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <button
-              type="button"
-              onClick={() => setSelectedIds([])}
-              className="text-xs text-n-500 hover:text-n-900 underline underline-offset-2"
-            >
-              Clear selection
-            </button>
-            {bulkError && (
-              <span className="text-xs text-red-600 bg-red-50 px-2 py-1 rounded border border-red-200">
-                {bulkError}
-              </span>
-            )}
-          </div>
-        )}
-      </div>
+  const bulkBar = (
+    <div className="flex items-center gap-3 flex-wrap rounded-md bg-shiroi-gold/5 px-2 py-1">
+      <span className="text-xs text-shiroi-gold-dark font-semibold">
+        {selectedIds.length} selected
+      </span>
+      <select
+        disabled={bulkBusy}
+        defaultValue=""
+        onChange={handleBulkStatus}
+        aria-label="Change status of selected projects"
+        className="h-7 text-xs border border-n-300 rounded px-2 bg-white hover:border-shiroi-gold focus:outline-none focus:ring-1 focus:ring-shiroi-gold disabled:opacity-50"
+      >
+        <option value="" disabled>
+          {bulkBusy ? 'Updating…' : 'Change status to…'}
+        </option>
+        {STATUS_OPTIONS.map((s) => (
+          <option key={s.value} value={s.value}>
+            {s.label}
+          </option>
+        ))}
+      </select>
+      <button
+        type="button"
+        onClick={() => setSelectedIds([])}
+        className="text-xs text-n-500 hover:text-n-900 underline underline-offset-2"
+      >
+        Clear
+      </button>
+      {bulkError && (
+        <span className="text-xs text-red-600 bg-red-50 px-2 py-1 rounded border border-red-200">
+          {bulkError}
+        </span>
+      )}
+    </div>
+  );
 
-      {/* Scroll region: KPIs + Views + rows all scroll; the column header freezes
-          at the top (just under the fixed filter band) once the KPIs/Views pass. */}
-      <div className="min-h-0 flex-1 overflow-auto">
-        <div className="space-y-4 pt-4">
-          {summaryHeader}
-          <DataTable
-            containedScroll
-            entityType="projects"
-            allColumns={PROJECT_COLUMNS}
-            visibleColumns={visibleColumns}
-            data={data}
-            total={total}
-            page={page}
-            pageSize={pageSize}
-            totalPages={totalPages}
-            sortColumn={sortColumn}
-            sortDirection={sortDirection}
-            currentFilters={currentFilters}
-            views={views}
-            activeViewId={activeViewId}
-            linkPrefix="/projects"
-            linkField="client_name"
-            prefetch={false}
-            onSelectionChange={setSelectedIds}
-            selectedIds={selectedIds}
-            onCellEdit={handleCellEdit}
-            bulkActions={null}
-          />
-        </div>
+  return (
+    // Fill main's viewport height: the tabs + filters row stays fixed inside the
+    // white frame and only the rows scroll (DataTable inlineToolbar + containedScroll).
+    <div className="flex h-full min-h-0 flex-col gap-4">
+      {summaryHeader}
+      <div className="min-h-0 flex-1">
+        <DataTable
+          containedScroll
+          entityType="projects"
+          allColumns={PROJECT_COLUMNS}
+          visibleColumns={visibleColumns}
+          data={data}
+          total={total}
+          page={page}
+          pageSize={pageSize}
+          totalPages={totalPages}
+          sortColumn={sortColumn}
+          sortDirection={sortDirection}
+          currentFilters={currentFilters}
+          views={views}
+          activeViewId={activeViewId}
+          linkPrefix="/projects"
+          linkField="client_name"
+          prefetch={false}
+          onSelectionChange={setSelectedIds}
+          selectedIds={selectedIds}
+          onCellEdit={handleCellEdit}
+          bulkActions={bulkBar}
+          inlineToolbar={filterBar}
+          customCell={renderProjectListCell}
+        />
       </div>
     </div>
   );

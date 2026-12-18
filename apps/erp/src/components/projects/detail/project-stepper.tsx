@@ -2,12 +2,19 @@
 
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { Check } from 'lucide-react';
+import { Check, DraftingCompass, Handshake, ShieldCheck, Wrench, type LucideIcon } from 'lucide-react';
 import {
   PROJECT_PHASES,
   countCompletedSteps,
   findPhaseForTab,
 } from '@/lib/project-phases';
+
+const PHASE_ICONS: Record<string, LucideIcon> = {
+  pre_construction: DraftingCompass,
+  implementation: Wrench,
+  handover: Handshake,
+  post_care: ShieldCheck,
+};
 
 interface ProjectStepperProps {
   projectId: string;
@@ -34,45 +41,51 @@ export function ProjectStepper({ projectId, completedStages }: ProjectStepperPro
 
   return (
     <nav aria-label="Project phases" className="space-y-3">
-      <ol className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+      <ol className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
         {PROJECT_PHASES.map((phase) => {
           const isActive = activePhase?.key === phase.key;
           const done = countCompletedSteps(phase.steps, completedStages);
           const total = phase.steps.length;
           const isDone = done === total;
           const firstStep = phase.steps[0];
+          const Icon = PHASE_ICONS[phase.key] ?? Wrench;
 
           const cardCls = isActive
-            ? 'border-shiroi-gold bg-shiroi-gold/10 ring-1 ring-shiroi-gold/40'
-            : 'border-n-200 bg-white hover:border-n-300 hover:bg-n-50';
-          const badgeCls = isDone
-            ? 'bg-shiroi-green text-white'
-            : isActive
-              ? 'bg-shiroi-gold text-shiroi-ink'
-              : 'bg-n-200 text-n-600';
+            ? 'border-amber-300 bg-amber-50/70 shadow-sm'
+            : isDone
+              ? 'border-emerald-300 bg-white hover:bg-emerald-50/40'
+              : 'border-n-200 bg-white hover:border-n-300 hover:bg-n-50';
 
           return (
             <li key={phase.key}>
               <Link
                 href={`${base}?tab=${firstStep?.tab ?? 'details'}`}
                 aria-current={isActive ? 'step' : undefined}
-                className={`flex h-full items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors ${cardCls}`}
+                className={`block h-full rounded-xl border px-4 py-3 transition-colors ${cardCls}`}
               >
-                <span
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${badgeCls}`}
-                >
-                  {isDone ? <Check className="h-4 w-4" /> : phase.number}
-                </span>
-                <span className="min-w-0">
+                <div className="flex items-center justify-between">
                   <span
-                    className={`block truncate text-sm font-semibold ${isActive ? 'text-shiroi-gold-dark' : 'text-n-900'}`}
+                    className={`text-xs font-bold uppercase tracking-wider ${isActive ? 'text-amber-700' : 'text-n-500'}`}
                   >
-                    {phase.label}
+                    Phase {phase.number}
                   </span>
-                  <span className={`block text-xs ${isDone ? 'text-shiroi-green' : 'text-n-500'}`}>
-                    {done}/{total} steps done
-                  </span>
-                </span>
+                  {isDone ? (
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-600 text-white">
+                      <Check className="h-3 w-3" aria-label="phase complete" />
+                    </span>
+                  ) : (
+                    <span className={`text-xs font-semibold ${isActive ? 'text-amber-700' : 'text-n-500'}`}>
+                      {done}/{total}
+                    </span>
+                  )}
+                </div>
+                <div className="mt-1.5 flex items-center gap-2">
+                  <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-amber-700' : 'text-n-500'}`} aria-hidden />
+                  <span className="truncate text-base font-semibold text-n-950">{phase.label}</span>
+                </div>
+                <p className="mt-1.5 text-xs text-n-600">
+                  {phase.steps.map((s) => `${s.number}. ${s.label}`).join(' • ')}
+                </p>
               </Link>
             </li>
           );

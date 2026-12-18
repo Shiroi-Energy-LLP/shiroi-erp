@@ -95,6 +95,7 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
 
   const filterBar = (
     <FilterBar basePath="/projects" filterParams={['search', 'status', 'year']}>
+      <ProjectsSearchBox />
       <FilterMultiSelect paramName="status" label="Statuses" options={STATUS_OPTIONS} />
       <FilterSelect paramName="year" className="w-36 h-9 text-sm">
         <option value="">All years</option>
@@ -102,7 +103,6 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
           <option key={fy} value={fy}>{`FY ${fy}`}</option>
         ))}
       </FilterSelect>
-      <ProjectsSearchBox />
     </FilterBar>
   );
 

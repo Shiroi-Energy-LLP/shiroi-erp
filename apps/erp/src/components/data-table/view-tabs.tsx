@@ -34,6 +34,10 @@ interface ViewTabsProps {
   currentColumns: string[];
   currentFilters: Record<string, unknown>;
   currentSort?: { column: string; direction: string };
+  /** Shown as a count pill on the "All" tab. */
+  totalCount?: number;
+  /** Bottom border under the tab row (default true). */
+  bordered?: boolean;
 }
 
 export function ViewTabs({
@@ -44,6 +48,8 @@ export function ViewTabs({
   currentColumns,
   currentFilters,
   currentSort,
+  totalCount,
+  bordered = true,
 }: ViewTabsProps) {
   const router = useRouter();
   const [showNewForm, setShowNewForm] = React.useState(false);
@@ -104,7 +110,7 @@ export function ViewTabs({
   }
 
   return (
-    <div className="flex items-center gap-1 border-b border-n-200 overflow-x-auto">
+    <div className={`flex items-center gap-1 overflow-x-auto ${bordered ? 'border-b border-n-200' : ''}`}>
       {/* "All" default tab */}
       <button
         onClick={() => onViewChange(null)}
@@ -115,6 +121,11 @@ export function ViewTabs({
         }`}
       >
         All {entityType}
+        {totalCount != null && (
+          <span className="rounded-full bg-n-100 px-2 py-0.5 text-xs font-semibold text-n-600">
+            {totalCount.toLocaleString('en-IN')}
+          </span>
+        )}
       </button>
 
       {/* Saved view tabs */}
@@ -192,7 +203,7 @@ export function ViewTabs({
       ) : (
         <button
           onClick={() => setShowNewForm(true)}
-          className="flex items-center gap-1 px-3 py-2.5 text-sm text-n-500 hover:text-shiroi-gold-dark transition-colors"
+          className="flex items-center gap-1 whitespace-nowrap px-3 py-2.5 text-sm text-n-500 hover:text-shiroi-gold-dark transition-colors"
         >
           <Plus className="h-3.5 w-3.5" /> Save view
         </button>

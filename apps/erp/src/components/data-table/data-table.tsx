@@ -256,6 +256,32 @@ interface DataTableProps {
    * page. Default false = legacy whole-page scroll.
    */
   containedScroll?: boolean;
+  /**
+   * Entity-specific cell renderer. Return undefined to fall through to the
+   * generic renderer. Runs after the inline-edit check, so an open editor wins.
+   */
+  customCell?: (args: CustomCellArgs) => React.ReactNode | undefined;
+  /**
+   * Filters rendered on the same row as the view tabs (right side, next to
+   * Columns). When set, the separate count/Columns toolbar row is dropped, the
+   * total shows as a pill on the "All" tab, and the table sits in one white
+   * frame. With containedScroll, the tabs row stays fixed and only rows scroll.
+   */
+  inlineToolbar?: React.ReactNode;
+}
+
+/** Props spread onto an inline-editable cell (double-click to edit). */
+export interface EditableCellProps {
+  onDoubleClick?: () => void;
+  className?: string;
+  title?: string;
+}
+
+export interface CustomCellArgs {
+  row: Record<string, unknown>;
+  col: ColumnDef;
+  /** Spread onto the cell's outer element to keep double-click inline editing. */
+  editableProps: EditableCellProps;
 }
 
 export function DataTable({
@@ -282,6 +308,8 @@ export function DataTable({
   containedScroll = false,
   onCellEdit,
   dynamicOptions,
+  customCell,
+  inlineToolbar,
 }: DataTableProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -458,13 +486,18 @@ export function DataTable({
 
     // Editable cell wrapper — shows subtle hover hint
     const isEditable = col.editable && onCellEdit && col.key !== linkField && col.fieldType !== 'link';
-    const editableProps = isEditable
+    const editableProps: EditableCellProps = isEditable
       ? {
           onDoubleClick: () => handleCellClick(rowId, col),
           className: 'cursor-text hover:bg-shiroi-gold/5 rounded px-1 -mx-1 transition-colors',
           title: 'Double-click to edit',
         }
       : {};
+
+    if (customCell) {
+      const custom = customCell({ row, col, editableProps });
+      if (custom !== undefined) return custom;
+    }
 
     // Referrer column — shows MGMT REF badge for internal partners, "+ Set" when
     // null. Double-click anywhere on the cell opens an inline select populated
@@ -627,53 +660,24 @@ export function DataTable({
     return <span {...editableProps} className={`text-sm ${editableProps.className ?? ''}`}>{val != null ? String(val) : '—'}</span>;
   }
 
-  return (
-    <div className="space-y-0">
-      {/* View Tabs */}
-      <ViewTabs
-        entityType={entityType}
-        views={views}
-        activeViewId={activeView}
-        onViewChange={handleViewChange}
-        currentColumns={columns}
-        currentFilters={currentFilters}
-        currentSort={sortColumn ? { column: sortColumn, direction: sortDirection ?? 'desc' } : undefined}
-      />
+  const columnsButton = (
+    <Button
+      variant={inlineToolbar ? 'outline' : 'ghost'}
+      size="sm"
+      onClick={() => setShowColumnPicker(true)}
+      className={inlineToolbar ? 'h-9 text-sm gap-1.5 text-n-700' : 'h-8 text-xs gap-1.5 text-n-500'}
+    >
+      <Columns3 className="h-3.5 w-3.5" /> Columns
+    </Button>
+  );
 
-      {/* Toolbar */}
-      <div className="flex items-center justify-between px-1 py-2">
-        <div className="flex items-center gap-2">
-          <span className="text-sm text-n-500">
-            {total.toLocaleString('en-IN')} {entityType}
-          </span>
+  const editErrorToast = editError ? (
+    <span className="text-xs text-red-600 bg-red-50 px-2 py-1 rounded border border-red-200">
+      {editError}
+    </span>
+  ) : null;
 
-          {/* Bulk actions slot */}
-          {selectedIds.length > 0 && bulkActions}
-        </div>
-
-        <div className="flex items-center gap-2">
-          {/* Inline edit error toast */}
-          {editError && (
-            <span className="text-xs text-red-600 bg-red-50 px-2 py-1 rounded border border-red-200">
-              {editError}
-            </span>
-          )}
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setShowColumnPicker(true)}
-            className="h-8 text-xs gap-1.5 text-n-500"
-          >
-            <Columns3 className="h-3.5 w-3.5" /> Columns
-          </Button>
-        </div>
-      </div>
-
-      {/* Table — in containedScroll mode the wrapper has NO overflow box, so the
-          sticky header anchors to the page's scroll container (the wrapper around
-          the KPIs + table) and freezes there once the KPIs/Views scroll past. */}
-      <Card>
-        <CardContent className="p-0">
+  const tableEl = (
           <div className={containedScroll ? undefined : 'overflow-x-auto'}>
             <table className="w-full caption-bottom text-sm">
               <TableHeader className="sticky top-0 z-10 bg-white shadow-[0_1px_0_0_rgb(229_231_235)]">
@@ -695,7 +699,7 @@ export function DataTable({
                       onClick={() => handleSort(col)}
                       style={col.width ? { width: col.width } : undefined}
                     >
-                      <div className="flex items-center gap-1">
+                      <div className={`flex items-center gap-1 ${col.align === 'right' ? 'justify-end' : ''}`}>
                         {col.label}
                         {col.sortable && col.sortKey && (
                           <span className="inline-flex flex-col">
@@ -759,7 +763,7 @@ export function DataTable({
                         {visibleColumnDefs.map((col) => {
                           // Per-column cell class hooks. align-top so wrapped
                           // multi-line cells line up with single-line neighbours.
-                          let cellClass = entityType === 'leads' ? 'px-3 py-2 align-top' : 'py-2 align-top';
+                          let cellClass = entityType === 'leads' ? 'px-3 py-2 align-top' : inlineToolbar ? 'py-3 align-middle' : 'py-2 align-top';
                           if (entityType === 'leads') {
                             if (col.key === 'customer_name' || col.key === 'customer_project') {
                               cellClass += ' font-medium text-n-900';
@@ -782,6 +786,7 @@ export function DataTable({
                             col.format === 'date' || col.format === 'percentage'
                           );
                           if (keepOneLine) cellClass += ' whitespace-nowrap';
+                          if (col.align === 'right') cellClass += ' text-right';
                           return (
                             <TableCell key={col.key} className={cellClass}>
                               {renderCell(row, col)}
@@ -795,9 +800,10 @@ export function DataTable({
               </TableBody>
             </table>
           </div>
-        </CardContent>
-      </Card>
+  );
 
+  const paginationEl = (
+    <>
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="pt-3">
@@ -845,6 +851,11 @@ export function DataTable({
         </div>
       )}
 
+    </>
+  );
+
+  const columnPicker = (
+    <>
       {/* Column Picker Panel */}
       <ColumnPicker
         allColumns={allColumns}
@@ -853,6 +864,90 @@ export function DataTable({
         open={showColumnPicker}
         onOpenChange={setShowColumnPicker}
       />
+    </>
+  );
+
+  // Single-frame layout: view tabs + filters + Columns on one row, table below.
+  if (inlineToolbar) {
+    return (
+      <div
+        className={`overflow-hidden rounded-xl border border-n-200 bg-white ${containedScroll ? 'flex h-full min-h-0 flex-col' : ''}`}
+      >
+        <div className="shrink-0 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-n-200 px-3 py-1.5">
+          <div className="min-w-0 flex-1">
+            {/* View Tabs */}
+            <ViewTabs
+              entityType={entityType}
+              views={views}
+              activeViewId={activeView}
+              onViewChange={handleViewChange}
+              currentColumns={columns}
+              currentFilters={currentFilters}
+              currentSort={sortColumn ? { column: sortColumn, direction: sortDirection ?? 'desc' } : undefined}
+              totalCount={total}
+              bordered={false}
+            />
+
+          </div>
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            {editErrorToast}
+            {selectedIds.length > 0 && bulkActions}
+            {inlineToolbar}
+            {columnsButton}
+          </div>
+        </div>
+        <div className={containedScroll ? 'min-h-0 flex-1 overflow-auto' : 'overflow-x-auto'}>
+          {tableEl}
+          {totalPages > 1 && <div className="px-4 pb-3">{paginationEl}</div>}
+        </div>
+        {columnPicker}
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-0">
+      {/* View Tabs */}
+      <ViewTabs
+        entityType={entityType}
+        views={views}
+        activeViewId={activeView}
+        onViewChange={handleViewChange}
+        currentColumns={columns}
+        currentFilters={currentFilters}
+        currentSort={sortColumn ? { column: sortColumn, direction: sortDirection ?? 'desc' } : undefined}
+      />
+
+      {/* Toolbar */}
+      <div className="flex items-center justify-between px-1 py-2">
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-n-500">
+            {total.toLocaleString('en-IN')} {entityType}
+          </span>
+
+          {/* Bulk actions slot */}
+          {selectedIds.length > 0 && bulkActions}
+        </div>
+
+        <div className="flex items-center gap-2">
+          {/* Inline edit error toast */}
+          {editErrorToast}
+          {columnsButton}
+        </div>
+      </div>
+
+      {/* Table — in containedScroll mode the wrapper has NO overflow box, so the
+          sticky header anchors to the page's scroll container (the wrapper around
+          the KPIs + table) and freezes there once the KPIs/Views scroll past. */}
+      <Card>
+        <CardContent className="p-0">
+          {tableEl}
+        </CardContent>
+      </Card>
+
+      {paginationEl}
+
+      {columnPicker}
     </div>
   );
 }
