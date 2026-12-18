@@ -3,26 +3,11 @@
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Check } from 'lucide-react';
-
-interface Stage {
-  label: string;
-  queryTab: string;
-}
-
-const STAGES: Stage[] = [
-  { label: 'Details',        queryTab: 'details' },
-  { label: 'Survey',         queryTab: 'survey' },
-  { label: 'BOI',            queryTab: 'bom' },
-  { label: 'BOQ',            queryTab: 'boq' },
-  { label: 'Delivery',       queryTab: 'delivery' },
-  { label: 'Execution',      queryTab: 'execution' },
-  { label: 'Actuals',        queryTab: 'actuals' },
-  { label: 'QC',             queryTab: 'qc' },
-  { label: 'Liaison',        queryTab: 'liaison' },
-  { label: 'Commissioning',  queryTab: 'commissioning' },
-  { label: 'Free AMC',       queryTab: 'amc' },
-  { label: 'Documents',      queryTab: 'documents' },
-];
+import {
+  PROJECT_PHASES,
+  countCompletedSteps,
+  findPhaseForTab,
+} from '@/lib/project-phases';
 
 interface ProjectStepperProps {
   projectId: string;
@@ -31,15 +16,12 @@ interface ProjectStepperProps {
 }
 
 /**
- * Horizontal stage indicator for the project detail page.
- * Replaces the old <ProjectTabs/> + AdvanceStatusButton combo.
+ * Project detail navigation: 4 phase cards, and below them the 2–4 step
+ * tabs of the active phase. Replaces the 12 flat stage pills that needed
+ * horizontal scrolling on laptops and tablets. The full 12-step checklist
+ * lives in <ProjectStepsDrawer/> (top-right "Steps x/12" button).
  *
- * Visual:
- *   [✓ Details] ─ [✓ Survey] ─ [● BOI (active)] ─ [ BOQ ] ─ ...
- *
- * - Filled green circle with checkmark = completed
- * - Green ring = currently active tab
- * - Gray = not yet reached
+ * Each step keeps its `?tab=` URL, so existing links and bookmarks work.
  */
 export function ProjectStepper({ projectId, completedStages }: ProjectStepperProps) {
   const pathname = usePathname();
@@ -48,51 +30,85 @@ export function ProjectStepper({ projectId, completedStages }: ProjectStepperPro
   const currentTab = searchParams.get('tab');
   const isBase = pathname === base;
   const activeTab = currentTab ?? (isBase ? 'details' : null);
+  const activePhase = findPhaseForTab(activeTab);
 
   return (
-    <div className="border-b border-n-200 bg-white">
-      <div className="overflow-x-auto">
-        <ol className="flex items-center gap-1 px-1 py-3 min-w-max">
-          {STAGES.map((stage, idx) => {
-            const isActive = activeTab === stage.queryTab;
-            const isDone = !!completedStages[stage.queryTab];
-            const stateCls = isActive
-              ? 'border-shiroi-gold bg-shiroi-gold/10 text-shiroi-gold-dark'
-              : isDone
-                ? 'border-shiroi-green/40 bg-white text-shiroi-green hover:bg-shiroi-green/5'
-                : 'border-n-200 bg-white text-n-500 hover:bg-n-50';
+    <nav aria-label="Project phases" className="space-y-3">
+      <ol className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+        {PROJECT_PHASES.map((phase) => {
+          const isActive = activePhase?.key === phase.key;
+          const done = countCompletedSteps(phase.steps, completedStages);
+          const total = phase.steps.length;
+          const isDone = done === total;
+          const firstStep = phase.steps[0];
 
-            const dotCls = isActive
+          const cardCls = isActive
+            ? 'border-shiroi-gold bg-shiroi-gold/10 ring-1 ring-shiroi-gold/40'
+            : 'border-n-200 bg-white hover:border-n-300 hover:bg-n-50';
+          const badgeCls = isDone
+            ? 'bg-shiroi-green text-white'
+            : isActive
               ? 'bg-shiroi-gold text-shiroi-ink'
-              : isDone
-                ? 'bg-shiroi-green text-white'
-                : 'bg-n-200 text-n-600';
+              : 'bg-n-200 text-n-600';
 
-            return (
-              <li key={stage.queryTab} className="flex items-center">
-                <Link
-                  href={`${base}?tab=${stage.queryTab}`}
-                  className={`flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium whitespace-nowrap transition-colors ${stateCls}`}
+          return (
+            <li key={phase.key}>
+              <Link
+                href={`${base}?tab=${firstStep?.tab ?? 'details'}`}
+                aria-current={isActive ? 'step' : undefined}
+                className={`flex h-full items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors ${cardCls}`}
+              >
+                <span
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${badgeCls}`}
                 >
+                  {isDone ? <Check className="h-4 w-4" /> : phase.number}
+                </span>
+                <span className="min-w-0">
                   <span
-                    className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${dotCls}`}
+                    className={`block truncate text-sm font-semibold ${isActive ? 'text-shiroi-gold-dark' : 'text-n-900'}`}
                   >
-                    {isDone && !isActive ? <Check className="h-3 w-3" /> : idx + 1}
+                    {phase.label}
                   </span>
-                  {stage.label}
-                </Link>
-                {idx < STAGES.length - 1 && (
-                  <div
-                    className={`w-2 h-px ${isDone ? 'bg-shiroi-green/40' : 'bg-n-200'}`}
-                    aria-hidden
-                  />
-                )}
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-    </div>
+                  <span className={`block text-xs ${isDone ? 'text-shiroi-green' : 'text-n-500'}`}>
+                    {done}/{total} steps done
+                  </span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+
+      {activePhase && (
+        <div className="border-b border-n-200">
+          <ol className="flex flex-wrap gap-1">
+            {activePhase.steps.map((step) => {
+              const isActive = activeTab === step.tab;
+              const isDone = !!completedStages[step.tab];
+              const tabCls = isActive
+                ? 'border-shiroi-gold text-shiroi-gold-dark'
+                : 'border-transparent text-n-600 hover:text-n-900 hover:border-n-300';
+              return (
+                <li key={step.tab}>
+                  <Link
+                    href={`${base}?tab=${step.tab}`}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`-mb-px flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors ${tabCls}`}
+                  >
+                    {isDone ? (
+                      <Check className="h-3.5 w-3.5 text-shiroi-green" aria-label="done" />
+                    ) : (
+                      <span className="text-xs text-n-400">{step.number}.</span>
+                    )}
+                    {step.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      )}
+    </nav>
   );
 }
 

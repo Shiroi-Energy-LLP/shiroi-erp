@@ -207,7 +207,8 @@ apps/erp/src/app/(erp)/projects/
   [id]/page.tsx               ← detail with 13-tab workflow
 
 apps/erp/src/components/projects/
-  detail/project-stepper.tsx
+  detail/project-stepper.tsx    ← 4 phase cards + active phase's step tabs (model: lib/project-phases.ts)
+  detail/project-steps-drawer.tsx ← right flyout: 12-step checklist + "More" extra views
   detail/project-header.tsx
   detail/{financial-box,system-config-box,customer-info-box,timeline-team-box}.tsx
   detail/documents-tab.tsx
