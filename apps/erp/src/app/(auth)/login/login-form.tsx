@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@repo/supabase/client';
-import { WELCOME_POPUP_FLAG } from '@/components/welcome-popup';
 import { Button, Input, Label, Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Logo, useToast } from '@repo/ui';
 
 export function LoginForm() {
@@ -36,11 +35,6 @@ export function LoginForm() {
       return;
     }
 
-    try {
-      window.sessionStorage.setItem(WELCOME_POPUP_FLAG, '1');
-    } catch {
-      // sessionStorage unavailable — the dashboard just skips the greeting.
-    }
     router.push('/dashboard');
     router.refresh();
   }

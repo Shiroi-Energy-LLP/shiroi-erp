@@ -49,7 +49,7 @@ export interface SessionContext {
  * module scope, or any cross-request store: that bleeds one user's session into
  * the next.
  */
-const getAuthUser = cache(async (): Promise<{ id: string; email: string | null } | null> => {
+const getAuthUser = cache(async (): Promise<{ id: string; email: string | null; sessionId: string | null } | null> => {
   const op = '[getAuthUser]';
   const supabase = await createClient();
   const { data, error } = await supabase.auth.getClaims();
@@ -58,7 +58,13 @@ const getAuthUser = cache(async (): Promise<{ id: string; email: string | null }
     if (error) console.error(`${op} Auth error:`, { message: error.message });
     return null;
   }
-  return { id: claims.sub, email: typeof claims.email === 'string' ? claims.email : null };
+  return {
+    id: claims.sub,
+    email: typeof claims.email === 'string' ? claims.email : null,
+    // Supabase puts a stable per-login `session_id` in every access token; it
+    // survives token refreshes and changes on each new sign-in.
+    sessionId: typeof claims.session_id === 'string' ? claims.session_id : null,
+  };
 });
 
 /**
@@ -98,6 +104,11 @@ export async function getUser(): Promise<AuthUser | null> {
   const user = await getAuthUser();
   if (!user) return null;
   return { id: user.id, email: user.email ?? undefined };
+}
+
+/** The current login's Supabase session id (new on every sign-in), or null. */
+export async function getLoginSessionId(): Promise<string | null> {
+  return (await getAuthUser())?.sessionId ?? null;
 }
 
 export async function getUserProfile(): Promise<UserProfile | null> {

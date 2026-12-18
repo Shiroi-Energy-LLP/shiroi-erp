@@ -10,6 +10,7 @@ Format: `[YYYY-MM-DD] <headline> → <migration(s) if any> · <spec if any> · <
 
 ## December 2026
 
+- **[2026-12-18]** fix(dashboard): welcome popup moved to the (erp) layout, keyed on the login `session_id` claim (shows once per login on any landing page, no longer waits for dashboard data); founder dashboard + /cash call expected-orders/payments RPCs once (30-day) instead of twice · dashboard
 - **[2026-12-18]** feat(dashboard): one-time "Hello <full name>" welcome popup on the dashboard right after login — login form sets a sessionStorage flag, `WelcomePopup` consumes it so refreshes don't re-show it · dashboard
 - **[2026-12-18]** chore(tooling): vendored the MIT `/arena` Claude Code skill (github.com/Jakeschincariol/arena-skill) into `.claude/skills/arena/`; `.gitignore` now keeps `.claude/skills/` tracked and ignores `.arena/` run output · tooling
 - **[2026-12-13]** fix(proposals): the New Proposal wizard's final Create Proposal button now saves via `createProposalAction` and opens the new proposal; failures show a plain message and keep the entries · proposals

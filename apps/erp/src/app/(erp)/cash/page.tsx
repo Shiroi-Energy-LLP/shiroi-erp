@@ -12,7 +12,7 @@ import {
 import { getCashSummaryV2 } from '@/lib/vendor-bills-queries';
 import {
   getExpectedPayments,
-  splitWeekAndMonthOnly,
+  splitByWeek,
 } from '@/lib/dashboard-expected-queries';
 import { ExpectedPaymentsCard } from '@/components/dashboard/expected-payments-card';
 import { formatINR, shortINR, formatDate } from '@repo/ui/formatters';
@@ -40,22 +40,16 @@ export default async function CashFlowPage() {
     positions,
     overdueInvoices,
     v2Summary,
-    expectedPaymentsWeek,
     expectedPaymentsMonth,
   ] = await Promise.all([
     getCompanyCashSummary(),
     getAllProjectPositions(),
     getOverdueInvoices(),
     getCashSummaryV2(),
-    getExpectedPayments(7),
     getExpectedPayments(30),
   ]);
 
-  const expectedPayments = splitWeekAndMonthOnly(
-    expectedPaymentsWeek,
-    expectedPaymentsMonth,
-    (r) => `${r.project_id}::${r.milestone_order}`,
-  );
+  const expectedPayments = splitByWeek(expectedPaymentsMonth);
 
   return (
     <div className="space-y-6">
