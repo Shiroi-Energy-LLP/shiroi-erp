@@ -1,11 +1,26 @@
 # Projects Module
 
-> 13-tab project lifecycle driven by the PM. Covers BOI (multi-version, lockable), BOQ (budget analysis), Delivery Challans, Execution (10 milestones, tasks), Actuals (voucher tracking), QC (7-section structured form), Commissioning (string-level tests, signatures), Progress (weighted completion %), Materials (site cut-length log), Certificates (DC digital signatures), and a "More" dropdown for Milestones / Delays / Change Orders / Reports.
+> 12-step project lifecycle driven by the PM, grouped into 4 phases (see "Screens & navigation"). Covers BOI (multi-version, lockable), BOQ (budget analysis), Delivery Challans, Execution (10 milestones, tasks), Actuals (voucher tracking), QC (7-section structured form), Commissioning (string-level tests, signatures), Progress (weighted completion %), Materials (site cut-length log), Certificates (DC digital signatures), and a "More" dropdown for Milestones / Delays / Change Orders / Reports.
 > Related modules: [purchase](./purchase.md) (BOQ → vendor POs), [liaison](./liaison.md) (CEIG step), [finance](./finance.md) (voucher approvals, invoicing). See also master reference §7.
 
 ## Overview
 
-A project is spawned automatically when a proposal is accepted — the `create_project_from_accepted_proposal` trigger fires on `proposals.status = 'accepted'` and writes a new row into `projects`. Winning a lead cascades through `trg_mark_proposal_accepted_on_lead_won` (migration 055) into the same trigger, so Marketing never has to touch projects directly. From that point forward Manivel (the PM) drives a 13-tab workflow: Details → Survey → BOI → BOQ → Delivery → Execution → QC → Liaison → Commissioning → Free AMC → Progress → Materials → Certificates (plus a "More" dropdown housing Milestones, Delays, Change Orders, and Reports). The old "Actuals" tab is now the standalone `/expenses` module (see stage 7 below); it is no longer a primary tab. BOI and Actuals are immutable-once-locked (`boi_locked`, `actuals_locked`) to stop post-facto budget drift. The BOQ step hands off to Purchase (`Send to Purchase` bulk-updates BOQ items from `yet_to_finalize` → `yet_to_place`), Liaison owns CEIG + TNEB, Actuals routes vouchers through Finance, and Commissioning triggers a plant-monitoring credential sync. The final Documents tab is the single pane of glass the customer, O&M, and finance all pull from.
+A project is spawned automatically when a proposal is accepted — the `create_project_from_accepted_proposal` trigger fires on `proposals.status = 'accepted'` and writes a new row into `projects`. Winning a lead cascades through `trg_mark_proposal_accepted_on_lead_won` (migration 055) into the same trigger, so Marketing never has to touch projects directly. From that point forward Manivel (the PM) drives a 12-step workflow in 4 phases: **Pre-Construction** (Details, Survey, BOI, BOQ) → **Implementation** (Delivery, Execution, Actuals, QC) → **Handover** (Liaison, Commissioning) → **Post-Care & Docs** (Free AMC, Documents). Progress, Materials, DC Certificates, Performance and Invoices are extra views under "More" in the steps drawer. BOI and Actuals are immutable-once-locked (`boi_locked`, `actuals_locked`) to stop post-facto budget drift. The BOQ step hands off to Purchase (`Send to Purchase` bulk-updates BOQ items from `yet_to_finalize` → `yet_to_place`), Liaison owns CEIG + TNEB, Actuals routes vouchers through Finance, and Commissioning triggers a plant-monitoring credential sync. The final Documents tab is the single pane of glass the customer, O&M, and finance all pull from.
+
+## Screens & navigation (Dec 2026 redesign, PRs #27 + #28)
+
+### Projects list — `/projects`
+- One white frame. Top row: `All projects (count)` + saved-view tabs + `Save view` on the left; search, Statuses (multi-select), Years (FY) and `Columns` on the right. That row stays fixed; only the rows scroll.
+- Default columns: **Client / Project** (client bold = row link, project name beneath), Location, Size (`12.0 kWp`), Status (soft dot pill, double-click to change), Year (FY), **Actions** (Activities link → Execution tab, Documents shortcut, `…` menu: open project, jump to any phase, Invoices).
+- Client Name, Project Name (inline-editable), Notes, Activities, Expected dates, Next follow-up, PM, Contract value etc. are available via `Columns`. Saved views keep their own columns.
+- Checkbox selection shows a bulk "Change status to…" bar.
+
+### Project detail — `/projects/[id]` (opened by clicking the client / project name)
+- **Header:** `Projects / <project number>` + system-type pill (On-Grid / Hybrid / Off-Grid Solar); meta row: client · kWp · type · contract value · city, state; right side: Status dropdown, **progress ring (steps done / 12)**, completion %.
+- **4 phase cards:** `PHASE n` eyebrow, done/total counter (green tick when complete), icon + name, step list. Active phase is amber, completed phases green-bordered. Clicking a card opens its first step.
+- **Step tabs:** the active phase's 2–4 steps as tabs under the cards (tick = done). The step's content renders below.
+- **Steps drawer:** clicking the progress ring slides in the full 12-step checklist grouped by phase, with the next pending step highlighted, plus a **More** section: Invoices, Progress, Materials, DC Certificates, Performance.
+- Every step keeps its `?tab=` URL (details, survey, bom, boq, delivery, execution, actuals, qc, liaison, commissioning, amc, documents; extras: finance, completion, materials, certificates, performance), so old links still work. Step completion comes from `deriveCompletedStages` (`lib/project-stages.ts`); phase/step model lives in `lib/project-phases.ts`.
 
 ## Project Status Enum
 
@@ -204,7 +219,7 @@ Edge fn `gsheet-sync` (pg_cron `gsheet-sync` */10 → `gsheet_sync_tick()` → p
 ```
 apps/erp/src/app/(erp)/projects/
   page.tsx                    ← list with 8-status + FY (Apr–Mar, order_date) filters + typeahead search box
-  [id]/page.tsx               ← detail with 13-tab workflow
+  [id]/page.tsx               ← detail: 12 steps in 4 phases + extra views (tab router)
 
 apps/erp/src/components/projects/
   detail/project-stepper.tsx    ← 4 phase cards + active phase's step tabs (model: lib/project-phases.ts)
