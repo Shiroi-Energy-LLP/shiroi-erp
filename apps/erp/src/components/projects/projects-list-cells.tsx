@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { Activity, FileText, MoreHorizontal, PanelRightOpen } from 'lucide-react';
+import { Activity, FileText, MoreHorizontal } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,8 +23,8 @@ function sentenceCase(label: string): string {
  * for columns it doesn't handle so the generic renderer takes over.
  */
 export interface ProjectListCellOptions {
-  /** Open the quick-view panel for a row. */
-  onPeek?: (id: string, preview: { client: string; projectName: string | null }) => void;
+  /** URL that opens a project in the list's side panel (keeps list filters). */
+  panelHref?: (id: string) => string;
 }
 
 export function renderProjectListCell(
@@ -38,7 +38,12 @@ export function renderProjectListCell(
     const client = String(row.client_name ?? row.customer_name ?? '—');
     const projectName = typeof row.project_name === 'string' ? row.project_name.trim() : '';
     return (
-      <Link href={base} prefetch={false} className="group block min-w-[10rem]">
+      <Link
+        href={options.panelHref ? options.panelHref(id) : base}
+        prefetch={false}
+        scroll={false}
+        className="group block min-w-[10rem]"
+      >
         <span className="block font-semibold text-n-950 group-hover:text-shiroi-gold-dark group-hover:underline">
           {client}
         </span>
@@ -82,22 +87,6 @@ export function renderProjectListCell(
   if (col.key === 'actions') {
     return (
       <div className="flex items-center justify-end gap-3">
-        {options.onPeek && (
-          <button
-            type="button"
-            title="Quick view: 12 steps"
-            aria-label="Quick view"
-            onClick={() =>
-              options.onPeek?.(id, {
-                client: String(row.client_name ?? row.customer_name ?? '—'),
-                projectName: typeof row.project_name === 'string' && row.project_name.trim() ? row.project_name.trim() : null,
-              })
-            }
-            className="inline-flex items-center gap-1 rounded-md border border-n-200 px-2 py-1 text-xs font-medium text-n-700 hover:border-shiroi-gold hover:text-shiroi-gold-dark"
-          >
-            <PanelRightOpen className="h-3.5 w-3.5" aria-hidden /> Steps
-          </button>
-        )}
         <Link
           href={`${base}?tab=execution`}
           prefetch={false}
@@ -126,7 +115,7 @@ export function renderProjectListCell(
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-48">
             <DropdownMenuItem asChild>
-              <Link href={base} prefetch={false}>Open project</Link>
+              <Link href={base} prefetch={false}>Open full page</Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             {PROJECT_PHASES.map((phase) => (

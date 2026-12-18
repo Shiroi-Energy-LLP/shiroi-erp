@@ -12,14 +12,3 @@ export const PROJECT_STATUS_PILL: Record<string, { pill: string; dot: string }> 
   meter_client_scope: { pill: 'bg-sky-50 text-sky-700', dot: 'bg-sky-600' },
 };
 
-/** Sentence-case status labels for pills. */
-export const PROJECT_STATUS_LABEL: Record<string, string> = {
-  order_received: 'Order received',
-  yet_to_start: 'Yet to start',
-  in_progress: 'In progress',
-  completed: 'Completed',
-  holding_shiroi: 'Holding from Shiroi',
-  holding_client: 'Holding from client',
-  waiting_net_metering: 'Waiting for net metering',
-  meter_client_scope: 'Meter - client scope',
-};

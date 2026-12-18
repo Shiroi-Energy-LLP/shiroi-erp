@@ -393,3 +393,40 @@ export async function getMilestoneWeights(segment: CustomerSegment, systemType: 
   }
   return data ?? [];
 }
+
+/** Linked primary contact for the Details tab's Customer box (null when unlinked / not visible). */
+export async function getProjectPrimaryContact(
+  contactId: string | null,
+): Promise<{ id: string; name: string; phone: string | null; email: string | null } | null> {
+  const op = '[getProjectPrimaryContact]';
+  if (!contactId) return null;
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from('contacts')
+    .select('id, name, phone, email')
+    .eq('id', contactId)
+    .maybeSingle();
+  if (error) {
+    console.error(`${op} Query failed:`, { contactId, error, timestamp: new Date().toISOString() });
+    return null;
+  }
+  if (!data) return null;
+  return data;
+}
+
+/** The project's originating lead id (for the Documents tab's lead files). */
+export async function getProjectLeadId(projectId: string): Promise<string | null> {
+  const op = '[getProjectLeadId]';
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from('projects')
+    .select('lead_id')
+    .eq('id', projectId)
+    .maybeSingle();
+  if (error) {
+    console.error(`${op} Query failed:`, { projectId, error, timestamp: new Date().toISOString() });
+    return null;
+  }
+  if (!data) return null;
+  return data.lead_id ?? null;
+}

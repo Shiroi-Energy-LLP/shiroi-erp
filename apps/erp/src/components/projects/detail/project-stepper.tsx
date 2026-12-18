@@ -20,6 +20,12 @@ interface ProjectStepperProps {
   projectId: string;
   /** Status-derived completion: each stage key → completed */
   completedStages: Record<string, boolean>;
+  /**
+   * 'page' (default): links go to /projects/[id]?tab=…
+   * 'panel': used inside the Projects-list side panel; links keep the list URL
+   * and set ?open=<id>&ptab=<tab>.
+   */
+  mode?: 'page' | 'panel';
 }
 
 /**
@@ -30,13 +36,24 @@ interface ProjectStepperProps {
  *
  * Each step keeps its `?tab=` URL, so existing links and bookmarks work.
  */
-export function ProjectStepper({ projectId, completedStages }: ProjectStepperProps) {
+export function ProjectStepper({ projectId, completedStages, mode = 'page' }: ProjectStepperProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const base = `/projects/${projectId}`;
   const currentTab = searchParams.get('tab');
   const isBase = pathname === base;
-  const activeTab = currentTab ?? (isBase ? 'details' : null);
+  const isPanel = mode === 'panel';
+  const activeTab = isPanel
+    ? searchParams.get('ptab') || 'details'
+    : currentTab ?? (isBase ? 'details' : null);
+
+  function hrefFor(tab: string): string {
+    if (!isPanel) return `${base}?tab=${tab}`;
+    const sp = new URLSearchParams(searchParams.toString());
+    sp.set('open', projectId);
+    sp.set('ptab', tab);
+    return `${pathname}?${sp.toString()}`;
+  }
   const activePhase = findPhaseForTab(activeTab);
 
   return (
@@ -59,7 +76,8 @@ export function ProjectStepper({ projectId, completedStages }: ProjectStepperPro
           return (
             <li key={phase.key}>
               <Link
-                href={`${base}?tab=${firstStep?.tab ?? 'details'}`}
+                href={hrefFor(firstStep?.tab ?? 'details')}
+                scroll={false}
                 aria-current={isActive ? 'step' : undefined}
                 className={`block h-full rounded-xl border px-4 py-3 transition-colors ${cardCls}`}
               >
@@ -104,7 +122,8 @@ export function ProjectStepper({ projectId, completedStages }: ProjectStepperPro
               return (
                 <li key={step.tab}>
                   <Link
-                    href={`${base}?tab=${step.tab}`}
+                    href={hrefFor(step.tab)}
+                    scroll={false}
                     aria-current={isActive ? 'page' : undefined}
                     className={`-mb-px flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors ${tabCls}`}
                   >

@@ -66,9 +66,11 @@ interface ProjectHeaderProps {
   };
   /** Extra controls rendered at the far right (e.g. the Steps drawer button). */
   actions?: React.ReactNode;
+  /** 'panel' = compact one-band header for the Projects-list side panel. */
+  variant?: 'page' | 'panel';
 }
 
-export function ProjectHeader({ project, actions }: ProjectHeaderProps) {
+export function ProjectHeader({ project, actions, variant = 'page' }: ProjectHeaderProps) {
   const router = useRouter();
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -103,6 +105,64 @@ export function ProjectHeader({ project, actions }: ProjectHeaderProps) {
   const location = [project.site_city, project.site_state ? (STATE_SHORT[project.site_state] ?? project.site_state) : null]
     .filter(Boolean)
     .join(', ');
+
+  const statusSelect = (
+    <select
+      id={`project-status-${variant}`}
+      aria-label="Project status"
+      value={project.status}
+      disabled={busy}
+      onChange={handleStatusChange}
+      className={`${variant === 'panel' ? 'h-9 min-w-[10rem]' : 'h-10 min-w-[11rem]'} text-sm font-semibold rounded-lg border px-3 pr-8 focus:outline-none focus:ring-2 focus:ring-shiroi-gold/30 ${STATUS_STYLES[project.status]} disabled:opacity-60`}
+    >
+      {STATUS_ORDER.map((s) => (
+        <option key={s} value={s}>
+          {PROJECT_STATUS_LABELS[s]}
+        </option>
+      ))}
+    </select>
+  );
+
+  if (variant === 'panel') {
+    return (
+      <div className="flex items-start justify-between gap-3 flex-wrap">
+        <div className="min-w-0 space-y-1">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h2 className="text-lg font-bold text-n-950 truncate">{project.project_number}</h2>
+            <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800">
+              {typeLabel}
+            </span>
+            {project.ceig_required && !project.ceig_cleared && (
+              <span className="rounded-md border border-[#9A3412] bg-[#FFF7ED] px-2 py-0.5 text-xs font-medium text-[#9A3412]">
+                CEIG Pending
+              </span>
+            )}
+          </div>
+          <div className="flex items-center gap-x-2 gap-y-0.5 flex-wrap text-sm text-n-600">
+            <span className="font-medium text-n-800">{project.customer_name}</span>
+            <Dot />
+            <span>{project.system_size_kwp} kWp · {project.system_type.replace(/_/g, ' ')}</span>
+            {location && (
+              <>
+                <Dot />
+                <span>{location}</span>
+              </>
+            )}
+          </div>
+        </div>
+        <div className="flex items-center gap-2 flex-wrap justify-end">
+          <div className="flex flex-col items-end">
+            {statusSelect}
+            {error && <span className="text-xs text-red-600">{error}</span>}
+          </div>
+          <span className="inline-flex h-9 items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 text-sm font-bold text-amber-800">
+            {project.completion_pct}%<span className="text-xs font-medium text-amber-700">done</span>
+          </span>
+          {actions}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex items-start justify-between gap-4 flex-wrap border-b border-n-200 pb-4">
@@ -155,22 +215,10 @@ export function ProjectHeader({ project, actions }: ProjectHeaderProps) {
 
         {/* Editable status dropdown */}
         <div className="flex flex-col items-end gap-1">
-          <label htmlFor="project-status" className="text-xs font-semibold uppercase tracking-wider text-n-500">
+          <label htmlFor="project-status-page" className="text-xs font-semibold uppercase tracking-wider text-n-500">
             Status
           </label>
-          <select
-            id="project-status"
-            value={project.status}
-            disabled={busy}
-            onChange={handleStatusChange}
-            className={`h-10 min-w-[11rem] text-sm font-semibold rounded-lg border px-3 pr-8 focus:outline-none focus:ring-2 focus:ring-shiroi-gold/30 ${STATUS_STYLES[project.status]} disabled:opacity-60`}
-          >
-            {STATUS_ORDER.map((s) => (
-              <option key={s} value={s}>
-                {PROJECT_STATUS_LABELS[s]}
-              </option>
-            ))}
-          </select>
+          {statusSelect}
           {error && <span className="text-xs text-red-600">{error}</span>}
         </div>
 

@@ -7,7 +7,12 @@ import { FilterMultiSelect } from '@/components/filter-multi-select';
 import { FilterBar } from '@/components/filter-bar';
 import { ProjectsSearchBox } from '@/components/projects/projects-search-box';
 import { dateToFy, fyOptions } from '@/lib/helpers/fiscal-year';
+import { Suspense } from 'react';
+import { ProjectPanel } from '@/components/projects/panel/project-panel';
+import { ProjectPanelShell, ProjectPanelSkeleton } from '@/components/projects/panel/project-panel-shell';
 import type { Database } from '@repo/types/database';
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 type ProjectStatus = Database['public']['Enums']['project_status'];
 
@@ -31,11 +36,37 @@ interface ProjectsPageProps {
     sort?: string;
     dir?: string;
     view?: string;
+    /** Side panel: project id to show over the list. */
+    open?: string;
+    /** Side panel: which step / view tab is selected. */
+    ptab?: string;
   }>;
 }
 
 export default async function ProjectsPage({ searchParams }: ProjectsPageProps) {
   const params = await searchParams;
+  const openId = params.open && UUID_RE.test(params.open) ? params.open : null;
+  const panelTab = params.ptab && /^[a-z_]+$/.test(params.ptab) ? params.ptab : 'details';
+
+  // The list and the side panel load in parallel (separate Suspense trees), so
+  // opening / switching a panel tab isn't blocked on the list query.
+  return (
+    <>
+      <Suspense fallback={<div className="h-full rounded-xl border border-n-200 bg-white animate-pulse" />}>
+        <ProjectsListSection params={params} />
+      </Suspense>
+      {openId && (
+        <ProjectPanelShell key={openId} title="Project">
+          <Suspense fallback={<ProjectPanelSkeleton />}>
+            <ProjectPanel projectId={openId} tab={panelTab} />
+          </Suspense>
+        </ProjectPanelShell>
+      )}
+    </>
+  );
+}
+
+async function ProjectsListSection({ params }: { params: Awaited<ProjectsPageProps['searchParams']> }) {
   const page = parseInt(params.page ?? '1', 10);
 
   const now = new Date();
@@ -83,6 +114,7 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
   if (params.status) currentFilters.status = params.status;
   if (params.search) currentFilters.search = params.search;
   if (params.year) currentFilters.year = params.year;
+  // open / ptab (side panel) are deliberately not saved into views.
 
   // If explicit view param, use that. Otherwise fall back to user's default view.
   const activeView = params.view
