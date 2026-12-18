@@ -48,6 +48,53 @@ export interface PaginatedResult<T> {
   totalPages: number;
 }
 
+/**
+ * Wraps free text as a double-quoted PostgREST `ilike` operand matching
+ * `%text%`. Inside double quotes PostgREST treats `,` `.` `:` `(` `)` as literal;
+ * only `"` and `\` need a backslash escape. Returns null for blank input.
+ */
+export function quotePostgrestLike(raw: string): string | null {
+  const trimmed = raw.trim().slice(0, 100);
+  if (!trimmed) return null;
+  const escaped = trimmed.replace(/[\\"]/g, (c) => `\\${c}`);
+  return `"%${escaped}%"`;
+}
+
+export interface ProjectSearchHit {
+  id: string;
+  project_number: string | null;
+  customer_name: string | null;
+  project_name: string | null;
+}
+
+/**
+ * Typeahead hits for the Projects search box ("Customer – Project Name").
+ * Served by GET /api/projects/search (a route handler, not a server action:
+ * Next.js runs server actions one at a time and queues router navigations
+ * behind them, so an action here made every keystroke wait on the previous one).
+ */
+export async function searchProjectsTypeahead(query: string, limit = 8): Promise<ProjectSearchHit[]> {
+  const op = '[searchProjectsTypeahead]';
+  const trimmed = query.trim();
+  if (trimmed.length < 2) return [];
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc('search_projects_lite', {
+    p_query: trimmed,
+    p_limit: limit,
+  });
+  if (error) {
+    console.error(`${op} RPC failed:`, { code: error.code, message: error.message, timestamp: new Date().toISOString() });
+    return [];
+  }
+  if (!data) return [];
+  return data.map((r) => ({
+    id: r.id,
+    project_number: r.project_number,
+    customer_name: r.customer_name,
+    project_name: r.project_name,
+  }));
+}
+
 export async function getProjects(filters: ProjectFilters = {}): Promise<PaginatedResult<any>> {
   const op = '[getProjects]';
   console.log(`${op} Starting`);
@@ -84,20 +131,17 @@ export async function getProjects(filters: ProjectFilters = {}): Promise<Paginat
     );
   }
   if (filters.search) {
-    // Injection-safe: resolve matching ids via RPC, then filter by id.
-    // Also makes project_name searchable (spec 2026-06-11 #3).
-    const { data: hits, error: searchErr } = await supabase.rpc('search_projects_lite', {
-      p_query: filters.search.trim(),
-      p_limit: 500,
-    });
-    if (searchErr) {
-      console.error(`${op} search RPC failed:`, { code: searchErr.code, message: searchErr.message });
+    // Perf (2026-12-18): one round-trip instead of two. This used to call the
+    // search_projects_lite RPC for up to 500 ids, then re-query projects with a
+    // ~19 KB `id=in.(...)` URL. Now the ILIKE runs inline (trigram-indexed, mig
+    // 190 + 227). Injection-safe: the term is passed as a double-quoted
+    // PostgREST value, so `,` `.` `(` `)` `:` in user text can't break out.
+    const term = quotePostgrestLike(filters.search);
+    if (term) {
+      query = query.or(
+        `customer_name.ilike.${term},project_name.ilike.${term},project_number.ilike.${term}`,
+      );
     }
-    const ids = (hits ?? []).map((h: { id: string }) => h.id);
-    if (ids.length === 0) {
-      return { data: [], total: 0, page, pageSize, totalPages: 0 };
-    }
-    query = query.in('id', ids);
   }
 
   query = query.range(from, to);

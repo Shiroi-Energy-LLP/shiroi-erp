@@ -422,31 +422,6 @@ export async function searchContactsLite(
   return (data ?? []) as { id: string; name: string; phone: string | null; email: string | null }[];
 }
 
-export interface ProjectSearchHit {
-  id: string;
-  project_number: string | null;
-  customer_name: string | null;
-  project_name: string | null;
-}
-
-export async function searchProjectsLite(query: string): Promise<ProjectSearchHit[]> {
-  const op = '[searchProjectsLite]';
-  const supabase = await createClient();
-  const trimmed = query.trim();
-  if (trimmed.length < 2) return [];
-  const { data, error } = await supabase.rpc('search_projects_lite', {
-    p_query: trimmed,
-    p_limit: 8,
-  });
-  if (error) {
-    console.error(`${op} RPC failed:`, { code: error.code, message: error.message });
-    return [];
-  }
-  return (data ?? []).map((r: { id: string; project_number: string | null; customer_name: string | null; project_name: string | null }) => ({
-    id: r.id, project_number: r.project_number, customer_name: r.customer_name, project_name: r.project_name,
-  }));
-}
-
 /**
  * Totals for the Financial box:
  *   - contracted_value (from project)
