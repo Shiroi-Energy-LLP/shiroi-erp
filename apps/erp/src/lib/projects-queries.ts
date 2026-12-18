@@ -1,6 +1,5 @@
 import { createClient } from '@repo/supabase/server';
 import type { Database } from '@repo/types/database';
-import { formatCustomerProject } from './customer-project';
 
 type ProjectStatus = Database['public']['Enums']['project_status'];
 
@@ -115,7 +114,7 @@ export async function getProjects(filters: ProjectFilters = {}): Promise<Paginat
     return {
       ...p,
       company_name: co?.name ?? null,
-      customer_project: formatCustomerProject({ companyName: co?.name ?? null, customerName: p.customer_name, projectName: p.project_name }),
+      client_name: co?.name?.trim() || p.customer_name?.trim() || '—',
     };
   });
   return { data: rows, total, page, pageSize, totalPages: Math.ceil(total / pageSize) };

@@ -2,7 +2,7 @@ import { getProjects, getProjectStatusSummary } from '@/lib/projects-queries';
 import { getMyViews } from '@/lib/views-actions';
 import { ProjectsTableWrapper } from '@/components/projects/projects-table-wrapper';
 import { ProjectsSummaryHeader } from '@/components/projects/projects-summary-header';
-import { getDefaultColumns } from '@/components/data-table/column-config';
+import { getDefaultColumns, splitLegacyProjectColumns } from '@/components/data-table/column-config';
 import { FilterSelect } from '@/components/filter-select';
 import { FilterMultiSelect } from '@/components/filter-multi-select';
 import { FilterBar } from '@/components/filter-bar';
@@ -49,7 +49,7 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
     .split(',')
     .filter((s): s is ProjectStatus => validStatuses.has(s));
 
-  const [result, views, statusSummary] = await Promise.all([
+  const [result, savedViews, statusSummary] = await Promise.all([
     getProjects({
       status: statusFilter.length > 0 ? statusFilter : undefined,
       search: params.search || undefined,
@@ -62,6 +62,13 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
     getMyViews('projects'),
     getProjectStatusSummary(params.year || undefined),
   ]);
+
+  // Saved views may still list the old combined `customer_project` column.
+  const views = savedViews.map((v) =>
+    Array.isArray(v.columns)
+      ? { ...v, columns: splitLegacyProjectColumns(v.columns.filter((c): c is string => typeof c === 'string')) }
+      : v,
+  );
 
   // Flatten employee relationship for DataTable
   const flatData = result.data.map((p: any) => ({
