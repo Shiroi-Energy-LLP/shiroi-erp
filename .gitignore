@@ -41,7 +41,10 @@ yarn-error.log*
 
 # Claude Code
 .auto-claude/
-.claude/
+.claude/*
+!.claude/skills/
+# /arena skill run output (sub-agent scratch files)
+.arena/
 
 # Supabase temp
 supabase/.temp/

@@ -10,6 +10,7 @@ Format: `[YYYY-MM-DD] <headline> → <migration(s) if any> · <spec if any> · <
 
 ## December 2026
 
+- **[2026-12-18]** chore(tooling): vendored the MIT `/arena` Claude Code skill (github.com/Jakeschincariol/arena-skill) into `.claude/skills/arena/`; `.gitignore` now keeps `.claude/skills/` tracked and ignores `.arena/` run output · tooling
 - **[2026-12-13]** fix(proposals): the New Proposal wizard's final Create Proposal button now saves via `createProposalAction` and opens the new proposal; failures show a plain message and keep the entries · proposals
 - **[2026-12-13]** fix(ui): grey label/caption text darkened to pass WCAG 4.5:1 — `n-500` #7C818E→#62666F, `n-400` #9CA0AB→#686C78, light `--muted-foreground` to match, plus hard-coded greys in status pills · design-system
 - **[2026-12-13]** fix(ui): 12 px minimum text — 894 `text-[9px]`/`[10px]`/`[11px]` uses across 160 files now `text-xs`; unused mobile-only bump removed from packages/ui globals; PDFs untouched · design-system
