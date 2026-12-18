@@ -13,7 +13,7 @@ A project is spawned automatically when a proposal is accepted — the `create_p
 - One white frame. Top row: `All projects (count)` + saved-view tabs + `Save view` on the left; search, Statuses (multi-select), Years (FY) and `Columns` on the right. That row stays fixed; only the rows scroll.
 - Default columns: **Client / Project** (client bold = row link, project name beneath), Location, Size (`12.0 kWp`), Status (soft dot pill, double-click to change), Year (FY), **Actions** (Activities link → Execution tab, Documents shortcut, `…` menu: open project, jump to any phase, Invoices).
 - Client Name, Project Name (inline-editable), Notes, Activities, Expected dates, Next follow-up, PM, Contract value etc. are available via `Columns`. Saved views keep their own columns.
-- **Quick view:** the `Steps` button in Actions opens a right-side panel over the list (list stays behind it): client / project, project code, kWp, city, status pill, steps ring (x/12), completion %, next step, an `Open full project` button and the 12 steps by phase (+ More). Clicking a step opens the detail page at that step. Clicking the client name still opens the full page directly. Data: `getProjectQuickView` (`lib/project-quick-view-actions.ts`).
+- **Side panel:** clicking the client / project name opens the project in a wide right-side panel over the list (`/projects?open=<id>&ptab=<tab>`, so refresh / Back / shared links reopen it; Esc or X closes). Panel = compact header (code, type pill, client · kWp · city, status dropdown, % done, **Full Page**), the 4 phase cards + step tabs (`ProjectStepper mode="panel"`) and the selected step's existing content (`detail/project-tab-body.tsx`, shared with the full page). Full width below 1280px. A few in-step "go to next step" links still open the full page. The `…` menu has "Open full page".
 - Checkbox selection shows a bulk "Change status to…" bar.
 
 ### Project detail — `/projects/[id]` (opened by clicking the client / project name)
@@ -225,7 +225,8 @@ apps/erp/src/app/(erp)/projects/
 apps/erp/src/components/projects/
   detail/project-stepper.tsx    ← 4 phase cards + active phase's step tabs (model: lib/project-phases.ts)
   detail/project-steps-drawer.tsx ← right flyout (header progress ring): 12-step checklist + "More" extra views
-  project-quick-view-panel.tsx  ← list quick-view sheet (steps checklist shared via detail/project-steps-checklist.tsx)
+  panel/project-panel{,-shell}.tsx ← list side panel (server content + client sheet shell)
+  detail/project-tab-body.tsx   ← per-tab body (Details grid + step router), used by full page and panel
   projects-list-cells.tsx       ← list cell overrides (Client / Project, status pill, kWp, Actions) via DataTable customCell
   detail/project-header.tsx
   detail/{financial-box,system-config-box,customer-info-box,timeline-team-box}.tsx

@@ -1,12 +1,11 @@
 'use client';
 
 import * as React from 'react';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { DataTable } from '@/components/data-table';
 import { PROJECT_COLUMNS } from '@/components/data-table/column-config';
 import { updateCellValue, bulkUpdateField } from '@/lib/inline-edit-actions';
 import { renderProjectListCell } from '@/components/projects/projects-list-cells';
-import { ProjectQuickViewPanel } from '@/components/projects/project-quick-view-panel';
 
 interface ProjectsTableWrapperProps {
   /** Filter bar JSX rendered from the server page (FilterBar + FilterSelect + SearchInput) */
@@ -56,7 +55,19 @@ export function ProjectsTableWrapper({
   const [selectedIds, setSelectedIds] = React.useState<string[]>([]);
   const [bulkBusy, setBulkBusy] = React.useState(false);
   const [bulkError, setBulkError] = React.useState<string | null>(null);
-  const [peek, setPeek] = React.useState<{ id: string; client: string; projectName: string | null } | null>(null);
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  // Clicking a client / project name opens it in the side panel over the list.
+  const panelHref = React.useCallback(
+    (id: string) => {
+      const sp = new URLSearchParams(searchParams.toString());
+      sp.set('open', id);
+      sp.delete('ptab');
+      return `${pathname}?${sp.toString()}`;
+    },
+    [pathname, searchParams],
+  );
 
   async function handleCellEdit(rowId: string, field: string, value: string | number | null) {
     return updateCellValue({ entityType: 'projects', rowId, field, value });
@@ -157,15 +168,10 @@ export function ProjectsTableWrapper({
           bulkActions={bulkBar}
           inlineToolbar={filterBar}
           customCell={(args) =>
-            renderProjectListCell(args, { onPeek: (id, preview) => setPeek({ id, ...preview }) })
+            renderProjectListCell(args, { panelHref })
           }
         />
       </div>
-      <ProjectQuickViewPanel
-        projectId={peek?.id ?? null}
-        preview={peek}
-        onClose={() => setPeek(null)}
-      />
     </div>
   );
 }
