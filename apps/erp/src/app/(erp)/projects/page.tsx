@@ -1,7 +1,6 @@
-import { getProjects, getProjectStatusSummary } from '@/lib/projects-queries';
+import { getProjects } from '@/lib/projects-queries';
 import { getMyViews } from '@/lib/views-actions';
 import { ProjectsTableWrapper } from '@/components/projects/projects-table-wrapper';
-import { ProjectsSummaryHeader } from '@/components/projects/projects-summary-header';
 import { getDefaultColumns, splitLegacyProjectColumns } from '@/components/data-table/column-config';
 import { FilterSelect } from '@/components/filter-select';
 import { FilterMultiSelect } from '@/components/filter-multi-select';
@@ -49,7 +48,7 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
     .split(',')
     .filter((s): s is ProjectStatus => validStatuses.has(s));
 
-  const [result, savedViews, statusSummary] = await Promise.all([
+  const [result, savedViews] = await Promise.all([
     getProjects({
       status: statusFilter.length > 0 ? statusFilter : undefined,
       search: params.search || undefined,
@@ -60,7 +59,6 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
       dir: (params.dir as 'asc' | 'desc') || undefined,
     }),
     getMyViews('projects'),
-    getProjectStatusSummary(params.year || undefined),
   ]);
 
   // Saved views may still list the old combined `customer_project` column.
@@ -111,7 +109,6 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
   return (
     <ProjectsTableWrapper
       filterBar={filterBar}
-      summaryHeader={<ProjectsSummaryHeader rows={statusSummary} />}
       data={flatData}
       total={result.total}
       page={result.page}
