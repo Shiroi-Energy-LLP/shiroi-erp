@@ -770,7 +770,7 @@ export function DataTable({
                               cellClass += ' font-mono tabular-nums text-right';
                             }
                           } else {
-                            if (col.key === 'customer_name' || col.key === 'customer_project') cellClass += ' font-medium';
+                            if (col.key === 'customer_name' || col.key === 'customer_project' || col.key === 'client_name') cellClass += ' font-medium';
                             if (col.fieldType === 'phone') cellClass += ' tabular-nums';
                             if (col.fieldType === 'number' || col.format === 'currency') cellClass += ' text-right tabular-nums';
                           }

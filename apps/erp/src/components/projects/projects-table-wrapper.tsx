@@ -160,7 +160,7 @@ export function ProjectsTableWrapper({
             views={views}
             activeViewId={activeViewId}
             linkPrefix="/projects"
-            linkField="customer_project"
+            linkField="client_name"
             prefetch={false}
             onSelectionChange={setSelectedIds}
             selectedIds={selectedIds}

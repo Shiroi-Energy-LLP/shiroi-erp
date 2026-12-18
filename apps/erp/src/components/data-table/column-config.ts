@@ -131,12 +131,13 @@ export const PROPOSAL_COLUMNS: ColumnDef[] = [
 // ── Projects columns ──
 
 export const PROJECT_COLUMNS: ColumnDef[] = [
-  { key: 'customer_project', label: 'Customer — Project', sortKey: 'customer_name', defaultVisible: true, sortable: true, editable: false, fieldType: 'text', frozen: true },
-  // Project # is the row link no longer; Customer — Project is. Hidden by default, plain code when toggled on.
+  // Client Name = linked company, falling back to the customer name. It is the row link.
+  { key: 'client_name', label: 'Client Name', sortKey: 'customer_name', defaultVisible: true, sortable: true, editable: false, fieldType: 'text', frozen: true },
+  { key: 'project_name', label: 'Project Name', defaultVisible: true, sortable: false, editable: true, fieldType: 'text' },
+  // Project # is the row link no longer; Client Name is. Hidden by default, plain code when toggled on.
   { key: 'project_number', label: 'Project #', sortKey: 'project_number', defaultVisible: false, sortable: true, editable: false, fieldType: 'text' },
   { key: 'customer_name', label: 'Customer', sortKey: 'customer_name', defaultVisible: false, sortable: true, editable: true, fieldType: 'link' },
   { key: 'company_name', label: 'Company', defaultVisible: false, sortable: false, editable: false, fieldType: 'text' },
-  { key: 'project_name', label: 'Project Name', defaultVisible: false, sortable: false, editable: true, fieldType: 'text' },
   { key: 'site_city', label: 'Location', sortKey: 'site_city', defaultVisible: true, sortable: true, editable: true, fieldType: 'text' },
   { key: 'system_size_kwp', label: 'Size (kWp)', sortKey: 'system_size_kwp', defaultVisible: true, sortable: true, editable: true, fieldType: 'number' },
   { key: 'status', label: 'Status', sortKey: 'status', defaultVisible: true, sortable: true, editable: true, fieldType: 'badge',
@@ -290,6 +291,16 @@ export const ENTITY_COLUMNS: Record<EntityType, ColumnDef[]> = {
   purchase_orders: PURCHASE_ORDER_COLUMNS,
   bom_items: BOM_ITEM_COLUMNS,
 };
+
+/**
+ * Projects saved views (table_views) may still list the old combined
+ * `customer_project` column. Expand it in place to Client Name + Project Name.
+ */
+export function splitLegacyProjectColumns(columns: string[]): string[] {
+  if (!columns.includes('customer_project')) return columns;
+  const rest = columns.filter((key) => key !== 'project_name' && key !== 'client_name');
+  return rest.flatMap((key) => (key === 'customer_project' ? ['client_name', 'project_name'] : [key]));
+}
 
 /** Get default visible columns for an entity */
 export function getDefaultColumns(entityType: EntityType): string[] {
