@@ -10,6 +10,7 @@ Format: `[YYYY-MM-DD] <headline> → <migration(s) if any> · <spec if any> · <
 
 ## December 2026
 
+- **[2026-12-19]** feat(projects): Stage 1 of the project workspace. `?open=<id>` on /projects now swaps the table for 3 columns: filtered project list (same search/status/year/page) · vertical phase rail + Team + Financial (role-gated) · compact header (client · kWp, code, type, Work %, status, Full Page, close) + step tabs + existing step content. Below 1280px list/rail hide. Replaces the overlay panel. · projects
 - **[2026-12-18]** feat(projects): clicking a client / project name on the Projects list opens the project in a wide right-side panel (`?open=<id>&ptab=<tab>`, list dimmed behind; full width below xl): compact header (status, % done, Full Page, close/Esc), phase cards, step tabs and the existing step content via shared `ProjectTabBody`. Replaces the Steps quick view. · projects
 - **[2026-12-18]** perf(projects): list search is one query (inline quoted ILIKE, no RPC→500-id `in()` round-trip); typeahead moved from a server action to GET `/api/projects/search` with abort (actions serialize navigations); spinner while list reloads. Mig 227: `projects_read` helper calls InitPlan-wrapped + `project_name` trgm index. · projects
 - **[2026-12-18]** feat(projects): Projects list quick view. A `Steps` button in each row's Actions opens a right-side panel over the list: client/project, code, kWp, city, status, steps ring (x/12), Open full project, and the 12 steps by phase (next highlighted; click opens that step). Checklist shared with the detail drawer. · projects
@@ -425,3 +426,5 @@ One line per shipped milestone. Include:
 - Module name (sales / design / projects / purchase / finance / om / liaison / hr / inventory / contacts) if the change is scoped to one.
 
 **Keep it short — one line, hard cap ~400 characters.** If an entry needs a paragraph, write it up in `docs/reviews/<YYYY-MM-DD>-<topic>.md` (or the spec) and **link the basename here** — never inline it. `scripts/ci/check-changelog-entry-length.sh` prints an advisory warning for any entry over the cap (warning only; it never fails the build). This file is the grep-able index, not the record of detail.
+- 2026-12-19 — Projects workspace stage 2: Details step restyled to a compact boxed form grid (FormSection, EditableField boxed); BOQ step restyled (summary tiles, status counts, category chips, Item & Specification table with status pills, BOQ Subtotal). Applies to full page too.
+- 2026-12-19 — Workspace header: controls moved beside the title (two compact rows). BOQ: category filter is a dropdown with counts; "Add BOQ item" button in the toolbar opens the add row.

@@ -54,8 +54,18 @@ function StepLoadingFallback() {
  * view). Shared by the full page (/projects/[id]) and the Projects-list side
  * panel (/projects?open=<id>&ptab=<tab>).
  */
-export async function ProjectTabBody({ projectId: id, tab }: { projectId: string; tab?: string | null }) {
+export async function ProjectTabBody({
+  projectId: id,
+  tab,
+  variant = 'page',
+}: {
+  projectId: string;
+  tab?: string | null;
+  /** 'workspace' = inside the Projects-list workspace, whose rail already shows the Financial card on xl+. */
+  variant?: 'page' | 'workspace';
+}) {
   const activeTab = tab || 'details';
+  const isWorkspace = variant === 'workspace';
 
   // Non-details tabs — skip the heavy details fetch
   if (activeTab !== 'details') {
@@ -85,7 +95,7 @@ export async function ProjectTabBody({ projectId: id, tab }: { projectId: string
   const primaryContact = await getProjectPrimaryContact((project as any).primary_contact_id ?? null);
 
   return (
-    <div className="space-y-6">
+    <div className={isWorkspace ? 'space-y-4' : 'space-y-6'}>
       {/* Site design request button — visible in project header area */}
       <div className="flex justify-end">
         <RequestSiteDesignButton
@@ -95,9 +105,9 @@ export async function ProjectTabBody({ projectId: id, tab }: { projectId: string
         />
       </div>
 
-    <div className="grid grid-cols-3 gap-6">
+    <div className={isWorkspace ? 'space-y-4' : 'grid grid-cols-3 gap-6'}>
       {/* Left / middle — editable boxes */}
-      <div className="col-span-2 space-y-6">
+      <div className={isWorkspace ? 'space-y-4' : 'col-span-2 space-y-6'}>
         <SystemConfigBox
           projectId={id}
           project={{
@@ -157,8 +167,9 @@ export async function ProjectTabBody({ projectId: id, tab }: { projectId: string
         />
       </div>
 
-      {/* Right — role-gated Financial */}
-      <div className="space-y-6">
+      {/* Right — role-gated Financial (below the boxes, two-up, in the workspace) */}
+      <div className={isWorkspace ? 'grid gap-4 lg:grid-cols-2 items-start' : 'space-y-6'}>
+        <div className={isWorkspace ? 'xl:hidden' : undefined}>
         <FinancialBox
           projectId={id}
           contractedValue={financials.contractedValue}
@@ -169,6 +180,7 @@ export async function ProjectTabBody({ projectId: id, tab }: { projectId: string
           marginPct={financials.marginPct}
           viewerRole={viewerRole}
         />
+        </div>
         {/* S5 — BOQ variance narrative (finance / founder / PM only) */}
         {viewerRole && ['founder', 'finance', 'project_manager'].includes(viewerRole) && (
           <BoqVarianceCard

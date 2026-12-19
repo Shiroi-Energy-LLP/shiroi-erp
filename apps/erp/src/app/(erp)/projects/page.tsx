@@ -7,9 +7,7 @@ import { FilterMultiSelect } from '@/components/filter-multi-select';
 import { FilterBar } from '@/components/filter-bar';
 import { ProjectsSearchBox } from '@/components/projects/projects-search-box';
 import { dateToFy, fyOptions } from '@/lib/helpers/fiscal-year';
-import { Suspense } from 'react';
-import { ProjectPanel } from '@/components/projects/panel/project-panel';
-import { ProjectPanelShell, ProjectPanelSkeleton } from '@/components/projects/panel/project-panel-shell';
+import { ProjectWorkspace } from '@/components/projects/workspace/project-workspace';
 import type { Database } from '@repo/types/database';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -48,22 +46,44 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
   const openId = params.open && UUID_RE.test(params.open) ? params.open : null;
   const panelTab = params.ptab && /^[a-z_]+$/.test(params.ptab) ? params.ptab : 'details';
 
-  // The list and the side panel load in parallel (separate Suspense trees), so
-  // opening / switching a panel tab isn't blocked on the list query.
-  return (
-    <>
-      <Suspense fallback={<div className="h-full rounded-xl border border-n-200 bg-white animate-pulse" />}>
-        <ProjectsListSection params={params} />
-      </Suspense>
-      {openId && (
-        <ProjectPanelShell key={openId} title="Project">
-          <Suspense fallback={<ProjectPanelSkeleton />}>
-            <ProjectPanel projectId={openId} tab={panelTab} />
-          </Suspense>
-        </ProjectPanelShell>
-      )}
-    </>
-  );
+  // A project is open → the 3-column workspace replaces the table. Its left
+  // column lists the same filtered page of projects.
+  if (openId) {
+    const statusFilter = parseStatusFilter(params.status);
+    const result = await getProjects({
+      status: statusFilter.length > 0 ? statusFilter : undefined,
+      search: params.search || undefined,
+      fy: params.year || undefined,
+      page: parseInt(params.page ?? '1', 10),
+      pageSize: 50,
+      sort: params.sort || undefined,
+      dir: (params.dir as 'asc' | 'desc') || undefined,
+    });
+    const rows = result.data.map((p: any) => ({
+      id: p.id,
+      project_number: p.project_number,
+      client_name: p.client_name,
+      system_size_kwp: p.system_size_kwp,
+      system_type: p.system_type,
+      site_city: p.site_city,
+      status: p.status,
+      completion_pct: p.completion_pct,
+    }));
+    return (
+      <ProjectWorkspace
+        projectId={openId}
+        tab={panelTab}
+        list={{ rows, total: result.total, page: result.page, totalPages: result.totalPages }}
+      />
+    );
+  }
+
+  return <ProjectsListSection params={params} />;
+}
+
+function parseStatusFilter(raw: string | undefined): ProjectStatus[] {
+  const valid = new Set<string>(STATUS_OPTIONS.map((s) => s.value));
+  return (raw ?? '').split(',').filter((s): s is ProjectStatus => valid.has(s));
 }
 
 async function ProjectsListSection({ params }: { params: Awaited<ProjectsPageProps['searchParams']> }) {
@@ -74,10 +94,7 @@ async function ProjectsListSection({ params }: { params: Awaited<ProjectsPagePro
 
   // Multi-select: comma-separated ?status= param, validated against the known
   // enum values so junk in the URL never reaches PostgREST.
-  const validStatuses = new Set<string>(STATUS_OPTIONS.map((s) => s.value));
-  const statusFilter = (params.status ?? '')
-    .split(',')
-    .filter((s): s is ProjectStatus => validStatuses.has(s));
+  const statusFilter = parseStatusFilter(params.status);
 
   const [result, savedViews] = await Promise.all([
     getProjects({

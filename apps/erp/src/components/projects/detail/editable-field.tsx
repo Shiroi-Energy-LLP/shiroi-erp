@@ -33,6 +33,8 @@ interface EditableFieldProps {
   render?: (value: string | number | null | undefined) => React.ReactNode;
   /** Class for the value wrapper */
   valueClassName?: string;
+  /** Show the value inside an input-style box (compact form grid). */
+  boxed?: boolean;
 }
 
 /**
@@ -58,6 +60,7 @@ export function EditableField({
   placeholder = '—',
   render,
   valueClassName,
+  boxed = false,
 }: EditableFieldProps) {
   const router = useRouter();
   const [editing, setEditing] = React.useState(false);
@@ -134,8 +137,10 @@ export function EditableField({
 
   // ── Render ─────────────────────────────────────────────────
   const labelEl = label ? (
-    <div className="text-xs text-n-500 mb-0.5">{label}</div>
+    <div className={boxed ? 'text-[11px] font-medium text-n-600 mb-1' : 'text-xs text-n-500 mb-0.5'}>{label}</div>
   ) : null;
+  const boxCls =
+    'flex items-center min-h-8 w-full rounded-md border border-n-200 bg-white px-2.5 py-1 text-[13px] text-n-900';
 
   const computedDisplay = (() => {
     if (render) return render(value);
@@ -163,7 +168,31 @@ export function EditableField({
     return (
       <div>
         {labelEl}
-        <div className={valueClassName ?? 'text-sm font-medium text-n-900'}>{computedDisplay}</div>
+        <div className={boxed ? `${boxCls} bg-n-050` : valueClassName ?? 'text-sm font-medium text-n-900'}>{computedDisplay}</div>
+      </div>
+    );
+  }
+
+  if (!editing && boxed) {
+    return (
+      <div>
+        {labelEl}
+        <div
+          role="button"
+          tabIndex={0}
+          title={label ? `Edit ${label}` : 'Edit'}
+          onClick={() => setEditing(true)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setEditing(true);
+            }
+          }}
+          className={`group ${boxCls} cursor-text gap-1.5 hover:border-n-300 focus:outline-none focus:ring-1 focus:ring-shiroi-gold transition-colors ${type === 'textarea' ? 'min-h-[2.25rem]' : ''}`}
+        >
+          <span className="min-w-0 flex-1 truncate">{computedDisplay}</span>
+          <Pencil className="h-3 w-3 shrink-0 text-n-300 opacity-0 group-hover:opacity-100 transition-opacity" />
+        </div>
       </div>
     );
   }
