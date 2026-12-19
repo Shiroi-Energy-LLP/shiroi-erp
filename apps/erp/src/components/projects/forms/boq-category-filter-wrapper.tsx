@@ -9,8 +9,8 @@ export interface BoqCategoryChip {
 }
 
 /**
- * Category filter chips for the BOQ table: "All (n)" plus one chip per
- * category with its item count. Filters rows in the DOM (rows carry
+ * Category filter dropdown for the BOQ table: "All categories (n)" plus one
+ * option per category with its item count. Filters rows in the DOM (rows carry
  * data-category) and keeps the "Showing x of y" counter in step.
  */
 export function BoqCategoryFilterWrapper({
@@ -36,29 +36,21 @@ export function BoqCategoryFilterWrapper({
 
   if (categories.length <= 1) return null;
 
-  const chip = (value: string, label: string, count: number) => {
-    const active = current === value;
-    return (
-      <button
-        key={value || '__all'}
-        type="button"
-        onClick={() => select(value)}
-        aria-pressed={active}
-        className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
-          active
-            ? 'border-shiroi-gold-dark bg-shiroi-gold-dark text-white'
-            : 'border-n-200 bg-white text-n-700 hover:border-n-300'
-        }`}
-      >
-        {label} ({count})
-      </button>
-    );
-  };
-
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      {chip('', 'All', total)}
-      {categories.map((c) => chip(c.value, c.label, c.count))}
-    </div>
+    <label className="flex items-center gap-2 text-[12px] text-n-600">
+      <span className="font-medium">Category</span>
+      <select
+        value={current}
+        onChange={(e) => select(e.target.value)}
+        className="h-8 min-w-[200px] rounded-md border border-n-200 bg-white px-2 text-[12px] text-n-900 focus:outline-none focus:ring-1 focus:ring-shiroi-gold"
+      >
+        <option value="">All categories ({total})</option>
+        {categories.map((c) => (
+          <option key={c.value} value={c.value}>
+            {c.label} ({c.count})
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }

@@ -13,6 +13,7 @@ import {
   BoqItemStatusSelect,
   BoqInlineEdit,
   BoqAddItemRow,
+  BoqAddItemButton,
   BoqDeleteButton,
   BoqEditButton,
   BoqFinalSummary,
@@ -256,8 +257,13 @@ export function StepBoqView({ projectId, data }: { projectId: string; data: Step
         </div>
       </div>
 
-      {/* Procurement status counts */}
-      {Object.keys(statusCounts).length > 1 && (
+      {/* Toolbar — category dropdown + Add BOQ item, then status counts + actions */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <BoqCategoryFilterWrapper categories={categoryChips} total={items.length} />
+        {showCost && <BoqAddItemButton />}
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        {Object.keys(statusCounts).length > 1 && (
         <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
           <span className="text-n-500">By status:</span>
           {BOQ_STATUS_ORDER.filter((st) => statusCounts[st]).map((status) => {
@@ -274,11 +280,7 @@ export function StepBoqView({ projectId, data }: { projectId: string; data: Step
           })}
         </div>
       )}
-
-      {/* Toolbar — category chips on the left, actions on the right */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <BoqCategoryFilterWrapper categories={categoryChips} total={items.length} />
-        <div className="ml-auto flex flex-wrap items-center gap-2">
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
           {/* Price/procurement affordances are cost-visible-only. */}
           {showCost && (
             <>

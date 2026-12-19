@@ -113,7 +113,7 @@ export function ProjectHeader({ project, actions, variant = 'page' }: ProjectHea
       value={project.status}
       disabled={busy}
       onChange={handleStatusChange}
-      className={`${variant === 'panel' ? 'h-9 min-w-[10rem]' : 'h-10 min-w-[11rem]'} text-sm font-semibold rounded-lg border px-3 pr-8 focus:outline-none focus:ring-2 focus:ring-shiroi-gold/30 ${STATUS_STYLES[project.status]} disabled:opacity-60`}
+      className={`${variant === 'panel' ? 'h-8 w-[12rem] text-[13px]' : 'h-10 min-w-[11rem] text-sm'} font-semibold rounded-lg border px-3 pr-8 focus:outline-none focus:ring-2 focus:ring-shiroi-gold/30 ${STATUS_STYLES[project.status]} disabled:opacity-60`}
     >
       {STATUS_ORDER.map((s) => (
         <option key={s} value={s}>
@@ -124,14 +124,28 @@ export function ProjectHeader({ project, actions, variant = 'page' }: ProjectHea
   );
 
   if (variant === 'panel') {
+    // Two rows, controls on the right of each, so nothing wraps into a tall stack:
+    //   row 1 — client · kWp, location ............ Full Page, close
+    //   row 2 — code, type, CEIG ................... Work %, status
     return (
-      <div className="flex items-start justify-between gap-3 flex-wrap">
-        <div className="min-w-0 space-y-1">
-          <div className="flex items-center gap-2 flex-wrap">
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-baseline gap-x-3 gap-y-0.5 flex-wrap">
             <h2 className="truncate text-lg font-bold text-n-950">
               {project.customer_name}
               <span className="font-semibold text-n-600"> · {project.system_size_kwp} kWp</span>
             </h2>
+            {location && (
+              <span className="inline-flex items-center gap-1 whitespace-nowrap text-sm text-n-600">
+                <MapPin className="h-3.5 w-3.5 text-n-500" aria-hidden />
+                {location}
+              </span>
+            )}
+          </div>
+          <div className="flex shrink-0 items-center gap-2">{actions}</div>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-x-2 gap-y-1 flex-wrap">
             <span className="rounded-md border border-n-200 bg-n-50 px-2 py-0.5 font-mono text-xs text-n-700">
               {project.project_number}
             </span>
@@ -144,30 +158,24 @@ export function ProjectHeader({ project, actions, variant = 'page' }: ProjectHea
               </span>
             )}
           </div>
-          {location && (
-            <div className="flex items-center gap-1 text-sm text-n-600">
-              <MapPin className="h-3.5 w-3.5 text-n-500" aria-hidden />
-              {location}
+          <div className="flex shrink-0 items-center gap-2">
+            <span
+              title="Milestone-weighted work completion"
+              className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 text-sm font-bold text-amber-800"
+            >
+              <span className="text-xs font-medium text-amber-700">Work</span>
+              {project.completion_pct}%
+            </span>
+            <div className="flex flex-col items-end">
+              {statusSelect}
+              {error && <span className="text-xs text-red-600">{error}</span>}
             </div>
-          )}
-        </div>
-        <div className="flex items-center gap-2 flex-wrap justify-end">
-          <span
-            title="Milestone-weighted work completion"
-            className="inline-flex h-9 items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 text-sm font-bold text-amber-800"
-          >
-            <span className="text-xs font-medium text-amber-700">Work</span>
-            {project.completion_pct}%
-          </span>
-          <div className="flex flex-col items-end">
-            {statusSelect}
-            {error && <span className="text-xs text-red-600">{error}</span>}
           </div>
-          {actions}
         </div>
       </div>
     );
   }
+
 
   return (
     <div className="flex items-start justify-between gap-4 flex-wrap border-b border-n-200 pb-4">

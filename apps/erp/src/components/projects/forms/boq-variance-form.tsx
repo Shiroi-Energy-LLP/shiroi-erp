@@ -184,6 +184,21 @@ export function BoqInlineEdit({ projectId, itemId, field, currentValue }: BoqInl
 const UNITS = ['nos', 'set', 'meter', 'kg', 'lot', 'sqft', 'pair'];
 const GST_RATES = ['0', '5', '12', '18', '28'];
 
+const BOQ_ADD_ITEM_EVENT = 'boq:add-item';
+
+/** Toolbar button that opens the add-item row at the bottom of the BOQ table. */
+export function BoqAddItemButton() {
+  return (
+    <Button
+      size="sm"
+      className="h-8 bg-shiroi-gold-dark text-white hover:opacity-90"
+      onClick={() => window.dispatchEvent(new Event(BOQ_ADD_ITEM_EVENT))}
+    >
+      <Plus className="mr-1 h-3.5 w-3.5" /> Add BOQ item
+    </Button>
+  );
+}
+
 export function BoqAddItemRow({
   projectId,
   suggestions,
@@ -205,6 +220,17 @@ export function BoqAddItemRow({
     item_category: '', item_description: '', brand: '', model: '',
     quantity: '', unit: 'nos', unit_price: '', gst_rate: '18',
   });
+  const rowRef = React.useRef<HTMLTableRowElement>(null);
+
+  // The "Add BOQ item" button in the toolbar opens this row.
+  React.useEffect(() => {
+    const open = () => setAdding(true);
+    window.addEventListener(BOQ_ADD_ITEM_EVENT, open);
+    return () => window.removeEventListener(BOQ_ADD_ITEM_EVENT, open);
+  }, []);
+  React.useEffect(() => {
+    if (adding) rowRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [adding]);
 
   async function handleSave() {
     if (!row.item_category || !row.item_description || !row.quantity || !row.unit_price) {
@@ -250,7 +276,7 @@ export function BoqAddItemRow({
 
   return (
     <>
-      <tr className="bg-p-50 border-t border-p-200">
+      <tr ref={rowRef} className="bg-p-50 border-t border-p-200">
         <td className="px-3 py-1.5 font-mono text-n-400">—</td>
         <td className="px-3 py-1.5">
           <div className="flex flex-col gap-1">
