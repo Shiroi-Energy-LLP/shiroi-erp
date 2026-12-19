@@ -85,24 +85,28 @@ export function BoqItemStatusSelect({ projectId, itemId, currentStatus }: BoqIte
   return (
     <div className="flex items-center gap-1.5">
       <span
-        className="w-2 h-2 rounded-full flex-shrink-0"
-        style={{ backgroundColor: dotColor }}
-      />
-      <select
-        value={currentStatus}
-        onChange={handleChange}
-        disabled={saving}
-        className="text-xs bg-transparent border-0 cursor-pointer focus:ring-1 focus:ring-p-300 rounded px-1 py-0.5 -ml-1 appearance-none pr-4"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237C818E' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`,
-          backgroundRepeat: 'no-repeat',
-          backgroundPosition: 'right 2px center',
-        }}
+        className="inline-flex items-center gap-1.5 rounded-full border pl-2 pr-1"
+        style={{ borderColor: `${dotColor}40`, backgroundColor: `${dotColor}14` }}
       >
-        {BOQ_STATUS_OPTIONS.map((opt) => (
-          <option key={opt.value} value={opt.value}>{opt.label}</option>
-        ))}
-      </select>
+        <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: dotColor }} />
+        <select
+          value={currentStatus}
+          onChange={handleChange}
+          disabled={saving}
+          aria-label="Procurement status"
+          className="w-auto cursor-pointer appearance-none rounded-full border-0 bg-transparent py-0.5 pl-0 pr-4 text-[11px] font-medium focus:ring-1 focus:ring-p-300 [field-sizing:content]"
+          style={{
+            color: dotColor,
+            backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237C818E' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`,
+            backgroundRepeat: 'no-repeat',
+            backgroundPosition: 'right 2px center',
+          }}
+        >
+          {BOQ_STATUS_OPTIONS.map((opt) => (
+            <option key={opt.value} value={opt.value}>{opt.label}</option>
+          ))}
+        </select>
+      </span>
       {saving && <span className="text-xs text-n-400">…</span>}
     </div>
   );
@@ -235,7 +239,7 @@ export function BoqAddItemRow({
   if (!adding) {
     return (
       <tr>
-        <td colSpan={10} className="px-4 py-2">
+        <td colSpan={9} className="px-4 py-2">
           <Button size="sm" variant="ghost" className="text-p-600 hover:text-p-700" onClick={() => setAdding(true)}>
             <Plus className="h-3.5 w-3.5 mr-1" /> Add Item
           </Button>
@@ -249,16 +253,7 @@ export function BoqAddItemRow({
       <tr className="bg-p-50 border-t border-p-200">
         <td className="px-3 py-1.5 font-mono text-n-400">—</td>
         <td className="px-3 py-1.5">
-          <Select
-            value={row.item_category}
-            onChange={(e) => setRow({ ...row, item_category: e.target.value })}
-            className="text-xs h-8 w-[140px]"
-          >
-            <option value="">Category...</option>
-            {cats.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
-          </Select>
-        </td>
-        <td className="px-3 py-1.5">
+          <div className="flex flex-col gap-1">
           <ItemCombobox
             value={row.item_description}
             onChange={(description, picked) => {
@@ -278,14 +273,21 @@ export function BoqAddItemRow({
             placeholder="Description"
             className="text-xs h-8"
           />
-        </td>
-        <td className="px-3 py-1.5">
           <Input
             value={row.brand}
             onChange={(e) => setRow({ ...row, brand: e.target.value })}
             placeholder="Brand"
-            className="text-xs h-8 w-[80px]"
+            className="text-xs h-8 w-full"
           />
+          <Select
+            value={row.item_category}
+            onChange={(e) => setRow({ ...row, item_category: e.target.value })}
+            className="text-xs h-8 w-full"
+          >
+            <option value="">Category...</option>
+            {cats.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
+          </Select>
+          </div>
         </td>
         <td className="px-3 py-1.5">
           <div className="flex gap-1">
@@ -321,6 +323,7 @@ export function BoqAddItemRow({
             {GST_RATES.map((r) => <option key={r} value={r}>{r}%</option>)}
           </Select>
         </td>
+        <td className="px-3 py-1.5"></td>
         <td className="px-3 py-1.5 text-right font-mono text-xs text-n-500">
           {row.quantity && row.unit_price
             ? formatINR(parseFloat(row.quantity) * parseFloat(row.unit_price) * (1 + parseFloat(row.gst_rate) / 100))
@@ -339,7 +342,7 @@ export function BoqAddItemRow({
         </td>
       </tr>
       {error && (
-        <tr><td colSpan={10} className="px-4 py-1"><span className="text-xs text-red-600">{error}</span></td></tr>
+        <tr><td colSpan={9} className="px-4 py-1"><span className="text-xs text-red-600">{error}</span></td></tr>
       )}
     </>
   );

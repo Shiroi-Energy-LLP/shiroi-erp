@@ -65,6 +65,7 @@ export async function ProjectTabBody({
   variant?: 'page' | 'workspace';
 }) {
   const activeTab = tab || 'details';
+  const isWorkspace = variant === 'workspace';
 
   // Non-details tabs — skip the heavy details fetch
   if (activeTab !== 'details') {
@@ -94,7 +95,7 @@ export async function ProjectTabBody({
   const primaryContact = await getProjectPrimaryContact((project as any).primary_contact_id ?? null);
 
   return (
-    <div className="space-y-6">
+    <div className={isWorkspace ? 'space-y-4' : 'space-y-6'}>
       {/* Site design request button — visible in project header area */}
       <div className="flex justify-end">
         <RequestSiteDesignButton
@@ -104,9 +105,9 @@ export async function ProjectTabBody({
         />
       </div>
 
-    <div className="grid grid-cols-3 gap-6">
+    <div className={isWorkspace ? 'space-y-4' : 'grid grid-cols-3 gap-6'}>
       {/* Left / middle — editable boxes */}
-      <div className="col-span-2 space-y-6">
+      <div className={isWorkspace ? 'space-y-4' : 'col-span-2 space-y-6'}>
         <SystemConfigBox
           projectId={id}
           project={{
@@ -166,9 +167,9 @@ export async function ProjectTabBody({
         />
       </div>
 
-      {/* Right — role-gated Financial */}
-      <div className="space-y-6">
-        <div className={variant === 'workspace' ? 'xl:hidden' : undefined}>
+      {/* Right — role-gated Financial (below the boxes, two-up, in the workspace) */}
+      <div className={isWorkspace ? 'grid gap-4 lg:grid-cols-2 items-start' : 'space-y-6'}>
+        <div className={isWorkspace ? 'xl:hidden' : undefined}>
         <FinancialBox
           projectId={id}
           contractedValue={financials.contractedValue}

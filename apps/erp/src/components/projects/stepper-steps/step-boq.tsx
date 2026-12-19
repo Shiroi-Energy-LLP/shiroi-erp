@@ -1,13 +1,12 @@
 import {
-  Card, CardHeader, CardTitle, CardContent,
-  Button, Badge,
+  Button,
 } from '@repo/ui';
 import { formatINR } from '@repo/ui/formatters';
 import { getStepBoqData, getStepBomData, getBoiState, getApprovedSiteExpenses } from '@/lib/project-stepper-queries';
 import { getProjectHeader } from '@/lib/projects-queries';
 import { getUserProfile } from '@/lib/auth';
 import { BoqDownloadButton } from '@/components/procurement/boq-download-button';
-import { Calculator, CheckCircle2, Package } from 'lucide-react';
+import { Calculator, CheckCircle2, Package, ReceiptText } from 'lucide-react';
 import { BOQ_STATUS_LABELS as STATUS_LABELS } from '@/lib/label-constants';
 import {
   BoqSeedButton,
@@ -30,6 +29,8 @@ import Link from 'next/link';
 interface StepBoqProps {
   projectId: string;
 }
+
+const BOQ_STATUS_ORDER = ['yet_to_finalize', 'yet_to_place', 'order_placed', 'received', 'ready_to_dispatch', 'delivered'];
 
 const STATUS_COLORS: Record<string, { bg: string; text: string; border: string }> = {
   yet_to_finalize: { bg: '#F5F6F8', text: '#62666F', border: '#DFE2E8' },
@@ -76,6 +77,29 @@ export async function StepBoq({ projectId }: StepBoqProps) {
     );
   }
 
+  return (
+    <StepBoqView
+      projectId={projectId}
+      data={{ boqData, bomLines, boiState, approvedSiteExpenses, suggestions, itemCategories, itemUnits, projectHeader, viewerProfile }}
+    />
+  );
+}
+
+export interface StepBoqData {
+  boqData: Awaited<ReturnType<typeof getStepBoqData>>;
+  bomLines: any[];
+  boiState: any;
+  approvedSiteExpenses: number;
+  suggestions: Awaited<ReturnType<typeof getItemSuggestions>>;
+  itemCategories: Awaited<ReturnType<typeof listItemCategories>>;
+  itemUnits: Awaited<ReturnType<typeof listItemUnits>>;
+  projectHeader: Awaited<ReturnType<typeof getProjectHeader>>;
+  viewerProfile: Awaited<ReturnType<typeof getUserProfile>>;
+}
+
+/** Presentational BOQ step (data already loaded). */
+export function StepBoqView({ projectId, data }: { projectId: string; data: StepBoqData }) {
+  const { boqData, bomLines, boiState, approvedSiteExpenses, suggestions, itemCategories, itemUnits, projectHeader, viewerProfile } = data;
   const catalogCategories = itemCategories.map((c) => ({ value: c.value, label: c.label }));
   const catalogUnits = itemUnits.map((u) => u.value);
 
@@ -168,6 +192,12 @@ export async function StepBoq({ projectId }: StepBoqProps) {
     categoryTotals[cat].totalWithoutGst += Number(item.quantity || 0) * Number(item.unit_price || 0);
   }
 
+  const categoryChips = uniqueCategories.map((cat) => ({
+    value: cat,
+    label: getCategoryLabel(cat),
+    count: categoryTotals[cat]?.count ?? 0,
+  }));
+
   // Count items with zero pricing (for auto-price button)
   const zeroPriceCount = items.filter((item: any) => !Number(item.unit_price)).length;
   const yetToFinalizeCount = statusCounts['yet_to_finalize'] ?? 0;
@@ -195,32 +225,196 @@ export async function StepBoq({ projectId }: StepBoqProps) {
         />
       )}
 
-      {/* Status summary cards */}
-      <div className="flex gap-3 flex-wrap">
-        {Object.entries(statusCounts).map(([status, count]) => {
-          const colors = STATUS_COLORS[status] ?? { bg: '#F5F6F8', text: '#62666F', border: '#DFE2E8' };
-          return (
-            <div
-              key={status}
-              className="px-3 py-2 rounded-lg border text-center min-w-[100px]"
-              style={{ backgroundColor: colors.bg, borderColor: colors.border }}
-            >
-              <div className="text-lg font-bold" style={{ color: colors.text }}>{count}</div>
-              <div className="text-xs font-medium" style={{ color: colors.text }}>
-                {STATUS_LABELS[status] ?? status}
-              </div>
-            </div>
-          );
-        })}
+      {/* Summary tiles — total cost + procurement progress (counts by status) */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="rounded-lg border border-n-200 bg-n-050 px-4 py-3">
+          <div className="flex items-center justify-between text-[11px] font-medium text-n-600">
+            <span>BOQ Items</span>
+            <span className="text-n-500">{uniqueCategories.length} categories</span>
+          </div>
+          <div className="mt-1 font-mono text-lg font-bold text-n-950">
+            {items.length} <span className="text-[12px] font-medium">items</span>
+          </div>
+        </div>
+        <div className="rounded-lg border border-n-200 bg-white px-4 py-3">
+          <div className="flex items-center justify-between text-[11px] font-medium text-n-600">
+            <span>Finalized</span>
+            <span className="text-n-500">of {items.length}</span>
+          </div>
+          <div className="mt-1 font-mono text-lg font-bold text-[#0F766E]">
+            {items.length - yetToFinalizeCount} <span className="text-[12px] font-medium">items</span>
+          </div>
+        </div>
+        <div className="rounded-lg border border-n-200 bg-white px-4 py-3">
+          <div className="flex items-center justify-between text-[11px] font-medium text-n-600">
+            <span>Yet to finalize</span>
+            <span className="text-n-500">of {items.length}</span>
+          </div>
+          <div className="mt-1 font-mono text-lg font-bold text-shiroi-gold-dark">
+            {yetToFinalizeCount} <span className="text-[12px] font-medium">items</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Procurement status counts */}
+      {Object.keys(statusCounts).length > 1 && (
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span className="text-n-500">By status:</span>
+          {BOQ_STATUS_ORDER.filter((st) => statusCounts[st]).map((status) => {
+            const colors = STATUS_COLORS[status] ?? { bg: '#F5F6F8', text: '#62666F', border: '#DFE2E8' };
+            return (
+              <span
+                key={status}
+                className="rounded-full border px-2 py-0.5 font-medium"
+                style={{ backgroundColor: colors.bg, borderColor: colors.border, color: colors.text }}
+              >
+                {STATUS_LABELS[status] ?? status} · {statusCounts[status]}
+              </span>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Toolbar — category chips on the left, actions on the right */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <BoqCategoryFilterWrapper categories={categoryChips} total={items.length} />
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          {/* Price/procurement affordances are cost-visible-only. */}
+          {showCost && (
+            <>
+              <BoqDownloadButton project={pdfProject} items={pdfItems} generatedBy={pdfGeneratedBy} />
+              <ApplyPriceBookButton projectId={projectId} zeroPriceCount={zeroPriceCount} />
+              <SendToPurchaseButton projectId={projectId} yetToFinalizeCount={yetToFinalizeCount} />
+            </>
+          )}
+          {showCost && !isBoqCompleted && <BoqCompleteButton projectId={projectId} isCompleted={false} />}
+          <Link href={`/projects/${projectId}?tab=delivery`}>
+            <Button size="sm" variant="ghost" className="text-xs">
+              Continue to Delivery &rarr;
+            </Button>
+          </Link>
+        </div>
+      </div>
+
+      {/* Items table */}
+      <div className="overflow-hidden rounded-lg border border-n-200 bg-white">
+        <div className="flex items-center justify-between border-b border-n-100 bg-n-050 px-4 py-2">
+          <h3 className="flex items-center gap-2 text-[13px] font-semibold text-n-900">
+            <ReceiptText className="h-4 w-4 text-shiroi-gold-dark" aria-hidden />
+            Bill of Quantities
+          </h3>
+          <span className="font-mono text-[11px] text-n-500">
+            Showing <span id="boq-showing-count">{items.length}</span> of {items.length} items
+          </span>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-[12px]" id="boq-table">
+            <thead>
+              <tr className="border-b border-n-200 text-[11px] font-medium text-n-500 [&>th]:whitespace-nowrap">
+                <th className="w-[30px] px-3 py-2 text-left font-medium">#</th>
+                <th className="min-w-[240px] px-3 py-2 text-left font-medium">Item &amp; Specification</th>
+                <th className="w-[90px] px-3 py-2 text-right font-medium">Qty</th>
+                {showCost && <th className="w-[80px] px-3 py-2 text-right font-medium">Rate</th>}
+                {showCost && <th className="w-[50px] px-3 py-2 text-right font-medium">GST%</th>}
+                {showCost && <th className="w-[90px] px-3 py-2 text-right font-medium">Amt (excl.)</th>}
+                {showCost && <th className="w-[90px] px-3 py-2 text-right font-medium">Total</th>}
+                <th className="w-[120px] px-3 py-2 text-left font-medium">Status</th>
+                {showCost && <th className="w-8 px-2 py-2"></th>}
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((item: any) => {
+                const qty = Number(item.quantity || 0);
+                const rate = Number(item.unit_price || 0);
+                const amtWithoutGst = qty * rate;
+                const spec = [item.brand, item.model].filter(Boolean).join(' · ');
+
+                return (
+                  <tr key={item.id} className="boq-row group border-b border-n-100 align-middle hover:bg-n-050" data-category={item.item_category}>
+                    <td className="px-3 py-2 font-mono text-n-400">{item.line_number}</td>
+                    <td className="px-3 py-2">
+                      <div className="font-semibold text-n-900">{item.item_description}</div>
+                      <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-n-500">
+                        <span className="rounded bg-n-100 px-1.5 py-px font-medium text-n-600">{getCategoryLabel(item.item_category)}</span>
+                        {spec && <span>{spec}</span>}
+                      </div>
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-2 text-right font-mono">
+                      {showCost ? (
+                        <BoqInlineEdit projectId={projectId} itemId={item.id} field="quantity" currentValue={qty} />
+                      ) : (
+                        <span>{qty}</span>
+                      )}
+                      <span className="ml-1 text-[11px] text-n-400">{item.unit}</span>
+                    </td>
+                    {showCost && (
+                      <td className="whitespace-nowrap px-3 py-2 text-right">
+                        <BoqInlineEdit projectId={projectId} itemId={item.id} field="unit_price" currentValue={rate} />
+                      </td>
+                    )}
+                    {showCost && (
+                      <td className="whitespace-nowrap px-3 py-2 text-right">
+                        <BoqInlineEdit projectId={projectId} itemId={item.id} field="gst_rate" currentValue={Number(item.gst_rate)} />
+                      </td>
+                    )}
+                    {showCost && (
+                      <td className="whitespace-nowrap px-3 py-2 text-right font-mono text-n-500">{formatINR(amtWithoutGst)}</td>
+                    )}
+                    {showCost && (
+                      <td className="whitespace-nowrap px-3 py-2 text-right font-mono font-bold text-n-950">{formatINR(Number(item.total_price))}</td>
+                    )}
+                    <td className="px-3 py-2">
+                      <BoqItemStatusSelect projectId={projectId} itemId={item.id} currentStatus={item.procurement_status} />
+                    </td>
+                    {showCost && (
+                      <td className="px-2 py-2 opacity-0 transition-opacity group-hover:opacity-100">
+                        <div className="flex items-center gap-0.5">
+                          <BoqEditButton
+                            projectId={projectId}
+                            item={{
+                              id: item.id,
+                              item_description: item.item_description,
+                              brand: item.brand,
+                              model: item.model,
+                              quantity: qty,
+                              unit_price: rate,
+                              gst_rate: Number(item.gst_rate),
+                            }}
+                          />
+                          <BoqDeleteButton projectId={projectId} itemId={item.id} label={item.item_description} />
+                        </div>
+                      </td>
+                    )}
+                  </tr>
+                );
+              })}
+
+              {/* Add item row + subtotal — cost-visible roles only */}
+              {showCost && (
+                <>
+                  <BoqAddItemRow projectId={projectId} suggestions={suggestions} categories={catalogCategories} units={catalogUnits} />
+
+                  <tr className="border-t-2 border-n-200 bg-n-050">
+                    <td colSpan={5} className="px-3 py-2.5 text-right text-[12px] font-bold text-n-900">BOQ Subtotal</td>
+                    <td className="px-3 py-2.5 text-right font-mono font-bold text-n-700">{formatINR(totalWithoutGst)}</td>
+                    <td className="px-3 py-2.5 text-right font-mono text-sm font-bold text-n-950">{formatINR(totalValue)}</td>
+                    <td colSpan={2}></td>
+                  </tr>
+                </>
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* Category-wise Breakdown (cost subtotals — cost-visible roles only) */}
       {showCost && uniqueCategories.length > 1 && (
-        <Card>
-          <CardHeader className="py-2 px-3">
-            <CardTitle className="text-xs font-semibold text-n-500 uppercase tracking-wide">Category Breakdown</CardTitle>
-          </CardHeader>
-          <CardContent className="p-0">
+        <details className="group rounded-lg border border-n-200 bg-white">
+          <summary className="cursor-pointer list-none px-4 py-2.5 text-[12px] font-semibold text-n-700 hover:bg-n-050 [&::-webkit-details-marker]:hidden">
+            <span className="mr-1.5 inline-block text-n-400 transition-transform group-open:rotate-90">&rsaquo;</span>
+            Category breakdown (subtotals excl. / incl. GST)
+          </summary>
+          <div className="border-t border-n-100">
             <div className="overflow-x-auto">
               <table className="w-full text-sm [&_td]:align-top">
                 <thead>
@@ -253,164 +447,9 @@ export async function StepBoq({ projectId }: StepBoqProps) {
                 </tbody>
               </table>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </details>
       )}
-
-      {/* Items table */}
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle className="text-base">BOQ &mdash; Budget Analysis</CardTitle>
-          <div className="flex items-center gap-3 flex-wrap">
-            {/* Category filter */}
-            <BoqCategoryFilterWrapper categories={uniqueCategories} />
-
-            {/* Action buttons — all price/procurement affordances are
-                cost-visible-only. Site supervisors get a read-only item view. */}
-            {showCost && (
-              <>
-                <BoqDownloadButton project={pdfProject} items={pdfItems} generatedBy={pdfGeneratedBy} />
-                <ApplyPriceBookButton projectId={projectId} zeroPriceCount={zeroPriceCount} />
-                <SendToPurchaseButton projectId={projectId} yetToFinalizeCount={yetToFinalizeCount} />
-              </>
-            )}
-
-            <span className="text-sm font-mono text-n-500">
-              {items.length} items{showCost && <> &middot; {formatINR(totalValue)}</>}
-            </span>
-            {showCost && !isBoqCompleted && <BoqCompleteButton projectId={projectId} isCompleted={false} />}
-            <Link href={`/projects/${projectId}?tab=delivery`}>
-              <Button size="sm" variant="ghost" className="text-xs">
-                Continue to Delivery &rarr;
-              </Button>
-            </Link>
-          </div>
-        </CardHeader>
-        <CardContent className="p-0">
-          <div className="overflow-x-auto">
-            <table className="w-full text-[12px]" id="boq-table">
-              <thead>
-                <tr className="border-b border-n-200 bg-n-50">
-                  <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500 w-[30px]">#</th>
-                  <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500 w-[140px]">Category</th>
-                  <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500">Description</th>
-                  <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500 w-[80px]">Brand</th>
-                  <th className="px-2 py-1.5 text-right text-xs font-medium text-n-500 w-[60px]">Qty</th>
-                  {showCost && <th className="px-2 py-1.5 text-right text-xs font-medium text-n-500 w-[80px]">Rate</th>}
-                  {showCost && <th className="px-2 py-1.5 text-right text-xs font-medium text-n-500 w-[50px]">GST%</th>}
-                  {showCost && <th className="px-2 py-1.5 text-right text-xs font-medium text-n-500 w-[90px]">Amt (excl.)</th>}
-                  {showCost && <th className="px-2 py-1.5 text-right text-xs font-medium text-n-500 w-[90px]">Total (incl.)</th>}
-                  <th className="px-2 py-1.5 text-left text-xs font-medium text-n-500 w-[110px]">Status</th>
-                  {showCost && <th className="px-2 py-1.5 w-8"></th>}
-                </tr>
-              </thead>
-              <tbody>
-                {items.map((item: any) => {
-                  const qty = Number(item.quantity || 0);
-                  const rate = Number(item.unit_price || 0);
-                  const amtWithoutGst = qty * rate;
-
-                  return (
-                    <tr key={item.id} className="border-b border-n-100 hover:bg-n-50 group boq-row" data-category={item.item_category}>
-                      <td className="px-2 py-1.5 font-mono text-n-400">{item.line_number}</td>
-                      <td className="px-2 py-1.5 font-medium text-n-900">{getCategoryLabel(item.item_category)}</td>
-                      <td className="px-2 py-1.5 text-n-700">{item.item_description}</td>
-                      <td className="px-2 py-1.5 text-n-500">
-                        {[item.brand, item.model].filter(Boolean).join(' ') || '\u2014'}
-                      </td>
-                      <td className="px-2 py-1.5 text-right font-mono">
-                        {showCost ? (
-                          <BoqInlineEdit
-                            projectId={projectId}
-                            itemId={item.id}
-                            field="quantity"
-                            currentValue={qty}
-                          />
-                        ) : (
-                          <span>{qty}</span>
-                        )}
-                        <span className="text-xs text-n-400 ml-0.5">{item.unit}</span>
-                      </td>
-                      {showCost && (
-                        <td className="px-2 py-1.5 text-right">
-                          <BoqInlineEdit
-                            projectId={projectId}
-                            itemId={item.id}
-                            field="unit_price"
-                            currentValue={rate}
-                          />
-                        </td>
-                      )}
-                      {showCost && (
-                        <td className="px-2 py-1.5 text-right">
-                          <BoqInlineEdit
-                            projectId={projectId}
-                            itemId={item.id}
-                            field="gst_rate"
-                            currentValue={Number(item.gst_rate)}
-                          />
-                        </td>
-                      )}
-                      {showCost && (
-                        <td className="px-2 py-1.5 text-right font-mono text-n-500">
-                          {formatINR(amtWithoutGst)}
-                        </td>
-                      )}
-                      {showCost && (
-                        <td className="px-2 py-1.5 text-right font-mono font-medium">{formatINR(Number(item.total_price))}</td>
-                      )}
-                      <td className="px-2 py-1.5">
-                        <BoqItemStatusSelect
-                          projectId={projectId}
-                          itemId={item.id}
-                          currentStatus={item.procurement_status}
-                        />
-                      </td>
-                      {showCost && (
-                        <td className="px-2 py-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                          <div className="flex items-center gap-0.5">
-                            <BoqEditButton
-                              projectId={projectId}
-                              item={{
-                                id: item.id,
-                                item_description: item.item_description,
-                                brand: item.brand,
-                                model: item.model,
-                                quantity: qty,
-                                unit_price: rate,
-                                gst_rate: Number(item.gst_rate),
-                              }}
-                            />
-                            <BoqDeleteButton
-                              projectId={projectId}
-                              itemId={item.id}
-                              label={item.item_description}
-                            />
-                          </div>
-                        </td>
-                      )}
-                    </tr>
-                  );
-                })}
-
-                {/* Add item row + Grand Total — cost-visible roles only */}
-                {showCost && (
-                  <>
-                    <BoqAddItemRow projectId={projectId} suggestions={suggestions} categories={catalogCategories} units={catalogUnits} />
-
-                    <tr className="border-t-2 border-n-200 bg-n-50">
-                      <td colSpan={7} className="px-2 py-2.5 text-right font-bold text-n-900 text-[12px]">Grand Total</td>
-                      <td className="px-2 py-2.5 text-right font-mono font-bold text-n-700">{formatINR(totalWithoutGst)}</td>
-                      <td className="px-2 py-2.5 text-right font-mono font-bold text-n-900 text-sm">{formatINR(totalValue)}</td>
-                      <td colSpan={2}></td>
-                    </tr>
-                  </>
-                )}
-              </tbody>
-            </table>
-          </div>
-        </CardContent>
-      </Card>
 
       {/* Site Expenses Info Banner (monetary — cost-visible roles only) */}
       {showCost && (approvedSiteExpenses > 0 || estimatedSiteExpensesBudget > 0) && (

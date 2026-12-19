@@ -426,3 +426,4 @@ One line per shipped milestone. Include:
 - Module name (sales / design / projects / purchase / finance / om / liaison / hr / inventory / contacts) if the change is scoped to one.
 
 **Keep it short — one line, hard cap ~400 characters.** If an entry needs a paragraph, write it up in `docs/reviews/<YYYY-MM-DD>-<topic>.md` (or the spec) and **link the basename here** — never inline it. `scripts/ci/check-changelog-entry-length.sh` prints an advisory warning for any entry over the cap (warning only; it never fails the build). This file is the grep-able index, not the record of detail.
+- 2026-12-19 — Projects workspace stage 2: Details step restyled to a compact boxed form grid (FormSection, EditableField boxed); BOQ step restyled (summary tiles, status counts, category chips, Item & Specification table with status pills, BOQ Subtotal). Applies to full page too.

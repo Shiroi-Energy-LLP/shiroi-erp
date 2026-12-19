@@ -3,10 +3,6 @@
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
 import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardContent,
   Dialog,
   DialogContent,
   DialogHeader,
@@ -15,7 +11,8 @@ import {
   Button,
   Input,
 } from '@repo/ui';
-import { Search, UserPlus, Phone, Mail, MapPin, ExternalLink } from 'lucide-react';
+import { Phone, Mail, ExternalLink, Link2, UserRound } from 'lucide-react';
+import { FormSection, FORM_GRID } from './form-section';
 import { EditableField } from './editable-field';
 import {
   searchContactsLite,
@@ -103,119 +100,60 @@ export function CustomerInfoBox({ projectId, project, primaryContact }: Customer
 
   return (
     <>
-      <Card>
-        <CardHeader className="pb-3">
-          <div className="flex items-center justify-between">
-            <CardTitle className="text-base">Customer Information</CardTitle>
-            <button
-              type="button"
-              onClick={() => setPickerOpen(true)}
-              className="flex items-center gap-1.5 text-xs text-shiroi-gold-dark hover:underline"
-            >
-              <Search className="h-3.5 w-3.5" /> Link contact
-            </button>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {/* Contact row — from the contacts DB if linked */}
-          <div className="grid grid-cols-1 gap-3">
-            <div>
-              <div className="text-xs text-n-500 mb-0.5">Contact Name</div>
-              <div className="text-sm font-medium text-n-900">{displayContactName}</div>
-              {primaryContact && (
-                <div className="text-xs text-n-400 mt-0.5">from contacts DB</div>
-              )}
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <div className="text-xs text-n-500 mb-0.5">Phone</div>
-                <div className="text-sm font-mono text-n-900 flex items-center gap-1.5">
-                  <Phone className="h-3 w-3 text-n-400" /> {displayPhone || '—'}
-                </div>
-              </div>
-              <div>
-                <div className="text-xs text-n-500 mb-0.5">Email</div>
-                <div className="text-sm text-n-900 flex items-center gap-1.5">
-                  <Mail className="h-3 w-3 text-n-400" /> {displayEmail || '—'}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="border-t border-n-100 -mx-6" />
-
-          {/* Site address — PM editable */}
-          <div className="space-y-3">
-            <div>
-              <div className="text-xs text-n-500 mb-0.5 flex items-center gap-1">
-                <MapPin className="h-3 w-3" /> Site Address
-              </div>
-              <EditableField
-                projectId={projectId}
-                field="site_address_line1"
-                value={project.site_address_line1}
-                placeholder="Address line 1"
-              />
-              <div className="mt-1">
-                <EditableField
-                  projectId={projectId}
-                  field="site_address_line2"
-                  value={project.site_address_line2}
-                  placeholder="Address line 2"
-                />
-              </div>
-            </div>
-            <div className="grid grid-cols-3 gap-3">
-              <EditableField
-                projectId={projectId}
-                field="site_city"
-                label="City"
-                value={project.site_city}
-              />
-              <EditableField
-                projectId={projectId}
-                field="site_state"
-                label="State"
-                value={project.site_state}
-              />
-              <EditableField
-                projectId={projectId}
-                field="site_pincode"
-                label="Pincode"
-                value={project.site_pincode}
-              />
-            </div>
-          </div>
-
-          <div className="border-t border-n-100 -mx-6" />
-
-          {/* Billing address */}
-          <EditableField
-            projectId={projectId}
-            field="billing_address"
-            label="Billing Address (if different)"
-            value={project.billing_address}
-            type="textarea"
-            placeholder="Leave empty to use site address"
+      <FormSection
+        icon={UserRound}
+        title="Customer Information"
+        aside={
+          <button
+            type="button"
+            onClick={() => setPickerOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-shiroi-green/40 px-2.5 py-0.5 text-[11px] font-medium text-shiroi-green hover:bg-shiroi-green/5"
+          >
+            <Link2 className="h-3 w-3" /> Link contact
+          </button>
+        }
+      >
+        <div className={FORM_GRID}>
+          <StaticField
+            label="Contact Name"
+            value={displayContactName}
+            hint={primaryContact ? 'From contacts' : undefined}
           />
-
-          {/* Google Maps link */}
-          <div>
+          <StaticField label="Phone" value={displayPhone} mono />
+          <StaticField label="Email" value={displayEmail} />
+          <EditableField boxed projectId={projectId} field="site_address_line1" label="Site Address" value={project.site_address_line1} placeholder="Address line 1" />
+          <EditableField boxed projectId={projectId} field="site_address_line2" label="Address line 2" value={project.site_address_line2} />
+          <EditableField boxed projectId={projectId} field="site_city" label="City" value={project.site_city} />
+          <EditableField boxed projectId={projectId} field="site_state" label="State" value={project.site_state} />
+          <EditableField boxed projectId={projectId} field="site_pincode" label="Pincode" value={project.site_pincode} />
+          <div className="col-span-2">
             <EditableField
+              boxed
+              projectId={projectId}
+              field="billing_address"
+              label="Billing Address (if different)"
+              value={project.billing_address}
+              type="textarea"
+              placeholder="Leave empty to use site address"
+            />
+          </div>
+          <div className="col-span-2">
+            <EditableField
+              boxed
               projectId={projectId}
               field="location_map_link"
               label="Location (Google Maps link)"
               value={project.location_map_link}
               type="url"
-              placeholder="https://maps.google.com/…"
+              placeholder="Paste a Google Maps link"
               render={(v) => {
-                if (!v) return <span className="text-n-400">—</span>;
+                if (!v) return <span className="text-n-400">Paste a Google Maps link</span>;
                 return (
                   <a
                     href={String(v)}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-sm text-shiroi-gold-dark hover:underline inline-flex items-center gap-1"
+                    className="inline-flex items-center gap-1 font-medium text-shiroi-green hover:underline"
                     onClick={(e) => e.stopPropagation()}
                   >
                     Open in Maps <ExternalLink className="h-3 w-3" />
@@ -224,8 +162,8 @@ export function CustomerInfoBox({ projectId, project, primaryContact }: Customer
               }}
             />
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </FormSection>
 
       {/* Contact picker dialog */}
       <Dialog open={pickerOpen} onOpenChange={setPickerOpen}>
@@ -287,5 +225,32 @@ export function CustomerInfoBox({ projectId, project, primaryContact }: Customer
         </DialogContent>
       </Dialog>
     </>
+  );
+}
+
+/** Read-only boxed value (contact fields come from the contacts DB). */
+function StaticField({
+  label,
+  value,
+  hint,
+  mono,
+}: {
+  label: string;
+  value: string | null | undefined;
+  hint?: string;
+  mono?: boolean;
+}) {
+  return (
+    <div>
+      <div className="mb-1 flex items-center justify-between gap-2 text-[11px] font-medium text-n-600">
+        <span>{label}</span>
+        {hint && <span className="font-normal text-n-400">{hint}</span>}
+      </div>
+      <div
+        className={`flex min-h-8 items-center rounded-md border border-n-200 bg-n-050 px-2.5 py-1 text-[13px] text-n-900 ${mono ? 'font-mono' : ''}`}
+      >
+        <span className="truncate">{value || <span className="text-n-400">—</span>}</span>
+      </div>
+    </div>
   );
 }
