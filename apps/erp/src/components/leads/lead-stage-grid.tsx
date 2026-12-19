@@ -33,6 +33,14 @@ const STOPPED: LeadStatus[] = ['lost', 'on_hold'];
  * and paging as the list view.
  */
 export function LeadStageGrid({ leads, history, total, page, totalPages, params }: LeadStageGridProps) {
+  function openHref(id: string) {
+    const sp = new URLSearchParams(params);
+    sp.delete('page');
+    if (page > 1) sp.set('page', String(page));
+    sp.set('open', id);
+    return `/sales?${sp.toString()}`;
+  }
+
   function pageHref(p: number) {
     const sp = new URLSearchParams(params);
     sp.set('page', String(p));
@@ -75,7 +83,7 @@ export function LeadStageGrid({ leads, history, total, page, totalPages, params 
               return (
                 <tr key={lead.id} className="border-b border-n-100 hover:bg-n-50/60">
                   <td className="sticky left-0 z-[1] bg-white px-3 py-2">
-                    <Link href={`/sales/${lead.id}`} prefetch={false} className="group block">
+                    <Link href={openHref(lead.id)} prefetch={false} scroll={false} className="group block">
                       <span className="block font-semibold text-n-950 group-hover:text-shiroi-gold-dark group-hover:underline">
                         {client}
                       </span>

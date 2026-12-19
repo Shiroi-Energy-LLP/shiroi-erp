@@ -27,9 +27,11 @@ const ACTIVITY_LABELS: Record<string, string> = {
 
 interface AddActivityFormProps {
   leadId: string;
+  /** Called after a successful save (e.g. to close a slide-over). */
+  onSuccess?: () => void;
 }
 
-export function AddActivityForm({ leadId }: AddActivityFormProps) {
+export function AddActivityForm({ leadId, onSuccess }: AddActivityFormProps) {
   const router = useRouter();
   const { addToast } = useToast();
   const [isPending, startTransition] = useTransition();
@@ -97,6 +99,7 @@ export function AddActivityForm({ leadId }: AddActivityFormProps) {
       });
 
       router.refresh();
+      onSuccess?.();
     });
   }
 

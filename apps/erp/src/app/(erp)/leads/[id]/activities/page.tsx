@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { getLead, getLeadActivities } from '@/lib/leads-queries';
 import { ActivityFeed } from '@/components/leads/activity-feed';
-import { AddActivityForm } from '@/components/leads/add-activity-form';
+import { LogActivitySlideOver } from '@/components/leads/log-activity-slide-over';
 import { Card, CardHeader, CardTitle, CardContent } from '@repo/ui';
 
 interface ActivitiesTabProps {
@@ -19,31 +19,21 @@ export default async function ActivitiesTab({ params }: ActivitiesTabProps) {
     notFound();
   }
 
-  return (
-    <div className="space-y-6">
-      {/* Quick call log form at the top (most common action) */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Log Activity</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <AddActivityForm leadId={id} />
-        </CardContent>
-      </Card>
+  const leadLabel = [lead.customer_name, lead.project_name].filter(Boolean).join(' — ');
 
-      {/* Activity timeline */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Activity History ({activities.length})</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {activities.length === 0 ? (
-            <p className="text-sm text-n-500">No activities logged yet. Log the first call above.</p>
-          ) : (
-            <ActivityFeed activities={activities} />
-          )}
-        </CardContent>
-      </Card>
-    </div>
+  return (
+    <Card>
+      <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0">
+        <CardTitle className="text-base">Daily Activities ({activities.length})</CardTitle>
+        <LogActivitySlideOver leadId={id} leadLabel={leadLabel} />
+      </CardHeader>
+      <CardContent>
+        {activities.length === 0 ? (
+          <p className="text-sm text-n-500">No activities logged yet. Use Log Activity to add the first call.</p>
+        ) : (
+          <ActivityFeed activities={activities} />
+        )}
+      </CardContent>
+    </Card>
   );
 }
