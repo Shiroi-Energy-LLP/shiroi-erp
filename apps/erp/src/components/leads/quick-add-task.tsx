@@ -8,9 +8,15 @@ interface QuickAddTaskProps {
   leadId: string;
   employees: { id: string; full_name: string }[];
   currentUserId: string;
+  /** One field per row, full width (slide-over layout). */
+  stacked?: boolean;
+  /** Called after a successful save (e.g. to close a slide-over). */
+  onSuccess?: () => void;
 }
 
-export function QuickAddTask({ leadId, employees, currentUserId }: QuickAddTaskProps) {
+export function QuickAddTask({ leadId, employees, currentUserId, stacked = false, onSuccess }: QuickAddTaskProps) {
+  // Inline (card) layout uses fixed widths; stacked fills the slide-over width.
+  const w = (inline: string) => (stacked ? 'w-full' : inline);
   const [isPending, startTransition] = useTransition();
   const [title, setTitle] = useState('');
   const [assignedTo, setAssignedTo] = useState(currentUserId || '');
@@ -47,6 +53,7 @@ export function QuickAddTask({ leadId, employees, currentUserId }: QuickAddTaskP
         setTitle('');
         setMessage({ type: 'success', text: 'Task created' });
         setTimeout(() => setMessage(null), 2000);
+        onSuccess?.();
       } else {
         setMessage({ type: 'error', text: result.error ?? 'Failed' });
       }
@@ -54,8 +61,8 @@ export function QuickAddTask({ leadId, employees, currentUserId }: QuickAddTaskP
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex items-end gap-3 flex-wrap">
-      <div className="flex-1 min-w-[200px]">
+    <form onSubmit={handleSubmit} className={stacked ? 'space-y-4' : 'flex items-end gap-3 flex-wrap'}>
+      <div className={w('flex-1 min-w-[200px]')}>
         <label className="text-xs font-medium text-n-500 mb-1 block">Task</label>
         <Input
           value={title}
@@ -65,7 +72,7 @@ export function QuickAddTask({ leadId, employees, currentUserId }: QuickAddTaskP
           required
         />
       </div>
-      <div className="w-44">
+      <div className={w('w-44')}>
         <label className="text-xs font-medium text-n-500 mb-1 block">Assign To</label>
         <Select
           value={assignedTo}
@@ -79,7 +86,7 @@ export function QuickAddTask({ leadId, employees, currentUserId }: QuickAddTaskP
           ))}
         </Select>
       </div>
-      <div className="w-36">
+      <div className={w('w-36')}>
         <label className="text-xs font-medium text-n-500 mb-1 block">Due Date</label>
         <Input
           type="date"
@@ -89,7 +96,7 @@ export function QuickAddTask({ leadId, employees, currentUserId }: QuickAddTaskP
           required
         />
       </div>
-      <div className="w-32">
+      <div className={w('w-32')}>
         <label className="text-xs font-medium text-n-500 mb-1 block">Type</label>
         <Select
           value={category}
@@ -104,7 +111,7 @@ export function QuickAddTask({ leadId, employees, currentUserId }: QuickAddTaskP
           <option value="general">Other</option>
         </Select>
       </div>
-      <div className="w-28">
+      <div className={w('w-28')}>
         <label className="text-xs font-medium text-n-500 mb-1 block">Priority</label>
         <Select
           value={priority}

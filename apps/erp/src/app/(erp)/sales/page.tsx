@@ -22,6 +22,8 @@ import { FilterMultiSelect } from '@/components/filter-multi-select';
 import { FilterRange } from '@/components/filter-range';
 import { STAGE_LABELS } from '@/lib/leads-helpers';
 import { parseSalesViewMode } from '@/lib/lead-stage-progress';
+import { LeadWorkspace } from '@/components/leads/workspace/lead-workspace';
+import { parseLeadPanelTab } from '@/components/leads/detail/lead-tab-body';
 import { Plus } from 'lucide-react';
 import type { Database } from '@repo/types/database';
 
@@ -67,7 +69,17 @@ interface SalesPageProps {
     archived?: string;
     /** 'stages' = stage grid ("Gantt view"); anything else = list. */
     mode?: string;
+    /** Workspace: lead id to open beside the filtered list. */
+    open?: string;
+    /** Workspace: which lead tab is selected. */
+    ltab?: string;
   }>;
+}
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function leadClient(l: { company_name?: unknown; customer_name?: unknown }): string {
+  return String(l.company_name ?? l.customer_name ?? '—');
 }
 
 export default async function SalesPage({ searchParams }: SalesPageProps) {
@@ -146,6 +158,31 @@ export default async function SalesPage({ searchParams }: SalesPageProps) {
     sort: params.sort || undefined,
     dir: (params.dir as 'asc' | 'desc') || undefined,
   };
+
+  // A lead is open → the workspace (filtered list + lead panel) replaces the page.
+  const openId = params.open && UUID_RE.test(params.open) ? params.open : null;
+  if (openId) {
+    const listResult = await getLeads(leadsFilters);
+    return (
+      <LeadWorkspace
+        leadId={openId}
+        tab={parseLeadPanelTab(params.ltab)}
+        list={{
+          rows: listResult.data.map((l) => ({
+            id: l.id as string,
+            client: leadClient(l),
+            project_name: (l.project_name as string | null) ?? null,
+            estimated_size_kwp: (l.estimated_size_kwp as number | null) ?? null,
+            city: (l.city as string | null) ?? null,
+            status: l.status as LeadStatus,
+          })),
+          total: listResult.total,
+          page: listResult.page,
+          totalPages: listResult.totalPages,
+        }}
+      />
+    );
+  }
 
   // Main batch — getLeads (the heaviest query) now runs in parallel with the
   // summary/display fetches rather than waterfalling after them.

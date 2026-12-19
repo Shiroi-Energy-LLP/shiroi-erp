@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { getLead, getSalesEngineers } from '@/lib/leads-queries';
 import { getLeadTasks } from '@/lib/leads-task-actions';
-import { QuickAddTask } from '@/components/leads/quick-add-task';
+import { AddTaskSlideOver } from '@/components/leads/add-task-slide-over';
 import { CompleteTaskButton } from '@/components/leads/complete-task-button';
 import { createClient } from '@repo/supabase/server';
 import { Card, CardHeader, CardTitle, CardContent } from '@repo/ui';
@@ -41,30 +41,22 @@ export default async function TasksTab({ params }: TasksTabProps) {
 
   return (
     <div className="space-y-6">
-      {/* Quick add task */}
+      {/* Pending tasks */}
       <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Add Task</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <QuickAddTask
+        <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0">
+          <CardTitle className="text-base">
+            Lead Tasks · Pending ({pendingTasks.length})
+          </CardTitle>
+          <AddTaskSlideOver
             leadId={id}
+            leadLabel={[lead.customer_name, lead.project_name].filter(Boolean).join(' — ')}
             employees={employees}
             currentUserId={currentEmployee?.id ?? ''}
           />
-        </CardContent>
-      </Card>
-
-      {/* Pending tasks */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">
-            Pending Tasks ({pendingTasks.length})
-          </CardTitle>
         </CardHeader>
         <CardContent>
           {pendingTasks.length === 0 ? (
-            <p className="text-sm text-n-500">No pending tasks. Add one above.</p>
+            <p className="text-sm text-n-500">No pending tasks. Use Add Task to create one.</p>
           ) : (
             <div className="divide-y divide-n-100">
               {pendingTasks.map((task: any) => (

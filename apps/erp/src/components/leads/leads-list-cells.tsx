@@ -3,6 +3,17 @@
 import * as React from 'react';
 import Link from 'next/link';
 import type { CustomCellArgs } from '@/components/data-table/data-table';
+import { useLeadWorkspaceHref } from '@/components/leads/workspace/use-lead-workspace-href';
+
+/** Opens the lead in the /sales workspace panel, keeping the list's filters. */
+function LeadPanelLink({ id, children }: { id: string; children: React.ReactNode }) {
+  const href = useLeadWorkspaceHref();
+  return (
+    <Link href={href.open(id)} prefetch={false} scroll={false} className="group block min-w-[10rem]">
+      {children}
+    </Link>
+  );
+}
 
 /**
  * /sales list cell overrides for <DataTable customCell>. Returns undefined
@@ -15,14 +26,14 @@ export function renderLeadListCell({ row, col, editableProps }: CustomCellArgs):
     const client = String(row.company_name ?? row.customer_name ?? '—');
     const projectName = typeof row.project_name === 'string' ? row.project_name.trim() : '';
     return (
-      <Link href={`/sales/${id}`} prefetch={false} className="group block min-w-[10rem]">
+      <LeadPanelLink id={id}>
         <span className="block font-semibold text-n-950 group-hover:text-shiroi-gold-dark group-hover:underline">
           {client}
         </span>
         {projectName && projectName !== client && (
           <span className="block text-xs text-n-500">{projectName}</span>
         )}
-      </Link>
+      </LeadPanelLink>
     );
   }
 
