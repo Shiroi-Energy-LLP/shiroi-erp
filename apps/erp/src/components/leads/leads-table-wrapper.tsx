@@ -5,6 +5,7 @@ import { DataTable } from '@/components/data-table';
 import { LEAD_COLUMNS } from '@/components/data-table/column-config';
 import { updateCellValue } from '@/lib/inline-edit-actions';
 import { BulkActionBar } from '@/components/leads/bulk-action-bar';
+import { renderLeadListCell } from '@/components/leads/leads-list-cells';
 
 interface Employee {
   id: string;
@@ -91,12 +92,14 @@ export function LeadsTableWrapper({
       currentFilters={currentFilters}
       views={views}
       activeViewId={activeViewId}
-      linkPrefix="/leads"
+      linkPrefix="/sales"
       linkField="customer_project"
+      prefetch={false}
       onSelectionChange={setSelectedIds}
       selectedIds={selectedIds}
       onCellEdit={handleCellEdit}
       dynamicOptions={{ referrer: partnerOptions }}
+      customCell={renderLeadListCell}
       bulkActions={
         selectedIds.length > 0 ? (
           <BulkActionBar
