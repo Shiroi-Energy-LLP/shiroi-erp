@@ -26,6 +26,8 @@ interface ProjectStepperProps {
    * and set ?open=<id>&ptab=<tab>.
    */
   mode?: 'page' | 'panel';
+  /** Extra classes for the phase-card grid (e.g. 'xl:hidden' when a phase rail shows them). */
+  phaseCardsClassName?: string;
 }
 
 /**
@@ -36,7 +38,12 @@ interface ProjectStepperProps {
  *
  * Each step keeps its `?tab=` URL, so existing links and bookmarks work.
  */
-export function ProjectStepper({ projectId, completedStages, mode = 'page' }: ProjectStepperProps) {
+export function ProjectStepper({
+  projectId,
+  completedStages,
+  mode = 'page',
+  phaseCardsClassName = '',
+}: ProjectStepperProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const base = `/projects/${projectId}`;
@@ -58,7 +65,7 @@ export function ProjectStepper({ projectId, completedStages, mode = 'page' }: Pr
 
   return (
     <nav aria-label="Project phases" className="space-y-3">
-      <ol className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+      <ol className={`grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 ${phaseCardsClassName}`}>
         {PROJECT_PHASES.map((phase) => {
           const isActive = activePhase?.key === phase.key;
           const done = countCompletedSteps(phase.steps, completedStages);

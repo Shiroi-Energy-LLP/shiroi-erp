@@ -54,7 +54,16 @@ function StepLoadingFallback() {
  * view). Shared by the full page (/projects/[id]) and the Projects-list side
  * panel (/projects?open=<id>&ptab=<tab>).
  */
-export async function ProjectTabBody({ projectId: id, tab }: { projectId: string; tab?: string | null }) {
+export async function ProjectTabBody({
+  projectId: id,
+  tab,
+  variant = 'page',
+}: {
+  projectId: string;
+  tab?: string | null;
+  /** 'workspace' = inside the Projects-list workspace, whose rail already shows the Financial card on xl+. */
+  variant?: 'page' | 'workspace';
+}) {
   const activeTab = tab || 'details';
 
   // Non-details tabs — skip the heavy details fetch
@@ -159,6 +168,7 @@ export async function ProjectTabBody({ projectId: id, tab }: { projectId: string
 
       {/* Right — role-gated Financial */}
       <div className="space-y-6">
+        <div className={variant === 'workspace' ? 'xl:hidden' : undefined}>
         <FinancialBox
           projectId={id}
           contractedValue={financials.contractedValue}
@@ -169,6 +179,7 @@ export async function ProjectTabBody({ projectId: id, tab }: { projectId: string
           marginPct={financials.marginPct}
           viewerRole={viewerRole}
         />
+        </div>
         {/* S5 — BOQ variance narrative (finance / founder / PM only) */}
         {viewerRole && ['founder', 'finance', 'project_manager'].includes(viewerRole) && (
           <BoqVarianceCard

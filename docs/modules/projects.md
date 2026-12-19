@@ -13,7 +13,7 @@ A project is spawned automatically when a proposal is accepted — the `create_p
 - One white frame. Top row: `All projects (count)` + saved-view tabs + `Save view` on the left; search, Statuses (multi-select), Years (FY) and `Columns` on the right. That row stays fixed; only the rows scroll.
 - Default columns: **Client / Project** (client bold = row link, project name beneath), Location, Size (`12.0 kWp`), Status (soft dot pill, double-click to change), Year (FY), **Actions** (Activities link → Execution tab, Documents shortcut, `…` menu: open project, jump to any phase, Invoices).
 - Client Name, Project Name (inline-editable), Notes, Activities, Expected dates, Next follow-up, PM, Contract value etc. are available via `Columns`. Saved views keep their own columns.
-- **Side panel:** clicking the client / project name opens the project in a wide right-side panel over the list (`/projects?open=<id>&ptab=<tab>`, so refresh / Back / shared links reopen it; Esc or X closes). Panel = compact header (code, type pill, client · kWp · city, status dropdown, % done, **Full Page**), the 4 phase cards + step tabs (`ProjectStepper mode="panel"`) and the selected step's existing content (`detail/project-tab-body.tsx`, shared with the full page). Full width below 1280px. A few in-step "go to next step" links still open the full page. The `…` menu has "Open full page".
+- **Workspace (Stage 1, Dec 19):** clicking the client / project name swaps the table for a 3-column workspace (`/projects?open=<id>&ptab=<tab>`; refresh / Back / shared links reopen it; X returns to the table). Left: the same filtered page of projects as compact cards + search (`workspace/workspace-project-list.tsx`). Middle: phases stacked vertically with clickable steps, Team (PM, Supervisor) and the role-gated FinancialBox (`workspace-phase-rail.tsx`, `project-workspace.tsx`). Right: compact header (client · kWp, code, type, Work %, status, Full Page, close), step tabs and the step's existing content (`ProjectTabBody variant="workspace"`). Below 1280px the list and rail hide and phase cards show on top. Stage 2 (pending) restyles step content, starting with Details and BOQ.
 - Checkbox selection shows a bulk "Change status to…" bar.
 
 ### Project detail — `/projects/[id]` (opened by clicking the client / project name)
@@ -225,7 +225,7 @@ apps/erp/src/app/(erp)/projects/
 apps/erp/src/components/projects/
   detail/project-stepper.tsx    ← 4 phase cards + active phase's step tabs (model: lib/project-phases.ts)
   detail/project-steps-drawer.tsx ← right flyout (header progress ring): 12-step checklist + "More" extra views
-  panel/project-panel{,-shell}.tsx ← list side panel (server content + client sheet shell)
+  workspace/*                   ← list workspace (3 columns) + useWorkspaceHref URL helper
   detail/project-tab-body.tsx   ← per-tab body (Details grid + step router), used by full page and panel
   projects-list-cells.tsx       ← list cell overrides (Client / Project, status pill, kWp, Actions) via DataTable customCell
   detail/project-header.tsx

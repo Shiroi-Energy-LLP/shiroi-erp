@@ -128,7 +128,13 @@ export function ProjectHeader({ project, actions, variant = 'page' }: ProjectHea
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="min-w-0 space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <h2 className="text-lg font-bold text-n-950 truncate">{project.project_number}</h2>
+            <h2 className="truncate text-lg font-bold text-n-950">
+              {project.customer_name}
+              <span className="font-semibold text-n-600"> · {project.system_size_kwp} kWp</span>
+            </h2>
+            <span className="rounded-md border border-n-200 bg-n-50 px-2 py-0.5 font-mono text-xs text-n-700">
+              {project.project_number}
+            </span>
             <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800">
               {typeLabel}
             </span>
@@ -138,26 +144,25 @@ export function ProjectHeader({ project, actions, variant = 'page' }: ProjectHea
               </span>
             )}
           </div>
-          <div className="flex items-center gap-x-2 gap-y-0.5 flex-wrap text-sm text-n-600">
-            <span className="font-medium text-n-800">{project.customer_name}</span>
-            <Dot />
-            <span>{project.system_size_kwp} kWp · {project.system_type.replace(/_/g, ' ')}</span>
-            {location && (
-              <>
-                <Dot />
-                <span>{location}</span>
-              </>
-            )}
-          </div>
+          {location && (
+            <div className="flex items-center gap-1 text-sm text-n-600">
+              <MapPin className="h-3.5 w-3.5 text-n-500" aria-hidden />
+              {location}
+            </div>
+          )}
         </div>
         <div className="flex items-center gap-2 flex-wrap justify-end">
+          <span
+            title="Milestone-weighted work completion"
+            className="inline-flex h-9 items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 text-sm font-bold text-amber-800"
+          >
+            <span className="text-xs font-medium text-amber-700">Work</span>
+            {project.completion_pct}%
+          </span>
           <div className="flex flex-col items-end">
             {statusSelect}
             {error && <span className="text-xs text-red-600">{error}</span>}
           </div>
-          <span className="inline-flex h-9 items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 text-sm font-bold text-amber-800">
-            {project.completion_pct}%<span className="text-xs font-medium text-amber-700">done</span>
-          </span>
           {actions}
         </div>
       </div>
