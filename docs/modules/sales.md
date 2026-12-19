@@ -10,7 +10,7 @@ The sales module owns the entire customer-acquisition funnel, from first-touch l
 ## User Flow / Screens
 
 ```
-/sales                       ← pipeline list (HubSpot-style DataTable, stage-nav)
+/sales                       ← pipeline list (DataTable) · ?mode=stages = stage grid ("Gantt view")
 /sales/new                   ← create lead
 /sales/[id]/                 ← lead detail layout (tabs)
   ├── page.tsx               ← Details tab (default)
@@ -27,7 +27,7 @@ The sales module owns the entire customer-acquisition funnel, from first-touch l
 /partners/[id]               ← partner detail (leads, pending payouts, YTD paid)
 ```
 
-The sales list page has a stage-based pipeline nav (`lead-stage-nav.tsx`) with colored section borders for Path A / Path B / closure_soon. Closure_soon leads render an amber banner in `/sales/[id]/layout.tsx` with the live margin band and an `AttemptWonButton`.
+The sales list page (Stitch redesign stage 1, Dec 2026) has a title row with a **List / Gantt toggle** (`sales-view-toggle.tsx`, `?mode=stages`) and Add Lead, the pipeline summary cards, one filter row, then either the DataTable (default columns `LEAD_DEFAULT_COLUMNS`: Client / Project, Ref by, Size, Expected Close, Next Follow up, Segment, Status; stacked Client / Project cell in `leads-list-cells.tsx`) or the **stage grid** (`lead-stage-grid.tsx`): one row per lead, ticks for each of the 10 stages Contacted → Won. Reached stages = `lead_status_history` (`getLeadStageHistory`, page's ids only) + current status, with the earlier stages of the lead's path filled in by `computeStageProgress` (`lead-stage-progress.ts`; Path A when the history has a quick quote and no detailed-path stage). The old stage nav (`lead-stage-nav.tsx`) is no longer rendered on /sales. Closure_soon leads render an amber banner in `/sales/[id]/layout.tsx` with the live margin band and an `AttemptWonButton`.
 
 ## Key Business Rules
 

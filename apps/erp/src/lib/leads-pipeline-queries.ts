@@ -89,3 +89,38 @@ export async function getLeadsClosingBetween(startDate: string, endDate: string)
   }
   return data ?? [];
 }
+
+/**
+ * Status history for a page of leads, for the /sales stage grid. Returns
+ * lead id → every status the lead has moved into. Bounded by the page's ids
+ * (≤ 50 leads), uses idx_lead_status_history_lead.
+ */
+export async function getLeadStageHistory(
+  leadIds: string[],
+): Promise<Record<string, LeadStatus[]>> {
+  const op = '[getLeadStageHistory]';
+  if (leadIds.length === 0) return {};
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from('lead_status_history')
+    .select('lead_id, to_status')
+    .in('lead_id', leadIds);
+
+  if (error) {
+    console.error(`${op} Query failed:`, {
+      leadCount: leadIds.length,
+      code: error.code,
+      message: error.message,
+      timestamp: new Date().toISOString(),
+    });
+    // The grid still renders from current status alone.
+    return {};
+  }
+  if (!data) return {};
+
+  const byLead: Record<string, LeadStatus[]> = {};
+  for (const row of data) {
+    (byLead[row.lead_id] ??= []).push(row.to_status);
+  }
+  return byLead;
+}

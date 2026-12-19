@@ -38,17 +38,19 @@ export type EntityType = 'leads' | 'proposals' | 'projects' | 'contacts' | 'comp
 // ── Leads columns ──
 
 export const LEAD_COLUMNS: ColumnDef[] = [
-  { key: 'customer_project', label: 'Customer — Project', sortKey: 'customer_name', defaultVisible: true, sortable: true, editable: false, fieldType: 'text', frozen: true },
+  // Client / Project = company (or customer name) in bold, project name beneath. Row link.
+  { key: 'client_project', label: 'Client / Project', sortKey: 'customer_name', defaultVisible: true, sortable: true, editable: false, fieldType: 'custom', frozen: true },
+  { key: 'customer_project', label: 'Customer — Project', sortKey: 'customer_name', defaultVisible: false, sortable: true, editable: false, fieldType: 'text' },
   { key: 'customer_name', label: 'Customer Name', sortKey: 'customer_name', defaultVisible: false, sortable: true, editable: true, fieldType: 'text' },
   { key: 'company_name', label: 'Company', defaultVisible: false, sortable: false, editable: false, fieldType: 'text' },
   { key: 'project_name', label: 'Project Name', defaultVisible: false, sortable: false, editable: true, fieldType: 'text' },
-  { key: 'phone', label: 'Phone', defaultVisible: true, sortable: false, editable: true, fieldType: 'phone' },
+  { key: 'phone', label: 'Phone', defaultVisible: false, sortable: false, editable: true, fieldType: 'phone' },
   { key: 'email', label: 'Email', defaultVisible: false, sortable: false, editable: true, fieldType: 'email' },
-  { key: 'city', label: 'City', sortKey: 'city', defaultVisible: true, sortable: true, editable: true, fieldType: 'text' },
+  { key: 'city', label: 'City', sortKey: 'city', defaultVisible: false, sortable: true, editable: true, fieldType: 'text' },
   { key: 'state', label: 'State', defaultVisible: false, sortable: true, editable: true, fieldType: 'text' },
   { key: 'segment', label: 'Segment', sortKey: 'segment', defaultVisible: true, sortable: true, editable: true, fieldType: 'select',
     options: [{ value: 'residential', label: 'Residential' }, { value: 'commercial', label: 'Commercial' }, { value: 'industrial', label: 'Industrial' }] },
-  { key: 'source', label: 'Source', sortKey: 'source', defaultVisible: true, sortable: true, editable: true, fieldType: 'select',
+  { key: 'source', label: 'Source', sortKey: 'source', defaultVisible: false, sortable: true, editable: true, fieldType: 'select',
     options: [
       { value: 'referral', label: 'Referral' }, { value: 'website', label: 'Website' },
       { value: 'builder_tie_up', label: 'Builder Tie-up' }, { value: 'channel_partner', label: 'Channel Partner' },
@@ -59,7 +61,7 @@ export const LEAD_COLUMNS: ColumnDef[] = [
   // data-table.tsx handles MGMT REF badge. Inline-edit options are injected at
   // runtime via DataTable's `dynamicOptions` prop (the partners list isn't
   // static so it can't live in column-config).
-  { key: 'referrer', label: 'Referrer', sortKey: 'referrer_name', defaultVisible: true, sortable: true, editable: true, fieldType: 'select' },
+  { key: 'referrer', label: 'Ref by', sortKey: 'referrer_name', defaultVisible: true, sortable: true, editable: true, fieldType: 'select' },
   // Lead status options must stay in sync with the stage-bar nav
   // (lead-stage-nav.tsx STAGE_ORDER) and leads-helpers.ts STAGE_LABELS.
   // Legacy/terminal values (proposal_sent, converted, disqualified) are
@@ -88,20 +90,31 @@ export const LEAD_COLUMNS: ColumnDef[] = [
   // Custom render path in data-table.tsx delegates to <LeadScoreBadge /> (0-30
   // gray, 31-60 yellow, 61-85 green, 86-100 red "HOT"). No inline edit — score
   // is computed by the Wave 2-4 lead-scorer.
-  { key: 'ai_score', label: 'Score', sortKey: 'ai_score', defaultVisible: true, sortable: true, editable: false, fieldType: 'number' },
-  { key: 'assigned_to_name', label: 'Assigned To', defaultVisible: true, sortable: false, editable: false, fieldType: 'text' },
-  { key: 'created_at', label: 'Created', sortKey: 'created_at', defaultVisible: true, sortable: true, editable: false, fieldType: 'date', format: 'date' },
-  { key: 'estimated_size_kwp', label: 'System Size (kWp)', sortKey: 'estimated_size_kwp', defaultVisible: true, sortable: true, editable: true, fieldType: 'number' },
+  { key: 'ai_score', label: 'Score', sortKey: 'ai_score', defaultVisible: false, sortable: true, editable: false, fieldType: 'number' },
+  { key: 'assigned_to_name', label: 'Assigned To', defaultVisible: false, sortable: false, editable: false, fieldType: 'text' },
+  { key: 'created_at', label: 'Created', sortKey: 'created_at', defaultVisible: false, sortable: true, editable: false, fieldType: 'date', format: 'date' },
+  { key: 'estimated_size_kwp', label: 'Size', sortKey: 'estimated_size_kwp', defaultVisible: true, sortable: true, editable: true, fieldType: 'number' },
   { key: 'address_line1', label: 'Address', defaultVisible: false, sortable: false, editable: true, fieldType: 'text' },
   { key: 'pincode', label: 'Pincode', defaultVisible: false, sortable: true, editable: true, fieldType: 'text' },
   { key: 'is_qualified', label: 'Qualified', defaultVisible: false, sortable: true, editable: false, fieldType: 'select',
     options: [{ value: 'true', label: 'Yes' }, { value: 'false', label: 'No' }] },
   { key: 'expected_close_date', label: 'Expected Close', sortKey: 'expected_close_date', defaultVisible: true, sortable: true, editable: true, fieldType: 'date', format: 'date' },
   { key: 'closed_date', label: 'Closed Date', sortKey: 'closed_date', defaultVisible: false, sortable: true, editable: false, fieldType: 'date', format: 'date' },
-  { key: 'close_probability', label: 'Probability %', sortKey: 'close_probability', defaultVisible: true, sortable: true, editable: true, fieldType: 'number', format: 'percentage' },
+  { key: 'close_probability', label: 'Probability %', sortKey: 'close_probability', defaultVisible: false, sortable: true, editable: true, fieldType: 'number', format: 'percentage' },
   { key: 'weighted_value', label: 'Weighted Value', defaultVisible: false, sortable: false, editable: false, fieldType: 'currency', format: 'currency' },
-  { key: 'next_followup_date', label: 'Next Follow-up', sortKey: 'next_followup_date', defaultVisible: true, sortable: true, editable: true, fieldType: 'date', format: 'date' },
+  { key: 'next_followup_date', label: 'Next Follow up', sortKey: 'next_followup_date', defaultVisible: true, sortable: true, editable: true, fieldType: 'date', format: 'date' },
 ];
+
+/** /sales list default columns, in display order (Stitch Sales design, Dec 2026). */
+export const LEAD_DEFAULT_COLUMNS = [
+  'client_project',
+  'referrer',
+  'estimated_size_kwp',
+  'expected_close_date',
+  'next_followup_date',
+  'segment',
+  'status',
+] as const;
 
 // ── Proposals columns ──
 
@@ -311,6 +324,7 @@ export function splitLegacyProjectColumns(columns: string[]): string[] {
 
 /** Get default visible columns for an entity */
 export function getDefaultColumns(entityType: EntityType): string[] {
+  if (entityType === 'leads') return [...LEAD_DEFAULT_COLUMNS];
   return ENTITY_COLUMNS[entityType]
     .filter((c) => c.defaultVisible)
     .map((c) => c.key);

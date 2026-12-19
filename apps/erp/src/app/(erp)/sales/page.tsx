@@ -4,22 +4,25 @@ import { getLeads, getSalesEngineers } from '@/lib/leads-queries';
 import type { LeadFilters } from '@/lib/leads-queries';
 import {
   getLeadStageCounts,
+  getLeadStageHistory,
   getPipelineCloseWindow,
 } from '@/lib/leads-pipeline-queries';
 import { getInternalReferrers, getReferralPartners, getExternalPartnerIds } from '@/lib/partners-queries';
 import { getMyViews } from '@/lib/views-actions';
 import { LeadsTableWrapper } from '@/components/leads/leads-table-wrapper';
-import { LeadStageNav } from '@/components/leads/lead-stage-nav';
+import { LeadStageGrid } from '@/components/leads/lead-stage-grid';
+import { SalesViewToggle } from '@/components/leads/sales-view-toggle';
 import { PipelineSummary } from '@/components/leads/pipeline-summary';
 import { getDefaultColumns } from '@/components/data-table/column-config';
 import { Button, Eyebrow } from '@repo/ui';
-import { ListPageShell } from '@/components/list-page-shell';
 import { SearchInput } from '@/components/search-input';
 import { FilterSelect } from '@/components/filter-select';
 import { FilterBar } from '@/components/filter-bar';
 import { FilterMultiSelect } from '@/components/filter-multi-select';
 import { FilterRange } from '@/components/filter-range';
 import { STAGE_LABELS } from '@/lib/leads-helpers';
+import { parseSalesViewMode } from '@/lib/lead-stage-progress';
+import { Plus } from 'lucide-react';
 import type { Database } from '@repo/types/database';
 
 type LeadStatus = Database['public']['Enums']['lead_status'];
@@ -62,6 +65,8 @@ interface SalesPageProps {
     dir?: string;
     view?: string;
     archived?: string;
+    /** 'stages' = stage grid ("Gantt view"); anything else = list. */
+    mode?: string;
   }>;
 }
 
@@ -69,6 +74,7 @@ export default async function SalesPage({ searchParams }: SalesPageProps) {
   const params = await searchParams;
   const page = parseInt(params.page ?? '1', 10);
   const isArchived = params.archived === 'true';
+  const mode = parseSalesViewMode(params.mode);
 
   // This week window (Monday - Sunday)
   const now = new Date();
@@ -163,6 +169,12 @@ export default async function SalesPage({ searchParams }: SalesPageProps) {
     getLeads(leadsFilters),
   ]);
 
+  // Stage grid only: every status each lead on this page has moved into.
+  const stageHistory =
+    mode === 'stages'
+      ? await getLeadStageHistory(result.data.map((l) => l.id as string))
+      : {};
+
   const currentFilters: Record<string, string> = {};
   if (params.status) currentFilters.status = params.status;
   if (params.source) currentFilters.source = params.source;
@@ -205,96 +217,33 @@ export default async function SalesPage({ searchParams }: SalesPageProps) {
     ...externalReferrers.map((r) => ({ value: r.id, label: r.partner_name })),
   ];
 
+  // Every param the grid's pagination links must keep.
+  const gridParams: Record<string, string> = { ...currentFilters, mode: 'stages' };
+  if (params.referredBy) gridParams.referredBy = params.referredBy;
+  if (params.closing) gridParams.closing = params.closing;
+  if (params.archived) gridParams.archived = params.archived;
+  if (params.sort) gridParams.sort = params.sort;
+  if (params.dir) gridParams.dir = params.dir;
+
   return (
-    <ListPageShell
-      header={
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0 flex-1">
-            <FilterBar
-              basePath="/sales"
-              filterParams={['search', 'source', 'segment', 'assignedTo', 'status', 'referrer', 'referredBy', 'kwpMin', 'kwpMax', 'closeFrom', 'closeTo']}
-            >
-              {/* C1: Multi-status filter */}
-              <FilterMultiSelect
-                paramName="status"
-                label="Status"
-                options={STATUS_FILTER_OPTIONS}
-              />
-
-              <FilterSelect paramName="source" className="w-36 h-9 text-sm">
-                <option value="">All Sources</option>
-                <option value="referral">Referral</option>
-                <option value="website">Website</option>
-                <option value="builder_tie_up">Builder Tie-up</option>
-                <option value="channel_partner">Channel Partner</option>
-                <option value="cold_call">Cold Call</option>
-                <option value="exhibition">Exhibition</option>
-                <option value="social_media">Social Media</option>
-                <option value="walkin">Walk-in</option>
-              </FilterSelect>
-
-              <FilterSelect paramName="segment" className="w-36 h-9 text-sm">
-                <option value="">All Segments</option>
-                <option value="residential">Residential</option>
-                <option value="commercial">Commercial</option>
-                <option value="industrial">Industrial</option>
-              </FilterSelect>
-
-              {/* C4: Referrer filter */}
-              <FilterSelect paramName="referrer" className="w-48 h-9 text-sm">
-                {referrerOptions.map((opt) => (
-                  <option
-                    key={opt.value || 'all'}
-                    value={opt.value}
-                    disabled={opt.disabled}
-                  >
-                    {opt.label}
-                  </option>
-                ))}
-              </FilterSelect>
-
-              {/* C2: "Referred by Clients" quick-filter chip */}
-              <FilterSelect paramName="referredBy" className="w-44 h-9 text-sm">
-                <option value="">All Referrals</option>
-                <option value="clients">Referred by Clients</option>
-              </FilterSelect>
-
-              {/* C2: kWp range filter */}
-              <FilterRange
-                label="kWp"
-                minParam="kwpMin"
-                maxParam="kwpMax"
-                type="number"
-                minPlaceholder="Min"
-                maxPlaceholder="Max"
-              />
-
-              {/* C3: Closing date range filter */}
-              <FilterRange
-                label="Closing"
-                minParam="closeFrom"
-                maxParam="closeTo"
-                type="date"
-              />
-
-              <SearchInput
-                placeholder="Search name or phone..."
-                className="w-56 h-9 text-sm"
-              />
-            </FilterBar>
-          </div>
-          <Link href="/sales/new">
-            <Button>New Lead</Button>
-          </Link>
-        </div>
-      }
-    >
+    <div className="flex h-full min-h-0 flex-col gap-3">
       <ProposalGateBanner />
 
-      {/* Title (scrolls away) */}
-      <div>
-        <Eyebrow className="mb-1">SALES PIPELINE</Eyebrow>
-        <h1 className="text-2xl font-bold text-n-900">Sales</h1>
+      {/* Title row: title · List / Gantt toggle · Add Lead */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <Eyebrow className="mb-1">SALES PIPELINE</Eyebrow>
+          <h1 className="text-2xl font-bold text-n-900">Sales &amp; Lead Pipeline</h1>
+        </div>
+        <div className="flex items-center gap-2">
+          <SalesViewToggle mode={mode} />
+          <Link href="/sales/new">
+            <Button>
+              <Plus className="mr-1.5 h-4 w-4" aria-hidden />
+              Add Lead
+            </Button>
+          </Link>
+        </div>
       </div>
 
       <PipelineSummary
@@ -308,10 +257,51 @@ export default async function SalesPage({ searchParams }: SalesPageProps) {
         closingThisMonth={closingThisMonthWindow}
       />
 
-      <LeadStageNav
-        stageCounts={stageCounts.map((sc) => ({ status: sc.status, count: sc.count }))}
-        basePath="/sales"
-      />
+      {/* Filters: search, segment and status first (as in the design), then the rest. */}
+      <FilterBar
+        basePath={mode === 'stages' ? '/sales?mode=stages' : '/sales'}
+        filterParams={['search', 'source', 'segment', 'assignedTo', 'status', 'referrer', 'referredBy', 'kwpMin', 'kwpMax', 'closeFrom', 'closeTo']}
+      >
+        <SearchInput placeholder="Search name or phone..." className="w-56 h-9 text-sm" />
+
+        <FilterSelect paramName="segment" className="w-36 h-9 text-sm">
+          <option value="">All Segments</option>
+          <option value="residential">Residential</option>
+          <option value="commercial">Commercial</option>
+          <option value="industrial">Industrial</option>
+        </FilterSelect>
+
+        <FilterMultiSelect paramName="status" label="Status" options={STATUS_FILTER_OPTIONS} />
+
+        <FilterSelect paramName="source" className="w-36 h-9 text-sm">
+          <option value="">All Sources</option>
+          <option value="referral">Referral</option>
+          <option value="website">Website</option>
+          <option value="builder_tie_up">Builder Tie-up</option>
+          <option value="channel_partner">Channel Partner</option>
+          <option value="cold_call">Cold Call</option>
+          <option value="exhibition">Exhibition</option>
+          <option value="social_media">Social Media</option>
+          <option value="walkin">Walk-in</option>
+        </FilterSelect>
+
+        <FilterSelect paramName="referrer" className="w-48 h-9 text-sm">
+          {referrerOptions.map((opt) => (
+            <option key={opt.value || 'all'} value={opt.value} disabled={opt.disabled}>
+              {opt.label}
+            </option>
+          ))}
+        </FilterSelect>
+
+        <FilterSelect paramName="referredBy" className="w-44 h-9 text-sm">
+          <option value="">All Referrals</option>
+          <option value="clients">Referred by Clients</option>
+        </FilterSelect>
+
+        <FilterRange label="kWp" minParam="kwpMin" maxParam="kwpMax" type="number" minPlaceholder="Min" maxPlaceholder="Max" />
+
+        <FilterRange label="Closing" minParam="closeFrom" maxParam="closeTo" type="date" />
+      </FilterBar>
 
       {(closingParam || referredByParam) && (
         <div className="flex items-center gap-2">
@@ -334,21 +324,41 @@ export default async function SalesPage({ searchParams }: SalesPageProps) {
         </div>
       )}
 
-      <LeadsTableWrapper
-        data={result.data}
-        total={result.total}
-        page={result.page}
-        pageSize={result.pageSize}
-        totalPages={result.totalPages}
-        sortColumn={params.sort}
-        sortDirection={params.dir}
-        currentFilters={currentFilters}
-        views={views}
-        activeViewId={params.view ?? activeView?.id ?? null}
-        visibleColumns={visibleColumns}
-        employees={employees}
-        partnerOptions={partnerCellOptions}
-      />
-    </ListPageShell>
+      <div className="min-h-[24rem] flex-1">
+        {mode === 'stages' ? (
+          <LeadStageGrid
+            leads={result.data.map((l) => ({
+              id: l.id as string,
+              customer_name: l.customer_name as string,
+              company_name: (l.company_name as string | null) ?? null,
+              project_name: (l.project_name as string | null) ?? null,
+              estimated_size_kwp: (l.estimated_size_kwp as number | null) ?? null,
+              status: l.status as LeadStatus,
+            }))}
+            history={stageHistory}
+            total={result.total}
+            page={result.page}
+            totalPages={result.totalPages}
+            params={gridParams}
+          />
+        ) : (
+          <LeadsTableWrapper
+            data={result.data}
+            total={result.total}
+            page={result.page}
+            pageSize={result.pageSize}
+            totalPages={result.totalPages}
+            sortColumn={params.sort}
+            sortDirection={params.dir}
+            currentFilters={currentFilters}
+            views={views}
+            activeViewId={params.view ?? activeView?.id ?? null}
+            visibleColumns={visibleColumns}
+            employees={employees}
+            partnerOptions={partnerCellOptions}
+          />
+        )}
+      </div>
+    </div>
   );
 }
