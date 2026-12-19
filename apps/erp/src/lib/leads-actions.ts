@@ -6,6 +6,7 @@ import type { Database } from '@repo/types/database';
 import { ok, err, type ActionResult } from './types/actions';
 import { routeLeadAndAssign } from '@/lib/ai/lead-router';
 import { emitErpEvent } from '@/lib/n8n/emit';
+import { isMountingType, isSystemCategory } from '@/lib/lead-field-constants';
 
 type LeadStatus = Database['public']['Enums']['lead_status'];
 type CustomerSegment = Database['public']['Enums']['customer_segment'];
@@ -526,6 +527,87 @@ export async function toggleProposalGateBypass(
     return ok(null);
   } catch (e) {
     console.error(`${op} threw`, e);
+    return err(e instanceof Error ? e.message : 'Unknown error');
+  }
+}
+
+export interface UpdateLeadDetailsInput {
+  phone: string;
+  alternate_phone: string | null;
+  email: string | null;
+  city: string;
+  state: string;
+  address_line1: string | null;
+  map_link: string | null;
+  shipping_address: string | null;
+  billing_address: string | null;
+  segment: CustomerSegment;
+  estimated_size_kwp: number | null;
+  system_type: SystemType | null;
+  system_category: string | null;
+  mounting_type: string | null;
+}
+
+/**
+ * Save the "Edit Details" slide-over on a lead (contact + system fields).
+ * Same RLS + zero-rows guard as renameLead.
+ */
+export async function updateLeadDetails(
+  leadId: string,
+  input: UpdateLeadDetailsInput,
+): Promise<ActionResult<void>> {
+  const op = '[updateLeadDetails]';
+  try {
+    if (!leadId) return err('Missing lead ID');
+    const phone = input.phone.trim();
+    if (!phone) return err('Mobile number is required');
+    const city = input.city.trim();
+    if (!city) return err('City is required');
+    if (input.system_category && !isSystemCategory(input.system_category)) return err('Invalid system category');
+    if (input.mounting_type && !isMountingType(input.mounting_type)) return err('Invalid mounting type');
+    if (input.estimated_size_kwp != null && (!Number.isFinite(input.estimated_size_kwp) || input.estimated_size_kwp < 0)) {
+      return err('System size must be a positive number');
+    }
+    const clean = (v: string | null) => (v?.trim() ? v.trim() : null);
+
+    const supabase = await createClient();
+    const { data: updatedRows, error } = await supabase
+      .from('leads')
+      .update({
+        phone,
+        alternate_phone: clean(input.alternate_phone),
+        email: clean(input.email),
+        city,
+        state: input.state.trim() || 'Tamil Nadu',
+        address_line1: clean(input.address_line1),
+        map_link: clean(input.map_link),
+        shipping_address: clean(input.shipping_address),
+        billing_address: clean(input.billing_address),
+        segment: input.segment,
+        estimated_size_kwp: input.estimated_size_kwp,
+        system_type: input.system_type,
+        system_category: input.system_category || null,
+        mounting_type: input.mounting_type || null,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', leadId)
+      .select('id');
+
+    if (error) {
+      console.error(`${op} Failed`, { code: error.code, message: error.message, leadId, timestamp: new Date().toISOString() });
+      return err(error.message, error.code);
+    }
+    if (!updatedRows || updatedRows.length === 0) {
+      console.error(`${op} 0 rows affected — RLS blocked or lead missing`, { leadId, timestamp: new Date().toISOString() });
+      return err('Update blocked — permission denied or lead missing', 'NO_ROWS_AFFECTED');
+    }
+
+    revalidatePath(`/sales/${leadId}`);
+    revalidatePath(`/leads/${leadId}`);
+    revalidatePath('/sales');
+    return ok(undefined);
+  } catch (e) {
+    console.error(`${op} threw`, { error: e instanceof Error ? e.message : String(e), leadId, timestamp: new Date().toISOString() });
     return err(e instanceof Error ? e.message : 'Unknown error');
   }
 }

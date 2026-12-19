@@ -5,6 +5,8 @@ import { listChannelPartnersForPicker, getPartner } from '@/lib/partners-queries
 import { EntityContactsCard } from '@/components/contacts/entity-contacts-card';
 import { ReferrerChangeDialog } from '@/components/leads/referrer-change-dialog';
 import { CompanyProjectEditor } from '@/components/leads/company-project-editor';
+import { LeadDetailsEditSlideOver } from '@/components/leads/lead-details-edit-slide-over';
+import { MOUNTING_TYPE_OPTIONS, SYSTEM_CATEGORY_OPTIONS, optionLabel } from '@/lib/lead-field-constants';
 import { formatDate, toIST } from '@repo/ui/formatters';
 import { Card, CardHeader, CardTitle, CardContent } from '@repo/ui';
 
@@ -35,8 +37,28 @@ export default async function LeadDetailsTab({ params }: LeadDetailPageProps) {
       {/* Main content */}
       <div className="col-span-2 space-y-6">
         <Card>
-          <CardHeader>
+          <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0">
             <CardTitle className="text-base">Lead Details</CardTitle>
+            <LeadDetailsEditSlideOver
+              leadId={id}
+              leadLabel={[lead.customer_name, lead.project_name].filter(Boolean).join(' — ')}
+              values={{
+                phone: lead.phone,
+                alternate_phone: lead.alternate_phone ?? null,
+                email: lead.email,
+                city: lead.city,
+                state: lead.state,
+                address_line1: lead.address_line1,
+                map_link: lead.map_link,
+                shipping_address: lead.shipping_address ?? null,
+                billing_address: lead.billing_address ?? null,
+                segment: lead.segment,
+                estimated_size_kwp: lead.estimated_size_kwp,
+                system_type: lead.system_type,
+                system_category: lead.system_category ?? null,
+                mounting_type: lead.mounting_type ?? null,
+              }}
+            />
           </CardHeader>
           <CardContent className="space-y-3">
             <InfoRow label="Segment" value={lead.segment} capitalize />
@@ -65,6 +87,8 @@ export default async function LeadDetailsTab({ params }: LeadDetailPageProps) {
             {lead.estimated_size_kwp && (
               <InfoRow label="Est. Size" value={`${lead.estimated_size_kwp} kWp`} />
             )}
+            <InfoRow label="System Category" value={optionLabel(SYSTEM_CATEGORY_OPTIONS, lead.system_category)} />
+            <InfoRow label="Type of Mountings" value={optionLabel(MOUNTING_TYPE_OPTIONS, lead.mounting_type)} />
             <InfoRow label="Expected Close" value={lead.expected_close_date ? formatDate(lead.expected_close_date) : null} />
             {lead.closed_date && (
               <InfoRow label="Closed On" value={formatDate(lead.closed_date)} />
@@ -99,11 +123,14 @@ export default async function LeadDetailsTab({ params }: LeadDetailPageProps) {
           </CardHeader>
           <CardContent className="space-y-3">
             <InfoRow label="Phone" value={lead.phone} mono />
+            <InfoRow label="Alt. Mobile" value={lead.alternate_phone} mono />
             <InfoRow label="Email" value={lead.email} />
             <InfoRow label="City" value={lead.city} />
             <InfoRow label="State" value={lead.state} />
             {lead.pincode && <InfoRow label="Pincode" value={lead.pincode} />}
             {lead.address_line1 && <InfoRow label="Address" value={lead.address_line1} />}
+            <InfoRow label="Shipping" value={lead.shipping_address} />
+            <InfoRow label="Billing" value={lead.billing_address} />
             {lead.map_link && (
               <div className="flex justify-between text-sm">
                 <span className="text-n-500">Site location</span>
