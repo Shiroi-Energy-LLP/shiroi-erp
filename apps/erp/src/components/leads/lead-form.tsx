@@ -7,6 +7,7 @@ import { Card, CardHeader, CardTitle, CardContent, Button, Input, Label, Select,
 import { normalizePhone } from '@/lib/leads-helpers';
 import { ReferrerPicker } from '@/components/leads/referrer-picker';
 import { CompanyPicker } from '@/components/leads/company-picker';
+import { MOUNTING_TYPE_OPTIONS, SYSTEM_CATEGORY_OPTIONS } from '@/lib/lead-field-constants';
 import { triggerLeadScore } from '@/lib/ai/trigger-lead-score';
 import { SYSTEM_TYPE_OPTIONS as SYSTEM_TYPES } from '@/lib/label-constants';
 import type { PartnerPickerOption } from '@/lib/partners-queries';
@@ -61,6 +62,8 @@ export function LeadForm({ partners = [], companies = [] }: LeadFormProps) {
     segment: '' as CustomerSegment | '',
     source: '' as LeadSource | '',
     system_type: '' as SystemType | '',
+    system_category: '',
+    mounting_type: '',
     estimated_size_kwp: '',
     expected_close_date: '',
     map_link: '',
@@ -121,6 +124,9 @@ export function LeadForm({ partners = [], companies = [] }: LeadFormProps) {
       segment: form.segment as CustomerSegment,
       source: form.source as LeadSource,
       system_type: form.system_type ? (form.system_type as SystemType) : null,
+      // Mig 228 columns — only sent when chosen.
+      ...(form.system_category ? { system_category: form.system_category } : {}),
+      ...(form.mounting_type ? { mounting_type: form.mounting_type } : {}),
       estimated_size_kwp: form.estimated_size_kwp ? parseFloat(form.estimated_size_kwp) : null,
       expected_close_date: form.expected_close_date || null,
       map_link: trimmedMapLink || null,
@@ -307,6 +313,23 @@ export function LeadForm({ partners = [], companies = [] }: LeadFormProps) {
                 {SYSTEM_TYPES.map((s) => (
                   <option key={s.value} value={s.value}>{s.label}</option>
                 ))}
+              </Select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="system_category">System Category</Label>
+              <Select id="system_category" value={form.system_category} onChange={(e) => updateField('system_category', e.target.value)}>
+                <option value="">Select category</option>
+                {SYSTEM_CATEGORY_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="mounting_type">Type of Mountings</Label>
+              <Select id="mounting_type" value={form.mounting_type} onChange={(e) => updateField('mounting_type', e.target.value)}>
+                <option value="">Select mounting</option>
+                {MOUNTING_TYPE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
               </Select>
             </div>
           </div>

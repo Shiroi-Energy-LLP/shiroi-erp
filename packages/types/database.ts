@@ -6841,6 +6841,64 @@ export type Database = {
           }
           ]
       }
+      lead_quote_revisions: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          document_id: string | null
+          id: string
+          lead_id: string
+          quote_amount: number
+          quote_status: string
+          revision_label: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          document_id?: string | null
+          id?: string
+          lead_id: string
+          quote_amount: number
+          quote_status?: string
+          revision_label: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          document_id?: string | null
+          id?: string
+          lead_id?: string
+          quote_amount?: number
+          quote_status?: string
+          revision_label?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_quote_revisions_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lead_quote_revisions_document_id_fkey"
+            columns: ["document_id"]
+            isOneToOne: false
+            referencedRelation: "documents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lead_quote_revisions_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lead_referrals: {
         Row: {
           created_at: string
@@ -7355,10 +7413,12 @@ export type Database = {
           ai_score_reason: string | null
           ai_scored_at: string | null
           ai_scored_model: string | null
+          alternate_phone: string | null
           assigned_to: string | null
           automation_pause_reason: string | null
           automation_paused: boolean
           base_quote_price: number | null
+          billing_address: string | null
           channel_partner_id: string | null
           city: string
           close_probability: number | null
@@ -7393,6 +7453,7 @@ export type Database = {
           map_link: string | null
           margin_skipped_at: string | null
           margin_skipped_by: string | null
+          mounting_type: string | null
           next_followup_date: string | null
           notes: string | null
           phone: string
@@ -7400,10 +7461,12 @@ export type Database = {
           project_name: string | null
           proposal_gate_bypassed: boolean
           segment: Database["public"]["Enums"]["customer_segment"]
+          shipping_address: string | null
           source: Database["public"]["Enums"]["lead_source"]
           state: string
           status: Database["public"]["Enums"]["lead_status"]
           status_updated_at: string
+          system_category: string | null
           system_type: Database["public"]["Enums"]["system_type"] | null
           updated_at: string
         }
@@ -7414,10 +7477,12 @@ export type Database = {
           ai_score_reason?: string | null
           ai_scored_at?: string | null
           ai_scored_model?: string | null
+          alternate_phone?: string | null
           assigned_to?: string | null
           automation_pause_reason?: string | null
           automation_paused?: boolean
           base_quote_price?: number | null
+          billing_address?: string | null
           channel_partner_id?: string | null
           city?: string
           close_probability?: number | null
@@ -7452,6 +7517,7 @@ export type Database = {
           map_link?: string | null
           margin_skipped_at?: string | null
           margin_skipped_by?: string | null
+          mounting_type?: string | null
           next_followup_date?: string | null
           notes?: string | null
           phone: string
@@ -7459,10 +7525,12 @@ export type Database = {
           project_name?: string | null
           proposal_gate_bypassed?: boolean
           segment: Database["public"]["Enums"]["customer_segment"]
+          shipping_address?: string | null
           source: Database["public"]["Enums"]["lead_source"]
           state?: string
           status?: Database["public"]["Enums"]["lead_status"]
           status_updated_at?: string
+          system_category?: string | null
           system_type?: Database["public"]["Enums"]["system_type"] | null
           updated_at?: string
         }
@@ -7473,10 +7541,12 @@ export type Database = {
           ai_score_reason?: string | null
           ai_scored_at?: string | null
           ai_scored_model?: string | null
+          alternate_phone?: string | null
           assigned_to?: string | null
           automation_pause_reason?: string | null
           automation_paused?: boolean
           base_quote_price?: number | null
+          billing_address?: string | null
           channel_partner_id?: string | null
           city?: string
           close_probability?: number | null
@@ -7511,6 +7581,7 @@ export type Database = {
           map_link?: string | null
           margin_skipped_at?: string | null
           margin_skipped_by?: string | null
+          mounting_type?: string | null
           next_followup_date?: string | null
           notes?: string | null
           phone?: string
@@ -7518,10 +7589,12 @@ export type Database = {
           project_name?: string | null
           proposal_gate_bypassed?: boolean
           segment?: Database["public"]["Enums"]["customer_segment"]
+          shipping_address?: string | null
           source?: Database["public"]["Enums"]["lead_source"]
           state?: string
           status?: Database["public"]["Enums"]["lead_status"]
           status_updated_at?: string
+          system_category?: string | null
           system_type?: Database["public"]["Enums"]["system_type"] | null
           updated_at?: string
         }

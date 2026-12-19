@@ -10,6 +10,7 @@ import { ConsultantPicker } from '@/components/sales/consultant-picker';
 import { FinalizeDetailedProposalButton } from '@/components/sales/finalize-detailed-proposal-button';
 import { StartDetailedProposalButton } from '@/components/sales/start-detailed-proposal-button';
 import { formatINR, formatDate } from '@repo/ui/formatters';
+import { LeadQuoteRevisionsCard } from '@/components/leads/lead-quote-revisions-card';
 import {
   Card,
   CardHeader,
@@ -260,6 +261,12 @@ export default async function ProposalTab({ params }: ProposalTabProps) {
           </Card>
         </>
       )}
+
+      {/* ─── Outside quote PDFs (mig 228) ─── */}
+      <LeadQuoteRevisionsCard
+        leadId={leadId}
+        leadLabel={[lead.customer_name, lead.project_name].filter(Boolean).join(' — ')}
+      />
 
       {/* ─── Historical proposals list ─── */}
       <Card>
